@@ -129,7 +129,7 @@ export function goToPractice(payload: PracticeSessionPayload) {
     mode: payload.setup.mode,
   })
   savePracticeSession(payload)
-  navigate(appRoutes.practice)
+  navigate(payload.setup.uiVariant === "v2" ? appRoutes.practiceV2 : appRoutes.practice)
 }
 
 export function goHomeFromPractice() {
@@ -163,7 +163,8 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function isQuizSetupValues(value: Record<string, unknown>): value is QuizSetupValues {
-  return (value.mode === "practice" || value.mode === "exam" || value.mode === "hard")
+  return (value.uiVariant === undefined || value.uiVariant === "basic" || value.uiVariant === "v2")
+    && (value.mode === "practice" || value.mode === "exam" || value.mode === "hard")
     && (value.questionOrder === "original" || value.questionOrder === "random")
     && (value.answerOrder === "original" || value.answerOrder === "random")
     && typeof value.timed === "boolean"

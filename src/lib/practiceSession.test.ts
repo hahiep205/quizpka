@@ -8,6 +8,7 @@ describe("practice session persistence", () => {
 
   it("reads a complete and valid persisted session", () => {
     expect(parsePracticeSession({ examId: "hcm-final-bank-1", subjectId: "tu-tuong-ho-chi-minh", setup, lang: "vi", chapterId: "c1", retryOfHistoryId: "attempt-1", retryNumber: 2 })).toMatchObject({ examId: "hcm-final-bank-1", chapterId: "c1", retryOfHistoryId: "attempt-1", retryNumber: 2 })
+    expect(parsePracticeSession({ examId: "hcm-final-bank-1", subjectId: "tu-tuong-ho-chi-minh", setup: { ...setup, uiVariant: "v2" }, lang: "vi" })).toMatchObject({ setup: { ...setup, uiVariant: "v2" } })
   })
 
   it("ignores invalid retry metadata", () => {

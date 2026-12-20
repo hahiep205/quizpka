@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
+import type { QuizUiVariant } from "@/components/QuizSetupModal"
 import { QuizSession } from "@/components/QuizSession"
 import {
   clearPracticeSession,
@@ -31,7 +32,7 @@ const copy = {
   },
 } as const
 
-export function PracticePage({ lang }: { lang: Lang }) {
+export function PracticePage({ lang, uiVariant = "basic" }: { lang: Lang; uiVariant?: QuizUiVariant }) {
   const t = copy[lang]
   const [payload, setPayload] = useState<PracticeSessionPayload | null | undefined>(
     undefined
@@ -114,11 +115,13 @@ export function PracticePage({ lang }: { lang: Lang }) {
     return { ...found, name: getSubjectDisplayName(found, displayOverrides.get(found.id)) }
   }, [displayOverrides, lang, payload])
 
+  const isV2 = uiVariant === "v2"
+
   if (payload === undefined) {
     return (
       <div>
         <div className="mx-auto flex min-h-svh w-full max-w-[720px] items-center justify-center px-6">
-          <p className="lp-modal-desc text-[15px]">{t.loading}</p>
+          <p className={isV2 ? "text-[15px] font-semibold text-sky-200/80" : "lp-modal-desc text-[15px]"}>{t.loading}</p>
         </div>
       </div>
     )
@@ -128,8 +131,8 @@ export function PracticePage({ lang }: { lang: Lang }) {
     return (
       <div>
         <div className="mx-auto flex min-h-svh w-full max-w-[520px] flex-col items-center justify-center px-6 text-center">
-          <h1 className="lp-modal-title text-[24px]">{t.missingTitle}</h1>
-          <p className="lp-modal-desc mt-3">{t.missingDesc}</p>
+          <h1 className={isV2 ? "text-[24px] font-bold text-white" : "lp-modal-title text-[24px]"}>{t.missingTitle}</h1>
+          <p className={isV2 ? "mt-3 text-sm text-sky-200/75" : "lp-modal-desc mt-3"}>{t.missingDesc}</p>
           <button
             type="button"
             className="lp-btn lp-btn--primary lp-btn--sm mt-6"
@@ -144,12 +147,13 @@ export function PracticePage({ lang }: { lang: Lang }) {
 
   return (
     <div>
-      <div className="relative flex min-h-svh flex-col pt-4">
+      <div className={isV2 ? "relative flex min-h-svh flex-col" : "relative flex min-h-svh flex-col pt-4"}>
         <QuizSession
           lang={payload.lang ?? lang}
           subject={subject}
           exam={exam}
           setup={payload.setup}
+          uiVariant={uiVariant}
           chapterId={payload.chapterId ?? undefined}
           toeicScope={payload.toeicScope}
           questionIds={payload.questionIds}

@@ -10,12 +10,15 @@ export const appRoutes = {
   dashboardNotifications: "/dashboard/notifications",
   dashboardSettings: "/dashboard/settings",
   practice: "/practice",
+  practiceV2: "/practicev2",
   result: "/result",
+  resultV2: "/resultv2",
   authCallback: "/auth/callback",
   welcomeNewUser: "/welcome-new-user",
   policy: "/policy",
   quiz: "/quiz",
   test: "/test",
+  toeic: "/toeic",
   admin: "/admin",
   adminOverview: "/admin/overview",
   adminUsers: "/admin/users",
@@ -44,6 +47,14 @@ export function navigate(path: AppPath, options: { replace?: boolean; search?: s
   const target = `${path}${options.search ?? ""}${options.hash ?? ""}`
   window.history[options.replace ? "replaceState" : "pushState"](null, "", target)
   window.dispatchEvent(new PopStateEvent("popstate"))
+}
+
+export function isToeicSubdomain(): boolean {
+  if (typeof window === "undefined") return false
+  const host = window.location.hostname.toLowerCase()
+  if (host === "toeic.quizpka.online" || host.startsWith("toeic.")) return true
+  const params = new URLSearchParams(window.location.search)
+  return params.get("subdomain") === "toeic"
 }
 
 export function useAppPath() {

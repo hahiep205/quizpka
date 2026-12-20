@@ -12,7 +12,7 @@ import {
   type ExamPaper,
   type Subject,
 } from "@/data/subjects"
-import type { QuizSetupValues } from "@/components/QuizSetupModal"
+import type { QuizSetupValues, QuizUiVariant } from "@/components/QuizSetupModal"
 import { quizCopy as copy, toeicResultCopy } from "@/shared/i18n"
 import type { AnswerValue, Question } from "@/features/quiz/model/quiz.types"
 import { shuffle, formatTime, isAnswerCorrect } from "@/features/quiz/lib/quizHelpers"
@@ -55,6 +55,8 @@ import {
 } from "@/features/quiz/lib/quizGrouping"
 import { QuizQuestionBlock } from "@/features/quiz/ui/QuizQuestionBlock"
 import { QuizSidebar } from "@/features/quiz/ui/QuizSidebar"
+import { QuizV2View } from "@/features/quiz/ui/QuizV2View"
+import { QuizV2ResultView } from "@/features/quiz/ui/QuizV2ResultView"
 import { ReviewPanel } from "@/features/quiz/ui/ReviewPanel"
 import { ToeicResultPanel } from "@/features/quiz/ui/toeic-result/ToeicResultPanel"
 import { StatCard } from "@/features/quiz/ui/StatCard"
@@ -78,6 +80,7 @@ type QuizSessionProps = {  lang: Lang
   subject: Subject
   exam: ExamPaper
   setup: QuizSetupValues
+  uiVariant?: QuizUiVariant
   chapterId?: string
   toeicScope?: ToeicScope
   questionIds?: string[]
@@ -96,7 +99,7 @@ function dbgProgressLog(...args: unknown[]) {
   } catch { /* noop */ }
 }
 
-export function QuizSession({ lang, subject, exam, setup, chapterId, toeicScope, questionIds, retryOfHistoryId, retryNumber, onExit }: QuizSessionProps) {
+export function QuizSession({ lang, subject, exam, setup, uiVariant = "basic", chapterId, toeicScope, questionIds, retryOfHistoryId, retryNumber, onExit }: QuizSessionProps) {
   const t = copy[lang]
   const { user } = useAuth()
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -413,7 +416,7 @@ export function QuizSession({ lang, subject, exam, setup, chapterId, toeicScope,
     clearQuizProgress(progressKey)
     clearQuestionsSnapshot(progressKey)
     clearMirroredPayload()
-    window.history.replaceState(null, "", appRoutes.result)
+    window.history.replaceState(null, "", uiVariant === "v2" ? appRoutes.resultV2 : appRoutes.result)
     if (historySaved.current) return
     historySaved.current = true
     void incrementSubjectAttempt(subject.id)
@@ -498,7 +501,7 @@ export function QuizSession({ lang, subject, exam, setup, chapterId, toeicScope,
         setSyncError(submitError instanceof Error ? submitError.message : "Không đồng bộ được lịch sử. Hãy kiểm tra mạng rồi nộp lại.")
       }
     })()
-  }, [activeRetryNumber, answers, chapterId, elapsedSeconds, exam, finished, hardMastered, hardProgress, hardWrongCounts, isHard, lang, questions, setup, stats.correct, stats.score10, subject.id, toeicScope, user, wrongQuestions, progressKey])
+  }, [activeRetryNumber, answers, chapterId, elapsedSeconds, exam, finished, hardMastered, hardProgress, hardWrongCounts, isHard, lang, questions, setup, stats.correct, stats.score10, subject.id, toeicScope, uiVariant, user, wrongQuestions, progressKey])
 
   const handleAnswer = useCallback((questionId: string, answer: AnswerValue) => {
     setTouched(true)
@@ -517,13 +520,17 @@ export function QuizSession({ lang, subject, exam, setup, chapterId, toeicScope,
   }, [])
 
   const handleFinish = useCallback(() => setConfirmOpen(true), [])
+  const handleToggleDetail = useCallback((questionId: string) => {
+    setOpenDetailId((prev) => (prev === questionId ? null : questionId))
+  }, [])
+  const handleZoomImage = useCallback((url: string) => setLightboxImage(url), [])
 
   const handleRetryWrong = useCallback(() => {
     if (wrongQuestions.length === 0) return
     historySaved.current = false
     retryRootHistoryId.current ??= lastSavedHistoryId.current
     setActiveRetryNumber((current) => (current ?? 0) + 1)
-    window.history.replaceState(null, "", appRoutes.practice)
+    window.history.replaceState(null, "", uiVariant === "v2" ? appRoutes.practiceV2 : appRoutes.practice)
     setRetryHistory((prev) => [...prev, { correct: stats.correct, total: questions.length, accuracy: stats.accuracy }])
     const subset = wrongQuestions.length === questions.length ? shuffle([...wrongQuestions]) : wrongQuestions
     setQuestions(subset)
@@ -535,7 +542,7 @@ export function QuizSession({ lang, subject, exam, setup, chapterId, toeicScope,
     resetTimer()
     setTransitionKey((value) => value + 1)
     setForcePractice(true)
-  }, [questions, resetTimer, setQuestions, setRetryHistory, stats, wrongQuestions])
+  }, [questions, resetTimer, setQuestions, setRetryHistory, stats, uiVariant, wrongQuestions])
 
   const handleOpenReview = useCallback((questionId?: string) => {
     setReviewQuestionId(questionId)
@@ -670,6 +677,66 @@ export function QuizSession({ lang, subject, exam, setup, chapterId, toeicScope,
     </CenterCard>
   )
   if (finished) {
+    if (uiVariant === "v2") {
+      const v2ModeLabel = isHard
+        ? t.modeHard
+        : setup.mode === "practice" || forcePractice
+          ? t.modePractice
+          : t.modeExam
+      const v2ResultTitle = isHard
+        ? hardCompletedAll
+          ? t.resultTitleHard
+          : t.resultTitleTimeOut
+        : setup.mode === "practice" || forcePractice
+          ? t.resultTitlePractice
+          : t.resultTitleExam
+      return (
+        <>
+          <QuizV2ResultView
+            t={t}
+            examTitle={getExamTitle(exam, lang)}
+            subjectCode={subject.code}
+            modeLabel={v2ModeLabel}
+            resultTitle={v2ResultTitle}
+            isHard={isHard}
+            showStamp={setup.mode === "exam" || forcePractice}
+            showReview={setup.mode === "practice" || forcePractice}
+            elapsedSeconds={elapsedSeconds}
+            totalQuestions={questions.length}
+            score10={stats.score10}
+            correct={stats.correct}
+            wrong={stats.wrong}
+            skipped={stats.skipped}
+            accuracy={stats.accuracy}
+            progress={progress}
+            wrongCount={wrongQuestions.length}
+            retryHistory={retryHistory}
+            hardMastered={hardMastered}
+            hardCompletedAll={hardCompletedAll}
+            hardTotalWrong={hardTotalWrong}
+            hardTotalAnswers={hardTotalAnswers}
+            hardProgress={hardProgress}
+            hardWeakQuestions={hardWeakQuestions}
+            hardWrongCounts={hardWrongCounts}
+            syncError={syncError}
+            onExit={handleExit}
+            onRetryWrong={handleRetryWrong}
+            onReview={() => setReviewOpen(true)}
+            onHardRestart={handleHardRestart}
+            onHardContinue={handleHardContinue}
+          />
+          {reviewOpen ? (
+            <ReviewPanel
+              t={t}
+              questions={questions}
+              answers={isHard ? hardFinalAnswers : answers}
+              variant="v2"
+              onClose={() => setReviewOpen(false)}
+            />
+          ) : null}
+        </>
+      )
+    }
     if (isHard) {
       return (
         <div className="mx-auto flex w-full max-w-[860px] flex-1 flex-col px-6 py-8 lg:px-8">
@@ -845,6 +912,79 @@ export function QuizSession({ lang, subject, exam, setup, chapterId, toeicScope,
         </div>
           {reviewOpen ? <ReviewPanel t={t} questions={questions} answers={answers} onClose={() => setReviewOpen(false)} /> : null}
       </div>
+    )
+  }
+  if (uiVariant === "v2") {
+    if (isHard && !hardCurrent) return (<CenterCard><p className="lp-modal-desc text-[15px]">{t.loading}</p></CenterCard>)
+    return (
+      <>
+        <QuizV2View
+          lang={lang}
+          t={t}
+          examTitle={getExamTitle(exam, lang)}
+          subjectName={subject.name[lang]}
+          modeLabel={isHard ? t.modeHard : setup.mode === "practice" || forcePractice ? t.modePractice : t.modeExam}
+          signedIn={Boolean(user)}
+          isHard={isHard}
+          isPractice={isPractice}
+          timed={setup.timed}
+          secondsLeft={secondsLeft}
+          answeredCount={answeredCount}
+          progress={isHard ? hardProgress : progress}
+          totalQuestions={questions.length}
+          transitionKey={transitionKey}
+          questions={questions}
+          partQuestions={partQuestions}
+          partImageVisibility={partImageVisibility}
+          questionNumberMap={questionNumberMap}
+          answers={answers}
+          partQuestionIds={partQuestionIds}
+          hardCurrent={hardCurrent}
+          hardSelected={hardSelected}
+          hardMastered={hardMastered}
+          hardQueueLength={hardQueue.length}
+          previousPartIndex={previousPartIndex}
+          nextPartIndex={nextPartIndex}
+          showPartNavigation={showPartNavigation}
+          partNavigationItems={partNavigationItems}
+          currentPartStartIndex={currentPartStartIndex}
+          isToeic={isToeic}
+          isSinglePartToeic={isSinglePartToeic}
+          isTwoLevelToeic={isTwoLevelToeic}
+          toeicGroups={toeicGroups}
+          toeicTwoLevelData={toeicTwoLevelData}
+          showQuestionGrid={subject.id !== "tieng-anh-dau-vao"}
+          openDetailId={openDetailId}
+          onToggleDetail={handleToggleDetail}
+          onAnswer={handleAnswer}
+          onHardAnswer={handleHardAnswer}
+          onHardNext={handleHardNext}
+          onGoToQuestion={goToQuestion}
+          onFinish={handleFinish}
+          onExit={handleExit}
+          onZoomImage={handleZoomImage}
+        />
+
+        {confirmOpen ? (
+          <Dialog open onClose={() => setConfirmOpen(false)} title={t.confirmTitle} closeLabel={t.confirmNo} className="z-[95]" panelClassName="max-h-[calc(100dvh_-_2rem)] w-full max-w-[420px] rounded-[16px] border border-sky-300/20 bg-[#0c162a] p-5 text-white shadow-2xl sm:p-6">
+            <h3 className="text-[20px] font-extrabold text-white">{t.confirmTitle}</h3>
+            <p className="mt-2 text-[14px] text-sky-100/80">{t.confirmDesc}</p>
+            {typeof navigator !== "undefined" && navigator.onLine === false ? (
+              <p role="alert" className="mt-3 rounded-[12px] border border-amber-400/30 bg-amber-500/15 px-3 py-2 text-[13px] font-bold text-amber-200">Bạn đang offline. Cần có mạng mới nộp được để lưu lịch sử đa thiết bị.</p>
+            ) : null}
+            <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <button type="button" className="qv2-pill-btn px-4 py-2" onClick={() => setConfirmOpen(false)}>{t.confirmNo}</button>
+              <button type="button" className="qv2-pill-btn qv2-pill-btn--primary px-4 py-2" onClick={() => { setConfirmOpen(false); setFinished(true) }}>{t.confirmYes}</button>
+            </div>
+          </Dialog>
+        ) : null}
+
+        {lightboxImage ? (
+          <Dialog open onClose={() => setLightboxImage(null)} title={t.imagePreviewTitle} closeLabel={t.confirmNo} className="z-[100] bg-black/80 backdrop-blur-sm" panelClassName="max-h-[90dvh] max-w-[95vw]">
+            <img src={lightboxImage} alt={t.imagePreviewTitle} className="max-h-[90dvh] max-w-[95vw] rounded-lg object-contain shadow-2xl" />
+          </Dialog>
+        ) : null}
+      </>
     )
   }
   if (isHard) {

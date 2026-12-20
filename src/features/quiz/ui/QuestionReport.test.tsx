@@ -82,4 +82,15 @@ describe("QuestionReport", () => {
     fireEvent.click(screen.getByRole("button", { name: "Xác nhận báo lỗi" }))
     expect(await screen.findByText("Không thể gửi báo lỗi: Active account required")).not.toBeNull()
   })
+
+  it("renders V2 variant modal and submits cleanly", async () => {
+    rpcMock.mockResolvedValue({ error: null })
+    renderReport({ variant: "v2" })
+    fireEvent.click(screen.getByRole("button", { name: "Báo lỗi câu hỏi 7" }))
+    expect(screen.getByRole("heading", { name: "Báo lỗi câu hỏi" })).not.toBeNull()
+    fireEvent.click(screen.getByText("Lỗi câu hỏi"))
+    fireEvent.click(screen.getByRole("button", { name: "Xác nhận báo lỗi" }))
+    expect(rpcMock).toHaveBeenCalledTimes(1)
+    expect(await screen.findByText("Đã gửi báo lỗi. Cảm ơn bạn!")).not.toBeNull()
+  })
 })

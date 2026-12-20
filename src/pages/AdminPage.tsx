@@ -1055,7 +1055,7 @@ export function AdminPage({ lang }: Props) {
                   <DashboardStatCard icon={Users} value={String(kpis.totalLogined)} label={lang === "vi" ? "Người dùng" : "Users"} tone="blue" />
                   <DashboardStatCard icon={UserRound} value={String(kpis.newToday)} label={lang === "vi" ? "User mới hôm nay" : "New users today"} tone="orange" onClick={openNewUsersToday} />
                   <DashboardStatCard icon={CheckCircle2} value={String(todayKpis.purchases)} label={lang === "vi" ? "Lượt mua hôm nay" : "Purchases today"} tone="green" />
-                  <DashboardStatCard icon={Clock3} value={String(todayKpis.completedQuizzes)} label={lang === "vi" ? "Lượt hoàn thành quiz hôm nay" : "Completed quizzes today"} tone="violet" />
+                  <DashboardStatCard icon={Clock3} value={String(todayKpis.completedQuizzes)} label={lang === "vi" ? "Lượt hoàn thành hôm nay" : "Completed quizzes today"} tone="violet" />
                 </section>
 
                 {/* Tổng quan */}

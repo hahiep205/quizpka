@@ -1,0 +1,1101 @@
+{
+  "stats": {
+    "lessons": 232,
+    "lessons_with_content": 14,
+    "lessons_pro": 186,
+    "sections": 26,
+    "vocab_collections": 51,
+    "vocab_lessons": 566,
+    "vocab_words": 15091,
+    "tests": 25,
+    "questions": 4393,
+    "question_groups": 1515,
+    "dictation_items": 6430,
+    "grammar_topics": 41,
+    "grammar_questions": 820,
+    "grammar_games": 365,
+    "reading_passages": 8,
+    "writing_prompts": 42,
+    "blog_posts": 33,
+    "lesson_games": 950,
+    "media_files": 3147,
+    "media_audio": 2758,
+    "media_image": 389
+  },
+  "sections": [
+    {
+      "id": "6e938972-477f-4d6b-b0d0-a8a492d0edde",
+      "parent_id": null,
+      "title": "Phần 1: Ngữ pháp TOEIC",
+      "description": null,
+      "order_index": 0,
+      "part_no": 1,
+      "lesson_count": 0,
+      "free_count": 0
+    },
+    {
+      "id": "e086ac7c-3502-4193-b451-53193be4be2c",
+      "parent_id": "6e938972-477f-4d6b-b0d0-a8a492d0edde",
+      "title": "Ngữ pháp mất gốc (0–250 TOEIC)",
+      "description": null,
+      "order_index": 0,
+      "part_no": 1,
+      "lesson_count": 8,
+      "free_count": 4
+    },
+    {
+      "id": "86ddcb8d-f411-4ebb-81ac-cb466f2f242c",
+      "parent_id": "6e938972-477f-4d6b-b0d0-a8a492d0edde",
+      "title": "Ngữ pháp TOEIC 300",
+      "description": null,
+      "order_index": 1,
+      "part_no": 1,
+      "lesson_count": 8,
+      "free_count": 4
+    },
+    {
+      "id": "4c301a58-26fa-4fa6-aedb-02716d444489",
+      "parent_id": "6e938972-477f-4d6b-b0d0-a8a492d0edde",
+      "title": "Ngữ pháp TOEIC 400",
+      "description": null,
+      "order_index": 2,
+      "part_no": 1,
+      "lesson_count": 9,
+      "free_count": 0
+    },
+    {
+      "id": "987df2aa-e533-48ce-95d7-42c9b767bc60",
+      "parent_id": "6e938972-477f-4d6b-b0d0-a8a492d0edde",
+      "title": "Ngữ pháp TOEIC 600",
+      "description": null,
+      "order_index": 3,
+      "part_no": 1,
+      "lesson_count": 7,
+      "free_count": 0
+    },
+    {
+      "id": "681bc37e-d242-4065-8ce4-d7204a7cbfcf",
+      "parent_id": "6e938972-477f-4d6b-b0d0-a8a492d0edde",
+      "title": "Ngữ pháp TOEIC 800+",
+      "description": null,
+      "order_index": 4,
+      "part_no": 1,
+      "lesson_count": 4,
+      "free_count": 0
+    },
+    {
+      "id": "94e127ad-825a-4b8a-bce2-bd344c2399c9",
+      "parent_id": null,
+      "title": "Mẹo Ngữ Pháp TOEIC Part 5 - Dành Cho Người Mất Gốc",
+      "description": null,
+      "order_index": 1,
+      "part_no": 2,
+      "lesson_count": 1,
+      "free_count": 1
+    },
+    {
+      "id": "4b14b2fe-4daa-46fc-9a67-612263d67f74",
+      "parent_id": null,
+      "title": "500 Câu Ngữ Pháp TOEIC Part 5 Sát Đề Thi Thật",
+      "description": null,
+      "order_index": 2,
+      "part_no": 3,
+      "lesson_count": 3,
+      "free_count": 1
+    },
+    {
+      "id": "8e1da04a-0e94-485c-ac70-b2d75f3c1f15",
+      "parent_id": "bb7c88d9-03e5-4a9d-8e3a-fd8284fc2233",
+      "title": "Từ vựng TOEIC từ 0 tới 300",
+      "description": null,
+      "order_index": 0,
+      "part_no": 4,
+      "lesson_count": 20,
+      "free_count": 3
+    },
+    {
+      "id": "1babb010-c2b1-4134-9b4d-26f646efbeff",
+      "parent_id": "bb7c88d9-03e5-4a9d-8e3a-fd8284fc2233",
+      "title": "Từ vựng TOEIC từ 300 tới 450",
+      "description": null,
+      "order_index": 1,
+      "part_no": 4,
+      "lesson_count": 20,
+      "free_count": 3
+    },
+    {
+      "id": "627466ee-f300-478c-a40c-ad4bef1acf7d",
+      "parent_id": "bb7c88d9-03e5-4a9d-8e3a-fd8284fc2233",
+      "title": "Từ vựng TOEIC từ 450 tới 600",
+      "description": null,
+      "order_index": 2,
+      "part_no": 4,
+      "lesson_count": 20,
+      "free_count": 3
+    },
+    {
+      "id": "30f0d6c7-9a0f-4704-ba57-4c504c329b36",
+      "parent_id": "bb7c88d9-03e5-4a9d-8e3a-fd8284fc2233",
+      "title": "Từ vựng TOEIC từ 600 tới 750",
+      "description": null,
+      "order_index": 3,
+      "part_no": 4,
+      "lesson_count": 20,
+      "free_count": 3
+    },
+    {
+      "id": "bb7c88d9-03e5-4a9d-8e3a-fd8284fc2233",
+      "parent_id": null,
+      "title": "Từ vựng TOEIC",
+      "description": null,
+      "order_index": 3,
+      "part_no": 4,
+      "lesson_count": 0,
+      "free_count": 0
+    },
+    {
+      "id": "3c053197-b7ca-4db0-8040-8cf89ee3e2a7",
+      "parent_id": "bb7c88d9-03e5-4a9d-8e3a-fd8284fc2233",
+      "title": "Từ vựng TOEIC từ 750 tới 900",
+      "description": null,
+      "order_index": 4,
+      "part_no": 4,
+      "lesson_count": 20,
+      "free_count": 3
+    },
+    {
+      "id": "c2e409d6-0264-40ba-a4ba-d5f4471e0c88",
+      "parent_id": "bb7c88d9-03e5-4a9d-8e3a-fd8284fc2233",
+      "title": "Từ vựng TOEIC 900+",
+      "description": null,
+      "order_index": 5,
+      "part_no": 4,
+      "lesson_count": 20,
+      "free_count": 3
+    },
+    {
+      "id": "d9145e91-ff12-4114-b48f-8521b5aee50d",
+      "parent_id": null,
+      "title": "Cụm từ & Cụm giới từ hay gặp trong TOEIC",
+      "description": null,
+      "order_index": 4,
+      "part_no": 5,
+      "lesson_count": 8,
+      "free_count": 3
+    },
+    {
+      "id": "f3f821c3-a6a7-4737-9292-daadd2aaf029",
+      "parent_id": null,
+      "title": "Nền tảng Listening",
+      "description": null,
+      "order_index": 5,
+      "part_no": 6,
+      "lesson_count": 1,
+      "free_count": 1
+    },
+    {
+      "id": "ba2fa165-7e7e-4235-bece-33aedd03ad38",
+      "parent_id": null,
+      "title": "Cẩm Nang Mẹo TOEIC Part 1–7 – Học Dễ, Nhớ Lâu, Làm Nhanh",
+      "description": null,
+      "order_index": 6,
+      "part_no": 7,
+      "lesson_count": 7,
+      "free_count": 7
+    },
+    {
+      "id": "341a437e-74b7-4b80-a914-2ebbf389f04f",
+      "parent_id": null,
+      "title": "Part 1 – Khởi động TOEIC",
+      "description": null,
+      "order_index": 7,
+      "part_no": 8,
+      "lesson_count": 4,
+      "free_count": 1
+    },
+    {
+      "id": "8e9330e9-2341-48ff-a2db-b523f70b7997",
+      "parent_id": null,
+      "title": "Part 2 – Vượt chướng ngại vật",
+      "description": null,
+      "order_index": 8,
+      "part_no": 9,
+      "lesson_count": 12,
+      "free_count": 1
+    },
+    {
+      "id": "87b62040-2cf1-42de-9277-5fa4eb6145c8",
+      "parent_id": null,
+      "title": "Part 3 – Tăng tốc TOEIC",
+      "description": null,
+      "order_index": 9,
+      "part_no": 10,
+      "lesson_count": 9,
+      "free_count": 1
+    },
+    {
+      "id": "a4962bce-a29c-4643-98a7-87dbabec44fc",
+      "parent_id": null,
+      "title": "Part 4 – Về đích Listening",
+      "description": null,
+      "order_index": 10,
+      "part_no": 11,
+      "lesson_count": 8,
+      "free_count": 1
+    },
+    {
+      "id": "4ae9f3d1-7119-44e1-92d5-355ac023020f",
+      "parent_id": null,
+      "title": "Part 5 – Ngữ pháp là chuyện nhỏ",
+      "description": null,
+      "order_index": 11,
+      "part_no": 12,
+      "lesson_count": 5,
+      "free_count": 1
+    },
+    {
+      "id": "426d700f-9661-4882-af05-915bc85ea852",
+      "parent_id": null,
+      "title": "Part 6 - Đọc hiểu trong tích tắc",
+      "description": null,
+      "order_index": 12,
+      "part_no": 13,
+      "lesson_count": 3,
+      "free_count": 1
+    },
+    {
+      "id": "1c86520f-acb0-45a7-ad7a-607771ca4b5c",
+      "parent_id": null,
+      "title": "Part 7 – Đại chiến TOEIC",
+      "description": null,
+      "order_index": 13,
+      "part_no": 14,
+      "lesson_count": 8,
+      "free_count": 0
+    },
+    {
+      "id": "b035a963-296c-47fa-adbd-18193ef26dd6",
+      "parent_id": null,
+      "title": "Tổng kết & luyện đề",
+      "description": null,
+      "order_index": 14,
+      "part_no": 15,
+      "lesson_count": 7,
+      "free_count": 1
+    }
+  ],
+  "tests": [
+    {
+      "id": "8dd81b9f-6c86-491a-b8aa-f2778daeb4ac",
+      "title": "Test 01",
+      "collection": "2028",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "4f73f5f5-f3b3-4957-934b-868b06518928",
+      "title": "Test 01",
+      "collection": "THITOEIC 2026",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "0c32ff57-71b8-46ee-8d40-e14d14340a6e",
+      "title": "Test 02",
+      "collection": "THITOEIC 2026",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "8cf5cf9d-cf40-4ad9-a9fe-d2626efcbba6",
+      "title": "Test 02",
+      "collection": "2028",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "4fa54ca2-3f78-4d43-8031-72a9df98a23c",
+      "title": "Test 02",
+      "collection": "THITOEIC 2025",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "68b47387-e8a2-41ea-ad1f-e691eaf3c86c",
+      "title": "Test 03",
+      "collection": "2028",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "b711d3ef-dee5-442b-93f3-10a71dac65f8",
+      "title": "Test 03",
+      "collection": "THITOEIC 2025",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "109f9119-f98a-40d0-beb7-a970e4a13cd0",
+      "title": "Test 03",
+      "collection": "THITOEIC 2026",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "01bfa25c-471c-401c-a739-5d2e67ff3bf3",
+      "title": "Test 04",
+      "collection": "2028",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "d6d3185d-168a-44fe-b5cd-c713222bf16c",
+      "title": "Test 04",
+      "collection": "THITOEIC 2026",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "7b1d2cdd-9f83-4787-b801-db1bb63caa5a",
+      "title": "Test 05",
+      "collection": "THITOEIC 2026",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "b393e61f-17be-4b21-b3c4-64a1b02cb770",
+      "title": "Test 05",
+      "collection": "2028",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "93337f89-d62c-406f-877f-97c9ba02f2cf",
+      "title": "Test 06",
+      "collection": "THITOEIC 2026",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 26,
+        "3": 38,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "19c6029a-bb74-4094-a9ad-89280f19ff26",
+      "title": "Test 07",
+      "collection": "THITOEIC 2026",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "64d36480-0c4c-434f-8624-a852b63a6222",
+      "title": "Test 08",
+      "collection": "THITOEIC 2026",
+      "duration_minutes": 120,
+      "question_count": 0,
+      "parts": {}
+    },
+    {
+      "id": "750380e8-86b7-43c8-9f12-006860d9d056",
+      "title": "Test 09",
+      "collection": "THITOEIC 2026",
+      "duration_minutes": 120,
+      "question_count": 0,
+      "parts": {}
+    },
+    {
+      "id": "4d557f02-8bef-4703-8ea0-2863082d0ca9",
+      "title": "Test 10",
+      "collection": "THITOEIC 2027",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "1273c66f-9b72-4da8-ad32-ac2c6b6fd813",
+      "title": "Test 10",
+      "collection": "THITOEIC 2026",
+      "duration_minutes": 120,
+      "question_count": 0,
+      "parts": {}
+    },
+    {
+      "id": "19ec0fa4-6213-41e1-81c7-f6495f764e5d",
+      "title": "Test 2",
+      "collection": "THITOEIC 2027",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "405c3a80-c507-40f8-8a91-590485d86d9e",
+      "title": "Test 3",
+      "collection": "THITOEIC 2027",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "def5c483-14bd-4e5b-bd6f-6ace6953586e",
+      "title": "Test 4",
+      "collection": "THITOEIC 2027",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "5a041ab8-dafd-4966-bf07-97fe78ee6e8e",
+      "title": "Test 5",
+      "collection": "THITOEIC 2027",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "53d8de6b-5d58-433f-abd6-423348d2fda1",
+      "title": "Test 6",
+      "collection": "THITOEIC 2027",
+      "duration_minutes": 120,
+      "question_count": 194,
+      "parts": {
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "2912e738-ab51-4bc0-9105-5a29d7538939",
+      "title": "Test 7",
+      "collection": "THITOEIC 2027",
+      "duration_minutes": 120,
+      "question_count": 199,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 29,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    },
+    {
+      "id": "7e474c2e-2bbe-4b7e-89d8-1771216537ca",
+      "title": "Test 9",
+      "collection": "THITOEIC 2027",
+      "duration_minutes": 120,
+      "question_count": 200,
+      "parts": {
+        "1": 6,
+        "2": 25,
+        "3": 39,
+        "4": 30,
+        "5": 30,
+        "6": 16,
+        "7": 54
+      }
+    }
+  ],
+  "vocabCollections": [
+    {
+      "id": "09481bd7-0df9-4d18-a3ca-1df5ed6e2cde",
+      "slug": "1000-tu-toeic-50-ngay",
+      "title": "1000 từ TOEIC — Lộ trình 50 ngày",
+      "level": "B1-B2",
+      "lesson_count": 50,
+      "word_count": 1000
+    },
+    {
+      "id": "c186bb47-45e6-4cac-ad3f-a144f187325a",
+      "slug": "toeic-600",
+      "title": "600 TỪ VỰNG TOEIC",
+      "level": null,
+      "lesson_count": 50,
+      "word_count": 600
+    },
+    {
+      "id": "aa41508f-1427-4c30-8242-14ee919b9b3d",
+      "slug": "cum-tu-thong-dung",
+      "title": "CỤM TỪ THÔNG DỤNG",
+      "level": "All levels",
+      "lesson_count": 8,
+      "word_count": 112
+    },
+    {
+      "id": "4f5e2a85-c1b3-4e7a-9840-2b0b0fbc138a",
+      "slug": "toeic-450",
+      "title": "TOEIC 450+",
+      "level": "A2",
+      "lesson_count": 15,
+      "word_count": 300
+    },
+    {
+      "id": "142dc2a8-784c-4a63-afe7-85f0f08fcb75",
+      "slug": "ets-2023",
+      "title": "ETS 2023",
+      "level": null,
+      "lesson_count": 10,
+      "word_count": 800
+    },
+    {
+      "id": "d6d7538e-3f56-45b8-814d-85652c8a2d64",
+      "slug": "toeic-550",
+      "title": "TOEIC 550+",
+      "level": "B1",
+      "lesson_count": 15,
+      "word_count": 300
+    },
+    {
+      "id": "716ce655-861d-4a4b-a38b-b83ce383b4cd",
+      "slug": "ets-2024",
+      "title": "ETS 2024",
+      "level": null,
+      "lesson_count": 10,
+      "word_count": 800
+    },
+    {
+      "id": "d20ed3fa-c360-4fcb-b8e8-6dd68f7360e5",
+      "slug": "toeic-650",
+      "title": "TOEIC 650+",
+      "level": "B2",
+      "lesson_count": 15,
+      "word_count": 300
+    },
+    {
+      "id": "5102676e-5fe7-45c5-87b6-d0430daf44ab",
+      "slug": "toeic-800",
+      "title": "TOEIC 800+",
+      "level": "C1",
+      "lesson_count": 15,
+      "word_count": 300
+    },
+    {
+      "id": "7122fcfa-d490-4999-99e4-9cef9f905eb7",
+      "slug": "toeic-master",
+      "title": "TOEIC MASTER",
+      "level": null,
+      "lesson_count": 3,
+      "word_count": 36
+    },
+    {
+      "id": "cbd4d359-ddb0-46d2-b52d-6e74d6b63a55",
+      "slug": "toeic-part-1",
+      "title": "TỪ VỰNG PART 1",
+      "level": "All levels",
+      "lesson_count": 5,
+      "word_count": 100
+    },
+    {
+      "id": "c11db8b3-1a83-4c76-bf02-9ed6ad60207b",
+      "slug": "toeic-part-2",
+      "title": "TỪ VỰNG PART 2",
+      "level": "All levels",
+      "lesson_count": 6,
+      "word_count": 120
+    }
+  ],
+  "grammarTopics": [
+    {
+      "id": "bbf0a4d3-f2ca-4e0f-81b1-466e49ad3d7e",
+      "slug": "present-simple",
+      "title": "Present Simple",
+      "level": "Beginner",
+      "category": "Thì"
+    },
+    {
+      "id": "4c70f9c9-79cb-4884-be88-b75bad88fb66",
+      "slug": "tu-loai-trong-toeic-parts-of-speech",
+      "title": "Từ loại trong TOEIC (Parts of Speech)",
+      "level": "Beginner",
+      "category": "Từ loại"
+    },
+    {
+      "id": "23e7ddeb-cb91-45ea-b9ae-805393fb9dd4",
+      "slug": "thi-hien-tai-tiep-dien-present-continuous-i5za",
+      "title": "Thì Hiện tại tiếp diễn (Present Continuous)",
+      "level": "Beginner",
+      "category": "Thì"
+    },
+    {
+      "id": "9778e8fb-e709-4fbb-8f23-254a60bffecf",
+      "slug": "thi-hien-tai-hoan-thanh-tiep-dien-present-perfect-continuous",
+      "title": "Thì Hiện tại hoàn thành tiếp diễn (Present Perfect Continuous)",
+      "level": "Intermediate",
+      "category": "Thì"
+    },
+    {
+      "id": "6510551a-2a5b-4ba4-99e0-6371b7f69b36",
+      "slug": "thi-qua-khu-don-past-simple",
+      "title": "Thì Quá khứ đơn (Past Simple)",
+      "level": "Beginner",
+      "category": "Thì"
+    },
+    {
+      "id": "ec0f8d2b-83c9-4b44-aaa3-76b0f8b022c8",
+      "slug": "thi-hien-tai-hoan-thanh-present-perfect",
+      "title": "Thì Hiện tại hoàn thành (Present Perfect)",
+      "level": "Beginner",
+      "category": "Thì"
+    },
+    {
+      "id": "b9bc9906-7c13-4ba6-b002-e817d45d88d3",
+      "slug": "thi-qua-khu-tiep-dien-past-continuous",
+      "title": "Thì Quá Khứ Tiếp Diễn (Past Continuous)",
+      "level": "Intermediate",
+      "category": "Thì"
+    },
+    {
+      "id": "dffac116-41ac-47d7-b19b-fff4eed33d30",
+      "slug": "thi-qua-khu-hoan-thanh-past-perfect",
+      "title": "Thì Quá Khứ Hoàn Thành (Past Perfect)",
+      "level": "Intermediate",
+      "category": "Thì"
+    },
+    {
+      "id": "74018123-31e0-4fad-bc45-7c0c2867da96",
+      "slug": "thi-qua-khu-hoan-thanh-tiep-dien-past-perfect-continuous",
+      "title": "Thì Quá Khứ Hoàn Thành Tiếp Diễn (Past Perfect Continuous)",
+      "level": "Intermediate",
+      "category": "Thì"
+    },
+    {
+      "id": "3211d017-f2cc-462d-8785-bf454c72491d",
+      "slug": "thi-tuong-lai-don-future-simple",
+      "title": "Thì Tương Lai Đơn (Future Simple)",
+      "level": "Beginner",
+      "category": "Thì"
+    },
+    {
+      "id": "c9fd7f38-4e91-4248-9b11-97374a5423a5",
+      "slug": "thi-tuong-lai-tiep-dien-future-continuous",
+      "title": "Thì Tương lai tiếp diễn (Future Continuous)",
+      "level": "Intermediate",
+      "category": "Thì"
+    },
+    {
+      "id": "ed784d91-7114-4607-864b-26f23727b81b",
+      "slug": "thi-tuong-lai-hoan-thanh-future-perfect",
+      "title": "Thì Tương Lai Hoàn Thành (Future Perfect)",
+      "level": "Intermediate",
+      "category": "Thì"
+    }
+  ],
+  "blogPosts": [
+    {
+      "id": "c115a3c2-4abe-4015-9bb5-4b0773e174ca",
+      "slug": "thang-diem-toeic",
+      "title": "Thang điểm TOEIC & cách tính điểm TOEIC 2026 (Bảng quy đổi chuẩn)",
+      "category": "material",
+      "excerpt": "Thang điểm TOEIC 990, bảng quy đổi số câu đúng sang điểm Listening & Reading, cách tính điểm TOEIC 2 kỹ năng và 4 kỹ năng, mức điểm TOEIC quy đổi CEFR."
+    },
+    {
+      "id": "58b8f7d6-635a-42bc-9834-fcb9ffdda8fb",
+      "slug": "toeic-700-tuong-duong-ielts-bao-nhieu",
+      "title": "TOEIC 700 tương đương IELTS bao nhiêu?",
+      "category": "experience",
+      "excerpt": "Giải đáp chi tiết TOEIC 700 tương đương IELTS bao nhiêu. Xem bảng quy đổi điểm TOEIC sang IELTS chuẩn nhất 2026 để lựa chọn chứng chỉ phù hợp cho sự nghiệp."
+    },
+    {
+      "id": "e6c3940c-9478-4163-bfc9-d4e283993f9b",
+      "slug": "hoc-tieng-anh-qua-ung-dung-di-dong",
+      "title": "Học tiếng Anh qua ứng dụng di động: Phương pháp, ưu nhược điểm và lộ trình",
+      "category": "strategy",
+      "excerpt": "Cẩm nang học tiếng Anh qua ứng dụng di động hiệu quả: chọn app theo kỹ năng, so sánh web app và app cài đặt, lịch học 15–30 phút mỗi ngày cho người bận rộn."
+    },
+    {
+      "id": "b73529cc-0432-4b80-9d03-1496d7d3a53f",
+      "slug": "thi-toeic-2-ky-nang-bao-nhieu-tien",
+      "title": "Thi TOEIC 2 kỹ năng bao nhiêu tiền? Cập nhật lệ phí mới nhất 2026",
+      "category": "experience",
+      "excerpt": "Thi TOEIC 2 kỹ năng bao nhiêu tiền? Cập nhật lệ phí thi mới nhất năm 2026 tại IIG Việt Nam cho sinh viên và người đi làm. Click xem ngay để chuẩn bị ngân sách!"
+    },
+    {
+      "id": "7f8effc3-3089-4bfc-a3a3-c0de846dab99",
+      "slug": "cac-ung-dung-hoc-tu-vung-pho-bien",
+      "title": "Các ứng dụng học từ vựng tiếng Anh phổ biến: Nên chọn app nào?",
+      "category": "experience",
+      "excerpt": "Đánh giá 8 ứng dụng học từ vựng tiếng Anh phổ biến (Anhngu24h.com, Duolingo, Quizlet, Anki, Memrise, Busuu, Lingvist, Drops) kèm website chính thức, ảnh giao diện thật, chi phí và cách chọn app theo mục tiêu."
+    },
+    {
+      "id": "50f213c3-c2e5-418e-8f0d-19e3290d23bd",
+      "slug": "thi-toeic-4-ky-nang-bao-nhieu-tien",
+      "title": "Thi TOEIC 4 kỹ năng bao nhiêu tiền? Cập nhật lệ phí mới nhất 2026",
+      "category": "experience",
+      "excerpt": "Thi TOEIC 4 kỹ năng bao nhiêu tiền? Cập nhật lệ phí thi TOEIC 4 kỹ năng mới nhất 2026 tại IIG Việt Nam. Xem ngay để chuẩn bị ngân sách và lộ trình thi hiệu quả!"
+    }
+  ],
+  "sampleQuestions": [
+    {
+      "id": "22c086f2-adcf-4243-aa4a-7bf72c5df6f3",
+      "prompt": "Subscribers to our digital newsletter will receive updates about upcoming events _______.",
+      "choices": [
+        "periodic",
+        "periodically",
+        "periodical",
+        "period"
+      ],
+      "correct_index": 1,
+      "explanation": "Cần một trạng từ để bổ nghĩa cho động từ \"receive\" (nhận cập nhật một cách định kỳ). \"periodically\" là trạng từ duy nhất phù hợp để bổ nghĩa cho hành động này."
+    },
+    {
+      "id": "19c76b40-6fdf-4d08-abf6-2888afaf91eb",
+      "prompt": "Mr. Kincaid will present the new marketing strategy _______ the regional directors next Tuesday.",
+      "choices": [
+        "to",
+        "on",
+        "with",
+        "by"
+      ],
+      "correct_index": 0,
+      "explanation": "Cấu trúc chuẩn là \"present something to someone\" (trình bày, giới thiệu cái gì cho ai). Giới từ \"to\" là đáp án chính xác."
+    },
+    {
+      "id": "6a9a56db-fd53-4d60-9630-cd73d185c16d",
+      "prompt": "Lumina _______ its annual corporate charity gala next month to support local educational programs.",
+      "choices": [
+        "hosts",
+        "hosting",
+        "will host",
+        "hosted"
+      ],
+      "correct_index": 2,
+      "explanation": "Trạng từ chỉ thời gian \"next month\" (tháng tới) biểu thị một hành động sẽ xảy ra trong tương lai. Do đó thì tương lai đơn \"will host\" là đáp án đúng."
+    }
+  ],
+  "sampleWords": [
+    {
+      "word": "after which",
+      "pos": "phrase",
+      "ipa": "UK /ˈɑːf.tər wɪtʃ/ · US /ˈæf.tər wɪtʃ/",
+      "meaning_vi": "sau đó",
+      "example_en": "The meeting ends at noon, after which we'll have lunch.",
+      "example_vi": "Cuộc họp kết thúc vào buổi trưa, sau đó chúng ta sẽ ăn trưa.",
+      "audio_url": null
+    },
+    {
+      "word": "close down",
+      "pos": "phrasal verb",
+      "ipa": "UK /kləʊz daʊn/ · US /kloʊz daʊn/",
+      "meaning_vi": "đóng cửa, ngừng hoạt động",
+      "example_en": "The factory will close down next month.",
+      "example_vi": "Nhà máy sẽ đóng cửa vào tháng tới.",
+      "audio_url": null
+    },
+    {
+      "word": "transportation agency",
+      "pos": "noun phrase",
+      "ipa": "UK /ˌtrænspɔːˈteɪʃn ˈeɪdʒənsi/ · US /ˌtrænspɔːrˈteɪʃn ˈeɪdʒənsi/",
+      "meaning_vi": "cơ quan vận tải",
+      "example_en": "The transportation agency announced a plan.",
+      "example_vi": "Cơ quan vận tải đã công bố một kế hoạch.",
+      "audio_url": null
+    },
+    {
+      "word": "media relations",
+      "pos": "noun phrase",
+      "ipa": "UK /ˈmiːdiə rɪˈleɪʃnz/ · US /ˈmiːdiə rɪˈleɪʃnz/",
+      "meaning_vi": "quan hệ truyền thông",
+      "example_en": "email our media relations department",
+      "example_vi": "gửi email cho bộ phận quan hệ truyền thông của chúng tôi",
+      "audio_url": null
+    }
+  ],
+  "sampleDictation": [
+    {
+      "id": "6c51cd07-b391-4b4a-a1de-f4d86365800d",
+      "part": 2,
+      "sentence": "Our office assistant.",
+      "tokens": [
+        {
+          "w": "Our",
+          "blank": false
+        },
+        {
+          "w": "office",
+          "blank": true
+        },
+        {
+          "w": "assistant.",
+          "blank": false
+        }
+      ],
+      "blanks": [
+        {
+          "i": 1,
+          "w": "office"
+        }
+      ],
+      "translation_vi": "Trợ lý văn phòng của chúng ta.",
+      "audio_url": "https://xvywtnzyneitgazgkmom.supabase.co/storage/v1/object/public/question-media/audio/dautoeic/ad780150/part_2/test_1_ad780150_part_2_q_10_a657cd.mp3",
+      "audio_start_ms": 6720,
+      "audio_end_ms": 8159
+    },
+    {
+      "id": "d10e5bab-e4aa-40ea-a458-1008f4e3e0b5",
+      "part": 2,
+      "sentence": "Can I place an order online?",
+      "tokens": [
+        {
+          "w": "Can",
+          "blank": false
+        },
+        {
+          "w": "I",
+          "blank": false
+        },
+        {
+          "w": "place",
+          "blank": false
+        },
+        {
+          "w": "an",
+          "blank": false
+        },
+        {
+          "w": "order",
+          "blank": true
+        },
+        {
+          "w": "online?",
+          "blank": false
+        }
+      ],
+      "blanks": [
+        {
+          "i": 4,
+          "w": "order"
+        }
+      ],
+      "translation_vi": "Tôi có thể đặt hàng trực tuyến không?",
+      "audio_url": "https://xvywtnzyneitgazgkmom.supabase.co/storage/v1/object/public/question-media/audio/dautoeic/a16befda/part_2/test_7_a16befda_part_2_q_23_e3d528.mp3",
+      "audio_start_ms": 2238,
+      "audio_end_ms": 4140
+    },
+    {
+      "id": "721ea631-d36c-48d4-b0e2-4b0fd958c932",
+      "part": 1,
+      "sentence": "Some shopping bags have been placed on a train platform.",
+      "tokens": [
+        {
+          "w": "Some",
+          "blank": false
+        },
+        {
+          "w": "shopping",
+          "blank": true
+        },
+        {
+          "w": "bags",
+          "blank": false
+        },
+        {
+          "w": "have",
+          "blank": false
+        },
+        {
+          "w": "been",
+          "blank": false
+        },
+        {
+          "w": "placed",
+          "blank": true
+        },
+        {
+          "w": "on",
+          "blank": false
+        },
+        {
+          "w": "a",
+          "blank": false
+        },
+        {
+          "w": "train",
+          "blank": false
+        },
+        {
+          "w": "platform.",
+          "blank": false
+        }
+      ],
+      "blanks": [
+        {
+          "i": 1,
+          "w": "shopping"
+        },
+        {
+          "i": 5,
+          "w": "placed"
+        }
+      ],
+      "translation_vi": "Một vài túi mua sắm đã được đặt trên sân ga xe lửa.",
+      "audio_url": "https://xvywtnzyneitgazgkmom.supabase.co/storage/v1/object/public/question-media/audio/dautoeic/388d2017/part_1/test_2_388d2017_part_1_q_2_8ecf36.mp3",
+      "audio_start_ms": 6845,
+      "audio_end_ms": 10769
+    }
+  ]
+}

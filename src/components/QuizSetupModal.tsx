@@ -16,11 +16,20 @@ import { getPaidProductId } from "@/lib/purchases"
 
 type Lang = "en" | "vi"
 
+export type QuizUiVariant = "basic" | "v2"
 export type QuizMode = "practice" | "exam" | "hard"
 export type OrderMode = "original" | "random"
 export type TimeOption = "unlimited" | "midterm30" | "final60"
 
+const V2_UI_EXCLUDED_SUBJECT_IDS = new Set<string>([
+  "tieng-anh-dau-vao",
+  "tadv-traphi",
+  "tieng-anh-3",
+  "toeic",
+])
+
 export type QuizSetupValues = {
+  uiVariant?: QuizUiVariant
   questionOrder: OrderMode
   answerOrder: OrderMode
   mode: QuizMode
@@ -51,6 +60,7 @@ export function QuizSetupModal({
   const titleId = useId()
   const [visible, setVisible] = useState(false)
   const [state, setState] = useState<"open" | "closed">("closed")
+  const [uiVariant, setUiVariant] = useState<QuizUiVariant>("basic")
   const [questionOrder, setQuestionOrder] = useState<OrderMode>("original")
   const [mode, setMode] = useState<QuizMode>("practice")
   const [timeOption, setTimeOption] = useState<TimeOption>("final60")
@@ -59,6 +69,7 @@ export function QuizSetupModal({
 
   useEffect(() => {
     if (open && exam) {
+      setUiVariant("basic")
       setQuestionOrder("original")
       setMode("practice")
       setTimeOption(exam.type === "midterm" ? "midterm30" : "final60")
@@ -92,6 +103,7 @@ export function QuizSetupModal({
   const durationMinutes =
     timeOption === "midterm30" ? 30 : timeOption === "final60" ? 60 : 0
   const showDownloadPdf = Boolean(onDownloadPdf && subject && getPaidProductId(subject.code) === null && isSubjectDownloadable(subject.id, displayOverrides))
+  const showUiSelector = !V2_UI_EXCLUDED_SUBJECT_IDS.has(subject.id)
 
   return (
     <PickerModalShell
@@ -118,6 +130,7 @@ export function QuizSetupModal({
             className="lp-btn lp-btn--primary lp-btn--sm"
             onClick={() =>
               onStart({
+                uiVariant: showUiSelector ? uiVariant : "basic",
                 questionOrder,
                 answerOrder: "original",
                 mode,
@@ -132,6 +145,25 @@ export function QuizSetupModal({
       }
     >
       <div className="space-y-5">
+          {showUiSelector ? (
+            <OptionGroup label={t.interfaceLabel}>
+              <button
+                type="button"
+                className={cn("lp-chip min-w-0 flex-1 whitespace-normal text-center leading-4", uiVariant === "basic" && "is-active")}
+                onClick={() => setUiVariant("basic")}
+              >
+                {t.uiBasic}
+              </button>
+              <button
+                type="button"
+                className={cn("lp-chip min-w-0 flex-1 whitespace-normal text-center leading-4", uiVariant === "v2" && "is-active")}
+                onClick={() => setUiVariant("v2")}
+              >
+                {t.uiV2}
+              </button>
+            </OptionGroup>
+          ) : null}
+
           <OptionGroup label={t.questionOrder}>
             <button
               type="button"

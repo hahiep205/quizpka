@@ -25,13 +25,14 @@ function WarningTriangleIcon({ className }: { className?: string }) {
   )
 }
 
-export function QuestionReport({ question, questionNumber, examTitle, subjectName, signedIn, t }: {
+export function QuestionReport({ question, questionNumber, examTitle, subjectName, signedIn, t, variant = "basic" }: {
   question: Question
   questionNumber: number
   examTitle: string
   subjectName: string
   signedIn: boolean
   t: T
+  variant?: "basic" | "v2"
 }) {
   const [open, setOpen] = useState(false)
   const [kind, setKind] = useState<QuestionReportKind | null>(null)
@@ -74,6 +75,133 @@ export function QuestionReport({ question, questionNumber, examTitle, subjectNam
       .then(() => setResult({ ok: true, message: t.reportSent }))
       .catch((error: unknown) => setResult({ ok: false, message: error instanceof Error ? error.message : t.reportFailed }))
       .finally(() => setSending(false))
+  }
+
+  if (variant === "v2") {
+    return (
+      <>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          title={t.reportButton}
+          aria-label={`${t.reportButton} ${questionNumber}`}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-sky-300/15 bg-[#122242]/90 text-sky-200/80 transition-colors hover:border-amber-400/50 hover:bg-amber-500/15 hover:text-amber-300 active:scale-95 sm:h-10 sm:w-10"
+          style={{ touchAction: "manipulation" }}
+        >
+          <span className="flex h-5 w-5 shrink-0 items-center justify-center">
+            <WarningTriangleIcon className="h-[18px] w-[18px]" />
+          </span>
+        </button>
+        <Dialog
+          open={open}
+          onClose={close}
+          title={t.reportTitle}
+          closeLabel={t.reportCancel}
+          className="z-[95] bg-[#020617]/75"
+          panelClassName="max-h-[calc(100dvh_-_2rem)] w-full max-w-[500px] overflow-hidden rounded-[16px] border border-sky-300/20 bg-[#0c162a] text-white shadow-[0_20px_50px_rgba(2,6,23,0.75)]"
+        >
+          <div className="flex items-center justify-between gap-3 border-b border-sky-300/12 px-5 py-4">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-amber-400/30 bg-amber-500/15 text-amber-300">
+                <WarningTriangleIcon className="h-4 w-4" />
+              </span>
+              <h3 className="text-[16px] font-extrabold tracking-[-0.01em] text-white">{t.reportTitle}</h3>
+            </div>
+            <button
+              type="button"
+              className="flex h-8 w-8 items-center justify-center rounded-[9px] border border-sky-300/15 bg-white/5 text-sky-100 transition-colors hover:bg-white/10"
+              onClick={close}
+              aria-label={t.reportCancel}
+            >
+              <X className="h-4 w-4" strokeWidth={2} />
+            </button>
+          </div>
+
+          <div className="max-h-[calc(100dvh_-_13rem)] space-y-3.5 overflow-y-auto px-5 py-4">
+            <p className="whitespace-pre-line rounded-[12px] border border-sky-300/15 bg-[#081122] px-4 py-3 text-[13px] font-medium leading-6 text-sky-100/90">
+              <span className="font-extrabold text-[#7DD3FC]">{t.question} {questionNumber}: </span>
+              {truncate(question.prompt, 280)}
+            </p>
+
+            {!signedIn ? (
+              <p role="status" className="rounded-[12px] border border-amber-400/35 bg-amber-500/15 px-4 py-3 text-[13px] font-bold text-amber-200">
+                {t.reportLoginRequired}
+              </p>
+            ) : (
+              <div role="radiogroup" aria-label={t.reportTitle} className="flex flex-col gap-2.5">
+                {kinds.map((option) => {
+                  const selected = kind === option.id
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      onClick={() => { setKind(option.id); setResult(null) }}
+                      className={cn(
+                        "flex w-full items-center gap-3 rounded-[12px] border px-4 py-3.5 text-left text-[14px] font-bold transition-colors",
+                        selected
+                          ? "border-amber-400/75 bg-amber-500/15 text-amber-100 shadow-[0_0_0_1px_rgba(251,191,36,0.35)]"
+                          : "border-sky-300/15 bg-[#122242]/80 text-sky-100 hover:border-sky-300/35 hover:bg-[#172c54]",
+                      )}
+                      style={{ touchAction: "manipulation" }}
+                    >
+                      <span
+                        className={cn(
+                          "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2",
+                          selected ? "border-amber-400" : "border-sky-300/30",
+                        )}
+                      >
+                        {selected ? <span className="h-2.5 w-2.5 rounded-full bg-amber-400" /> : null}
+                      </span>
+                      {option.label}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+
+            {result ? (
+              <p
+                role="status"
+                className={cn(
+                  "rounded-[12px] border px-4 py-3 text-[13px] font-bold",
+                  result.ok
+                    ? "border-emerald-400/35 bg-emerald-500/15 text-emerald-200"
+                    : "border-rose-400/35 bg-rose-500/15 text-rose-200",
+                )}
+              >
+                {result.message}
+              </p>
+            ) : null}
+          </div>
+
+          <div className="flex flex-col-reverse gap-2.5 border-t border-sky-300/12 bg-[#091224] px-5 py-3.5 sm:flex-row sm:justify-end">
+            {result?.ok || !signedIn ? (
+              <button type="button" className="qv2-pill-btn qv2-pill-btn--primary w-full py-2.5 sm:w-auto sm:min-w-[130px]" onClick={close}>
+                {t.continue}
+              </button>
+            ) : (
+              <>
+                <button type="button" className="qv2-pill-btn w-full py-2.5 sm:w-auto sm:min-w-[110px]" onClick={close}>
+                  {t.reportCancel}
+                </button>
+                <button
+                  type="button"
+                  className="qv2-pill-btn qv2-pill-btn--primary w-full py-2.5 sm:w-auto sm:min-w-[150px]"
+                  disabled={!kind || sending}
+                  onClick={handleConfirm}
+                >
+                  {sending ? t.reportSending : t.reportConfirm}
+                </button>
+              </>
+            )}
+          </div>
+        </Dialog>
+      </>
+    )
   }
 
   return (

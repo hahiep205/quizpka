@@ -1,0 +1,1314 @@
+/* ============================================================================
+   V2 Quiz UI — QuizPKA Brand Navy Grid Stage & 3D Sky-Blue Option Cards
+   Performance-tuned (GPU-composited transitions, CSS containment, zero tap lag)
+   Exact responsive tuning across all 9 device breakpoints:
+   1. Mobile Small   : 320px  – 374px
+   2. Mobile         : 375px  – 424px
+   3. Mobile Large   : 425px  – 575px
+   4. Tablet         : 576px  – 767px
+   5. Tablet Large   : 768px  – 991px
+   6. Laptop         : 992px  – 1199px
+   7. Desktop        : 1200px – 1399px
+   8. Large Desktop  : 1400px – 1919px
+   9. 2K / 4K        : >= 1920px
+   ============================================================================ */
+
+@keyframes qv2-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes qv2-drawer-in {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes qv2-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.qv2-stage {
+  --qv2-grid: 24px;
+  --qv2-lip: 4px;
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: #0b162c;
+  background-image:
+    linear-gradient(to right, rgba(125, 211, 252, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(125, 211, 252, 0.055) 1px, transparent 1px),
+    radial-gradient(ellipse 82% 68% at 50% 42%, #132a52 0%, #0d1d3b 55%, #081226 100%);
+  background-size: var(--qv2-grid) var(--qv2-grid), var(--qv2-grid) var(--qv2-grid), 100% 100%;
+  background-position: center top, center top, center center;
+  color: #f8fafc;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* --- Top Chrome (no expensive sticky backdrop-blur repaint) --- */
+.qv2-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(8, 16, 33, 0.95);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.12);
+  contain: layout style;
+}
+
+.qv2-topbar-inner {
+  margin-inline: auto;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+}
+
+.qv2-topbar-meta {
+  display: none;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.qv2-topbar-label {
+  display: none;
+}
+
+.qv2-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 9px;
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  background: rgba(7, 14, 29, 0.92);
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.qv2-progress-track {
+  height: 2.5px;
+  width: 100%;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.qv2-progress-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #129bdc 0%, #1cb0f6 60%, #7dd3fc 100%);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* --- Main Stage --- */
+.qv2-main {
+  margin-inline: auto;
+  display: flex;
+  width: 100%;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px 10px calc(20px + env(safe-area-inset-bottom, 0px));
+}
+
+.qv2-main--single {
+  justify-content: center;
+}
+
+.qv2-sections-wrap {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 28px;
+  padding-block: 6px;
+  animation: qv2-enter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.qv2-sections-wrap--single {
+  margin-block: auto;
+  gap: 20px;
+  padding-block: 8px;
+}
+
+.qv2-section {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* --- Question Card & Overlapping Counter Pill --- */
+.qv2-question-card {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  background: rgba(11, 19, 37, 0.95);
+  border: 1px solid rgba(125, 211, 252, 0.12);
+  border-radius: 10px;
+  padding: 22px 14px 44px;
+  box-shadow:
+    0 12px 32px rgba(2, 6, 23, 0.5),
+    inset 0 1px 0 rgba(186, 230, 253, 0.06);
+  contain: layout style;
+}
+
+.qv2-counter-pill {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  background: #070e1d;
+  border: 1px solid rgba(28, 176, 246, 0.38);
+  border-radius: 9999px;
+  padding: 2px 11px;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: #7dd3fc;
+  box-shadow: 0 3px 10px rgba(2, 6, 23, 0.55);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.qv2-question-text {
+  white-space: pre-line;
+  text-align: center;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #f8fafc;
+  overflow-wrap: anywhere;
+  padding-inline: 4px;
+}
+
+/* --- Options Grid --- */
+.qv2-options-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.qv2-option {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 68px;
+  padding: 14px 16px;
+  border-radius: 9px;
+  border: 1px solid rgba(186, 230, 253, 0.14);
+  background: linear-gradient(180deg, #2b6ea8 0%, #20578a 48%, #18446e 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.28),
+    0 var(--qv2-lip) 0 #0f2d4b,
+    0 10px 22px rgba(2, 6, 23, 0.42);
+  touch-action: manipulation;
+  contain: layout style paint;
+  transition:
+    transform 110ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 150ms ease;
+  cursor: pointer;
+}
+
+/* Specular top sheen */
+.qv2-option::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 68% 30% at 50% 0%,
+    rgba(186, 230, 253, 0.26) 0%,
+    rgba(186, 230, 253, 0) 100%
+  );
+  pointer-events: none;
+}
+
+/* GPU-composited hover highlight overlay (avoids repainting gradient/shadow) */
+.qv2-option::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .qv2-option:hover:not(:disabled) {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .qv2-option:hover:not(:disabled)::after {
+    opacity: 1;
+  }
+}
+
+.qv2-option:active:not(:disabled) {
+  transform: translate3d(0, 2px, 0);
+}
+
+.qv2-option:disabled {
+  cursor: default;
+}
+
+.qv2-option-text {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.qv2-option--selected {
+  background: linear-gradient(180deg, #1cb0f6 0%, #129bdc 52%, #0e7eb5 100%);
+  border-color: rgba(186, 230, 253, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 0 0 2px rgba(125, 211, 252, 0.85),
+    0 var(--qv2-lip) 0 #0a5a82,
+    0 12px 24px rgba(2, 6, 23, 0.48);
+}
+
+.qv2-option--correct {
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 54%, #15803d 100%);
+  border-color: rgba(187, 247, 208, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 0 0 2px rgba(134, 239, 172, 0.85),
+    0 var(--qv2-lip) 0 #0f5328,
+    0 12px 24px rgba(2, 6, 23, 0.44);
+}
+
+.qv2-option--wrong {
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 54%, #b91c1c 100%);
+  border-color: rgba(254, 202, 202, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 0 0 2px rgba(252, 165, 165, 0.85),
+    0 var(--qv2-lip) 0 #7f1d1d,
+    0 12px 24px rgba(2, 6, 23, 0.44);
+}
+
+.qv2-option--dimmed {
+  opacity: 0.4;
+}
+
+/* --- Media & Explanation width container --- */
+.qv2-narrow-box {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* --- Bottom Navigation --- */
+.qv2-bottom-nav {
+  margin-inline: auto;
+  margin-top: 20px;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.qv2-bottom-nav > .qv2-pill-btn {
+  flex: 1;
+}
+
+/* --- Pill Buttons --- */
+.qv2-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 9px;
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  background: rgba(11, 22, 44, 0.9);
+  color: #f1f5f9;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 10px;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background-color 110ms ease, border-color 110ms ease, transform 90ms ease, opacity 110ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .qv2-pill-btn:hover:not(:disabled) {
+    background: rgba(22, 46, 86, 0.95);
+    border-color: rgba(125, 211, 252, 0.32);
+  }
+}
+
+.qv2-pill-btn:active:not(:disabled) {
+  transform: translate3d(0, 1px, 0);
+}
+
+.qv2-pill-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.qv2-pill-btn--primary {
+  background: linear-gradient(180deg, #1cb0f6 0%, #129bdc 100%);
+  border-color: rgba(186, 230, 253, 0.4);
+  color: #ffffff;
+  box-shadow: 0 3px 0 #0d7db3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .qv2-pill-btn--primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #38bdf8 0%, #1cb0f6 100%);
+    border-color: rgba(186, 230, 253, 0.65);
+  }
+}
+
+.qv2-pill-btn--primary:active:not(:disabled) {
+  transform: translate3d(0, 2px, 0);
+  box-shadow: 0 1px 0 #0d7db3;
+}
+
+/* --- Slide-over Question Map Drawer --- */
+.qv2-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(2, 6, 23, 0.72);
+  animation: qv2-backdrop-in 140ms ease-out both;
+}
+
+.qv2-drawer {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  max-width: 100vw;
+  flex-direction: column;
+  border-left: 1px solid rgba(125, 211, 252, 0.15);
+  background: #0c162a;
+  padding: 16px;
+  color: #ffffff;
+  box-shadow: -12px 0 36px rgba(2, 6, 23, 0.65);
+  animation: qv2-drawer-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  contain: layout style;
+}
+
+.qv2-drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.qv2-drawer-tile {
+  content-visibility: auto;
+  contain-intrinsic-size: 40px 40px;
+  touch-action: manipulation;
+}
+
+/* ============================================================================
+   2. Mobile (375px – 424px) — iPhone, Android
+   ============================================================================ */
+@media (min-width: 375px) {
+  .qv2-stage {
+    --qv2-grid: 28px;
+  }
+
+  .qv2-topbar-inner {
+    gap: 8px;
+    padding: 9px 14px;
+  }
+
+  .qv2-timer-pill {
+    padding: 6px 10px;
+    font-size: 12.5px;
+  }
+
+  .qv2-pill-btn {
+    font-size: 12.5px;
+    padding: 8px 12px;
+  }
+
+  .qv2-main {
+    padding: 20px 14px calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .qv2-section {
+    gap: 22px;
+  }
+
+  .qv2-counter-pill {
+    top: -12px;
+    padding: 2px 12px;
+    font-size: 11.5px;
+  }
+
+  .qv2-question-card {
+    padding: 24px 18px 46px;
+  }
+
+  .qv2-question-text {
+    font-size: 15.5px;
+    line-height: 1.52;
+  }
+
+  .qv2-options-grid {
+    gap: 11px;
+  }
+
+  .qv2-option {
+    min-height: 76px;
+    padding: 16px 18px;
+  }
+
+  .qv2-option-text {
+    font-size: 14.5px;
+    line-height: 1.42;
+  }
+
+  .qv2-drawer {
+    max-width: 310px;
+    padding: 18px;
+  }
+}
+
+/* ============================================================================
+   3. Mobile Large (425px – 575px) — Điện thoại lớn
+   ============================================================================ */
+@media (min-width: 425px) {
+  .qv2-stage {
+    --qv2-grid: 30px;
+    --qv2-lip: 5px;
+  }
+
+  .qv2-topbar-inner {
+    padding: 10px 16px;
+  }
+
+  .qv2-main {
+    padding: 22px 16px calc(26px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .qv2-section {
+    gap: 24px;
+  }
+
+  .qv2-counter-pill {
+    padding: 2px 13px;
+    font-size: 12px;
+  }
+
+  .qv2-question-card {
+    border-radius: 11px;
+    padding: 26px 22px 48px;
+  }
+
+  .qv2-question-text {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .qv2-options-grid {
+    gap: 12px;
+  }
+
+  .qv2-option {
+    min-height: 84px;
+    padding: 18px 20px;
+    border-radius: 10px;
+  }
+
+  .qv2-option-text {
+    font-size: 15px;
+    line-height: 1.44;
+  }
+
+  .qv2-drawer {
+    max-width: 340px;
+    padding: 20px;
+  }
+}
+
+/* ============================================================================
+   4. Tablet (576px – 767px) — Tablet nhỏ
+   ============================================================================ */
+@media (min-width: 576px) {
+  .qv2-stage {
+    --qv2-grid: 34px;
+  }
+
+  .qv2-topbar-inner {
+    padding: 10px 20px;
+    gap: 10px;
+  }
+
+  .qv2-topbar-label {
+    display: inline;
+  }
+
+  .qv2-timer-pill {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .qv2-pill-btn {
+    border-radius: 10px;
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+
+  .qv2-main {
+    padding: 24px 20px calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .qv2-section {
+    gap: 28px;
+  }
+
+  .qv2-question-card,
+  .qv2-narrow-box {
+    max-width: 680px;
+  }
+
+  .qv2-question-card {
+    border-radius: 12px;
+    padding: 28px 28px 50px;
+  }
+
+  .qv2-question-text {
+    font-size: 17px;
+  }
+
+  .qv2-options-grid {
+    max-width: 720px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .qv2-option {
+    min-height: 150px;
+    padding: 20px 18px;
+  }
+
+  .qv2-option-text {
+    font-size: 15.5px;
+  }
+
+  .qv2-bottom-nav {
+    max-width: 720px;
+    margin-top: 26px;
+  }
+
+  .qv2-bottom-nav > .qv2-pill-btn {
+    flex: 0 0 auto;
+    min-width: 132px;
+  }
+
+  .qv2-drawer {
+    max-width: 350px;
+  }
+}
+
+/* ============================================================================
+   5. Tablet Large (768px – 991px) — iPad, tablet
+   ============================================================================ */
+@media (min-width: 768px) {
+  .qv2-stage {
+    --qv2-grid: 36px;
+  }
+
+  .qv2-topbar-inner {
+    padding: 11px 24px;
+  }
+
+  .qv2-topbar-meta {
+    display: flex;
+  }
+
+  .qv2-main {
+    padding: 28px 28px 32px;
+  }
+
+  .qv2-section {
+    gap: 32px;
+  }
+
+  .qv2-counter-pill {
+    top: -13px;
+    padding: 2px 14px;
+    font-size: 12.5px;
+  }
+
+  .qv2-question-card,
+  .qv2-narrow-box {
+    max-width: 780px;
+  }
+
+  .qv2-question-card {
+    padding: 30px 34px;
+  }
+
+  .qv2-question-text {
+    font-size: 18px;
+    padding-inline: 24px;
+  }
+
+  .qv2-options-grid {
+    max-width: 860px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .qv2-options-grid[data-cols="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .qv2-option {
+    min-height: 185px;
+    padding: 22px 20px;
+  }
+
+  .qv2-option-text {
+    font-size: 16.5px;
+    line-height: 1.45;
+  }
+
+  .qv2-bottom-nav {
+    max-width: 860px;
+    margin-top: 30px;
+  }
+
+  .qv2-drawer {
+    max-width: 360px;
+  }
+}
+
+/* ============================================================================
+   6. Laptop (992px – 1199px) — Laptop nhỏ
+   ============================================================================ */
+@media (min-width: 992px) {
+  .qv2-stage {
+    --qv2-grid: 38px;
+  }
+
+  .qv2-topbar-inner {
+    max-width: 1160px;
+    padding: 11px 24px;
+  }
+
+  .qv2-main {
+    max-width: 1160px;
+    padding: 28px 24px 32px;
+  }
+
+  .qv2-section {
+    gap: 34px;
+  }
+
+  .qv2-question-card,
+  .qv2-narrow-box {
+    max-width: 840px;
+  }
+
+  .qv2-question-card {
+    padding: 30px 36px;
+  }
+
+  .qv2-options-grid {
+    max-width: 1120px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .qv2-options-grid[data-cols="2"] {
+    max-width: 780px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .qv2-options-grid[data-cols="3"] {
+    max-width: 980px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .qv2-option {
+    min-height: 220px;
+    padding: 20px 16px;
+  }
+
+  .qv2-option-text {
+    font-size: 15.5px;
+    line-height: 1.44;
+  }
+
+  .qv2-bottom-nav {
+    max-width: 1120px;
+  }
+}
+
+/* ============================================================================
+   7. Desktop (1200px – 1399px) — Máy tính
+   ============================================================================ */
+@media (min-width: 1200px) {
+  .qv2-stage {
+    --qv2-grid: 40px;
+  }
+
+  .qv2-topbar-inner {
+    max-width: 1340px;
+    padding: 12px 28px;
+  }
+
+  .qv2-main {
+    max-width: 1340px;
+    padding: 32px 28px 36px;
+  }
+
+  .qv2-section {
+    gap: 38px;
+  }
+
+  .qv2-question-card,
+  .qv2-narrow-box {
+    max-width: 920px;
+  }
+
+  .qv2-question-card {
+    padding: 32px 40px;
+  }
+
+  .qv2-question-text {
+    font-size: 19px;
+  }
+
+  .qv2-options-grid {
+    max-width: 1280px;
+    gap: 16px;
+  }
+
+  .qv2-option {
+    min-height: 250px;
+    padding: 24px 20px;
+  }
+
+  .qv2-option-text {
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  .qv2-bottom-nav {
+    max-width: 1280px;
+    margin-top: 34px;
+  }
+}
+
+/* ============================================================================
+   8. Large Desktop (1400px – 1919px) — Màn hình lớn
+   ============================================================================ */
+@media (min-width: 1400px) {
+  .qv2-stage {
+    --qv2-grid: 44px;
+    --qv2-lip: 6px;
+  }
+
+  .qv2-topbar-inner {
+    max-width: 1520px;
+    padding: 13px 36px;
+  }
+
+  .qv2-pill-btn {
+    font-size: 13.5px;
+    padding: 9px 15px;
+  }
+
+  .qv2-timer-pill {
+    font-size: 13.5px;
+    padding: 7px 13px;
+  }
+
+  .qv2-main {
+    max-width: 1520px;
+    padding: 36px 36px 40px;
+  }
+
+  .qv2-section {
+    gap: 44px;
+  }
+
+  .qv2-counter-pill {
+    top: -14px;
+    padding: 3px 16px;
+    font-size: 13.5px;
+  }
+
+  .qv2-question-card,
+  .qv2-narrow-box {
+    max-width: 1020px;
+  }
+
+  .qv2-question-card {
+    border-radius: 14px;
+    padding: 36px 48px;
+  }
+
+  .qv2-question-text {
+    font-size: 20.5px;
+  }
+
+  .qv2-options-grid {
+    max-width: 1440px;
+    gap: 18px;
+  }
+
+  .qv2-option {
+    min-height: 280px;
+    padding: 28px 24px;
+    border-radius: 12px;
+  }
+
+  .qv2-option-text {
+    font-size: 18px;
+    line-height: 1.46;
+  }
+
+  .qv2-bottom-nav {
+    max-width: 1440px;
+    margin-top: 38px;
+  }
+
+  .qv2-drawer {
+    max-width: 380px;
+  }
+}
+
+/* ============================================================================
+   9. 2K / 4K (>= 1920px) — Màn hình độ phân giải cao
+   ============================================================================ */
+@media (min-width: 1920px) {
+  .qv2-stage {
+    --qv2-grid: 52px;
+    --qv2-lip: 7px;
+  }
+
+  .qv2-topbar-inner {
+    max-width: 1760px;
+    padding: 15px 48px;
+  }
+
+  .qv2-pill-btn {
+    border-radius: 11px;
+    font-size: 14.5px;
+    padding: 10px 18px;
+  }
+
+  .qv2-timer-pill {
+    border-radius: 11px;
+    font-size: 14.5px;
+    padding: 8px 15px;
+  }
+
+  .qv2-main {
+    max-width: 1760px;
+    padding: 44px 48px 48px;
+  }
+
+  .qv2-section {
+    gap: 52px;
+  }
+
+  .qv2-counter-pill {
+    top: -16px;
+    padding: 4px 18px;
+    font-size: 14.5px;
+  }
+
+  .qv2-question-card,
+  .qv2-narrow-box {
+    max-width: 1180px;
+  }
+
+  .qv2-question-card {
+    border-radius: 16px;
+    padding: 42px 56px;
+  }
+
+  .qv2-question-text {
+    font-size: 23px;
+  }
+
+  .qv2-options-grid {
+    max-width: 1680px;
+    gap: 22px;
+  }
+
+  .qv2-option {
+    min-height: 325px;
+    padding: 34px 28px;
+    border-radius: 14px;
+  }
+
+  .qv2-option-text {
+    font-size: 20.5px;
+    line-height: 1.46;
+  }
+
+  .qv2-bottom-nav {
+    max-width: 1680px;
+    margin-top: 44px;
+  }
+
+  .qv2-drawer {
+    max-width: 420px;
+    padding: 24px;
+  }
+
+  .qv2-drawer-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* ============================================================================
+   V2 Result Screen (/resultv2) — QuizPKA Brand Navy & 3D Sky-Blue Cards
+   ============================================================================ */
+
+.qv2-result-main {
+  margin-inline: auto;
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px 12px calc(28px + env(safe-area-inset-bottom, 0px));
+}
+
+.qv2-result-card {
+  position: relative;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  background: rgba(11, 19, 37, 0.95);
+  padding: 28px 16px 20px;
+  box-shadow:
+    0 18px 42px rgba(2, 6, 23, 0.58),
+    inset 0 1px 0 rgba(186, 230, 253, 0.08);
+  animation: qv2-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  contain: layout style;
+}
+
+.qv2-result-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.qv2-result-title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.qv2-result-subtitle {
+  margin-top: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgba(186, 230, 253, 0.78);
+}
+
+.qv2-score-box {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  min-height: 100px;
+  width: 100%;
+  max-width: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  background: linear-gradient(180deg, #1cb0f6 0%, #129bdc 54%, #0e7eb5 100%);
+  padding: 14px 20px;
+  text-align: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 var(--qv2-lip) 0 #0a5a82,
+    0 12px 24px rgba(2, 6, 23, 0.48);
+}
+
+.qv2-score-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 35% at 50% 0%,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.qv2-score-value {
+  position: relative;
+  z-index: 1;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.qv2-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.qv2-stat-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 11px;
+  border: 1px solid rgba(125, 211, 252, 0.14);
+  background: linear-gradient(180deg, #132548 0%, #0e1c38 100%);
+  padding: 12px 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.1),
+    0 3px 0 #071022;
+  contain: layout style paint;
+}
+
+.qv2-stat-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: rgba(186, 230, 253, 0.72);
+}
+
+.qv2-stat-value {
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.qv2-result-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+}
+
+.qv2-result-actions > .qv2-pill-btn {
+  width: 100%;
+  padding-block: 10px;
+}
+
+@media (min-width: 375px) {
+  .qv2-result-main {
+    padding: 32px 16px calc(32px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .qv2-result-card {
+    padding: 30px 20px 22px;
+  }
+
+  .qv2-result-title {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 576px) {
+  .qv2-result-main {
+    padding: 36px 24px;
+  }
+
+  .qv2-result-card {
+    max-width: 680px;
+    padding: 34px 28px 28px;
+  }
+
+  .qv2-result-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .qv2-stats-grid--6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .qv2-stats-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .qv2-result-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .qv2-result-actions > .qv2-pill-btn {
+    width: auto;
+    min-width: 132px;
+  }
+}
+
+@media (min-width: 768px) {
+  .qv2-result-card {
+    max-width: 800px;
+    padding: 38px 34px 32px;
+  }
+
+  .qv2-result-title {
+    font-size: 27px;
+  }
+
+  .qv2-score-value {
+    font-size: 38px;
+  }
+
+  .qv2-stat-tile {
+    padding: 14px 16px;
+  }
+
+  .qv2-stat-value {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 992px) {
+  .qv2-result-card {
+    max-width: 880px;
+    padding: 40px 40px 34px;
+  }
+
+  .qv2-stats-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1400px) {
+  .qv2-result-card {
+    max-width: 980px;
+    border-radius: 16px;
+    padding: 44px 48px 38px;
+  }
+
+  .qv2-result-title {
+    font-size: 30px;
+  }
+
+  .qv2-score-box {
+    min-height: 118px;
+    max-width: 240px;
+  }
+
+  .qv2-score-value {
+    font-size: 42px;
+  }
+
+  .qv2-stat-value {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .qv2-result-card {
+    max-width: 1120px;
+    border-radius: 18px;
+    padding: 52px 56px 44px;
+  }
+
+  .qv2-result-title {
+    font-size: 34px;
+  }
+
+  .qv2-result-subtitle {
+    font-size: 16px;
+  }
+
+  .qv2-score-box {
+    min-height: 132px;
+    max-width: 270px;
+  }
+
+  .qv2-score-value {
+    font-size: 48px;
+  }
+
+  .qv2-stat-tile {
+    padding: 18px 20px;
+  }
+
+  .qv2-stat-label {
+    font-size: 13px;
+  }
+
+  .qv2-stat-value {
+    font-size: 28px;
+  }
+}
+
+/* --- Reduced motion support --- */
+@media (prefers-reduced-motion: reduce) {
+  .qv2-sections-wrap,
+  .qv2-drawer,
+  .qv2-drawer-backdrop,
+  .qv2-result-card {
+    animation: none;
+  }
+
+  .qv2-option,
+  .qv2-option::after,
+  .qv2-pill-btn,
+  .qv2-progress-fill {
+    transition: none;
+  }
+}
