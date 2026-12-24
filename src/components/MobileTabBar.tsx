@@ -13,11 +13,13 @@ export function MobileTabBar<K extends string>({
   activeKey,
   onNavigate,
   ariaLabel,
+  navClassName = "lg:hidden",
 }: {
   items: Array<MobileTabItem<K>>
   activeKey: K
   onNavigate: (key: K) => void
   ariaLabel: string
+  navClassName?: string
 }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const buttonRefs = useRef(new Map<K, HTMLButtonElement>())
@@ -44,7 +46,10 @@ export function MobileTabBar<K extends string>({
 
   return (
     <nav
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-[300] px-4 pb-[calc(18px+env(safe-area-inset-bottom))] lg:hidden"
+      className={cn(
+        "pointer-events-none fixed inset-x-0 bottom-0 z-[300] px-4 pb-[calc(18px+env(safe-area-inset-bottom))]",
+        navClassName,
+      )}
       aria-label={ariaLabel}
     >
       <div

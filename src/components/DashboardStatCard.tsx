@@ -1,4 +1,4 @@
-import type { ComponentType } from "react"
+import type { ComponentType, ReactNode } from "react"
 import { cn } from "@/lib/utils"
 
 export const dashboardStatGridClass =
@@ -8,12 +8,15 @@ export function DashboardStatCard({
   icon: Icon,
   value,
   label,
+  hint,
   tone,
   onClick,
 }: {
   icon: ComponentType<{ className?: string; strokeWidth?: number }>
   value: string
   label: string
+  /** Dòng phụ dưới nhãn (tùy chọn) */
+  hint?: ReactNode
   tone: "orange" | "green" | "blue" | "violet"
   onClick?: () => void
 }) {
@@ -42,6 +45,11 @@ export function DashboardStatCard({
         <p className="mt-0.5 line-clamp-2 text-[10px] font-bold leading-4 text-slate-500 max-sm:text-white/70 min-[380px]:text-[11px] sm:text-xs dark:text-slate-400 dark:max-sm:text-white/70">
           {label}
         </p>
+        {hint ? (
+          <p className="mt-0.5 text-[10px] font-semibold leading-4 text-slate-400 max-sm:text-white/70 sm:text-[11px]">
+            {hint}
+          </p>
+        ) : null}
       </div>
     </>
   )

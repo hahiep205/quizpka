@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="28" fill="#FFEFED"/>
+  <!-- Open reading notebook / blog page -->
+  <rect x="20" y="28" width="66" height="66" rx="14" fill="#FFFFFF"/>
+  <rect x="28" y="38" width="24" height="16" rx="6" fill="#BAE6FD"/>
+  <rect x="56" y="40" width="22" height="5" rx="2.5" fill="#1CB0F6"/>
+  <rect x="56" y="49" width="16" height="4.5" rx="2.25" fill="#CBD5E1"/>
+  <rect x="28" y="62" width="48" height="5" rx="2.5" fill="#E2E8F0"/>
+  <rect x="28" y="73" width="36" height="5" rx="2.5" fill="#E2E8F0"/>
+  <!-- Coral-sky magnifying glass hovering on bottom right -->
+  <path d="M84 82l14 14" stroke="#FF7B7B" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="74" cy="72" r="16" fill="#EBF7FF" stroke="#1CB0F6" stroke-width="6"/>
+  <path d="M68 67c2-2 5-3 8-2" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

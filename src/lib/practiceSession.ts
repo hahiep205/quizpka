@@ -1,7 +1,7 @@
 import type { QuizSetupValues } from "@/components/QuizSetupModal"
 import { getSubjectById, type SubjectId } from "@/data/subjects"
 import type { ToeicScope } from "@/data/toeic"
-import { appRoutes, navigate } from "@/app/navigation"
+import { appRoutes, isTadvSubdomain, navigate } from "@/app/navigation"
 import { clearQuizProgressForExam } from "@/features/quiz/lib/quizProgress"
 import type { Language } from "@/shared/types/app"
 
@@ -129,13 +129,22 @@ export function goToPractice(payload: PracticeSessionPayload) {
     mode: payload.setup.mode,
   })
   savePracticeSession(payload)
+  const inTadvContext =
+    isTadvSubdomain() ||
+    (typeof window !== "undefined" && window.location.pathname.startsWith(appRoutes.tadv))
+  if (inTadvContext) {
+    navigate(appRoutes.tadvPractice)
+    return
+  }
   navigate(payload.setup.uiVariant === "v2" ? appRoutes.practiceV2 : appRoutes.practice)
 }
 
 export function goHomeFromPractice() {
+  const fromTadvPractice =
+    typeof window !== "undefined" && window.location.pathname.startsWith(appRoutes.tadv)
   clearPracticeSession()
   clearMirroredPayload()
-  navigate(appRoutes.dashboard)
+  navigate(isTadvSubdomain() || fromTadvPractice ? appRoutes.tadvTests : appRoutes.dashboard)
 }
 
 export function parsePracticeSession(value: unknown): PracticeSessionPayload | null {

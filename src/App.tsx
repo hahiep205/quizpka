@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { appRoutes, isToeicSubdomain, navigate, useAppPath } from "@/app/navigation"
+import { appRoutes, isTadvSubdomain, isToeicSubdomain, navigate, useAppPath } from "@/app/navigation"
 import type { ContactModalType } from "@/components/ContactModal"
 import { appTranslations as translations } from "@/shared/i18n"
 import { useGlobalSecurity } from "@/hooks/useGlobalSecurity"
@@ -23,6 +23,8 @@ const PolicyPage = lazy(() => import("@/pages/PolicyPage").then(({ PolicyPage: c
 const QuizDetailPage = lazy(() => import("@/pages/QuizDetailPage").then(({ QuizDetailPage: component }) => ({ default: component })))
 const TestPage = lazy(() => import("@/pages/TestPage").then(({ TestPage: component }) => ({ default: component })))
 const ToeicSubdomainPage = lazy(() => import("@/pages/ToeicSubdomainPage").then(({ ToeicSubdomainPage: component }) => ({ default: component })))
+const TadvSubdomainPage = lazy(() => import("@/pages/TadvSubdomainPage").then(({ TadvSubdomainPage: component }) => ({ default: component })))
+const TadvDashboardPage = lazy(() => import("@/pages/TadvDashboardPage").then(({ TadvDashboardPage: component }) => ({ default: component })))
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage").then(({ NotFoundPage: component }) => ({ default: component })))
 
 function getTodayKey(): string {
@@ -100,6 +102,7 @@ export default function App() {
     pathname !== appRoutes.home &&
     pathname !== appRoutes.test &&
     pathname !== appRoutes.toeic &&
+    pathname !== appRoutes.tadv &&
     pathname !== appRoutes.policy &&
     pathname !== appRoutes.authCallback
   useEffect(() => {
@@ -163,10 +166,18 @@ export default function App() {
     )
   }
 
-  if ([appRoutes.practice, appRoutes.practiceV2, appRoutes.result, appRoutes.resultV2].includes(pathname as typeof appRoutes.practice)) {
+  if ([appRoutes.practice, appRoutes.practiceV2, appRoutes.result, appRoutes.resultV2, appRoutes.tadvPractice].includes(pathname as typeof appRoutes.practice)) {
     // Làm quiz bắt buộc đăng nhập (guest đã bị chặn ở guard trên trang);
     // các URL *4guest cũ đã bị xoá hẳn (rơi vào NotFoundPage).
     if (status === "loading") return <RouteLoading />
+    if (pathname === appRoutes.tadvPractice) {
+      return (
+        <div className={shellClassName}>
+          <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_#ffffff_0%,_rgba(248,250,252,0.55)_45%,_#f8fafc_100%)] dark:bg-[radial-gradient(ellipse_at_top,_rgba(30,58,138,0.25)_0%,_rgba(2,6,23,0.2)_45%,_#020617_100%)]" />
+          <Suspense fallback={<RouteLoading />}><PracticePage lang={lang} uiVariant="tadv" /></Suspense>
+        </div>
+      )
+    }
     const isPracticeV2 = pathname === appRoutes.practiceV2 || pathname === appRoutes.resultV2
     if (isPracticeV2) {
       return (
@@ -181,6 +192,38 @@ export default function App() {
         <Suspense fallback={<RouteLoading />}><PracticePage lang={lang} /></Suspense>
       </div>
     )
+  }
+
+  const isTadvAppRoute =
+    pathname === appRoutes.tadv ||
+    pathname.startsWith(`${appRoutes.tadv}/`) ||
+    (isTadvSubdomain() && pathname === appRoutes.home)
+
+  if (isTadvAppRoute && status === "authenticated") {
+    return (
+      <>
+        <Suspense fallback={<RouteLoading />}><TadvDashboardPage
+          lang={lang}
+          theme={theme}
+          onlineCount={onlineCount}
+          onToggleLang={handleToggleLang}
+          onToggleTheme={() =>
+            setTheme((current) => (current === "light" ? "dark" : "light"))
+          }
+          onOpenContact={openContact}
+        /></Suspense>
+        <Suspense fallback={null}><ContactModal
+          open={contactOpen}
+          type={contactType}
+          onClose={closeContact}
+          lang={lang}
+        /></Suspense>
+      </>
+    )
+  }
+
+  if (pathname.startsWith(`${appRoutes.tadv}/`) && status === "loading") {
+    return <RouteLoading />
   }
 
   if (pathname === appRoutes.dashboard || pathname.startsWith(`${appRoutes.dashboard}/`)) {
@@ -266,6 +309,34 @@ export default function App() {
           lang={lang}
         /></Suspense>
 
+        <Suspense fallback={null}><LoginModal open={loginOpen} onClose={closeLogin} lang={lang} /></Suspense>
+      </div>
+    )
+  }
+
+  if (pathname === appRoutes.tadv || (isTadvSubdomain() && pathname === appRoutes.home)) {
+    return (
+      <div className={shellClassName}>
+        <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_#ffffff_0%,_rgba(248,250,252,0.55)_45%,_#f8fafc_100%)] dark:bg-[radial-gradient(ellipse_at_top,_rgba(30,58,138,0.25)_0%,_rgba(2,6,23,0.2)_45%,_#020617_100%)]" />
+        <Suspense fallback={<RouteLoading />}>
+          <TadvSubdomainPage
+            lang={lang}
+            theme={theme}
+            onToggleLang={handleToggleLang}
+            onToggleTheme={() =>
+              setTheme((current) => (current === "light" ? "dark" : "light"))
+            }
+            onOpenLogin={openLogin}
+            onOpenDashboard={() => navigate(appRoutes.tadv)}
+            authenticated={status === "authenticated"}
+          />
+        </Suspense>
+        <Suspense fallback={null}><ContactModal
+          open={contactOpen}
+          type={contactType}
+          onClose={closeContact}
+          lang={lang}
+        /></Suspense>
         <Suspense fallback={null}><LoginModal open={loginOpen} onClose={closeLogin} lang={lang} /></Suspense>
       </div>
     )

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="28" fill="#E8FBF3"/>
+  <!-- Rounded notice / message card -->
+  <rect x="22" y="28" width="70" height="62" rx="14" fill="#FFFFFF"/>
+  <rect x="22" y="28" width="70" height="18" rx="14" fill="#1CB0F6"/>
+  <rect x="22" y="38" width="70" height="8" fill="#1CB0F6"/>
+  <!-- Abstract notice lines -->
+  <rect x="34" y="56" width="40" height="6" rx="3" fill="#CBD5E1"/>
+  <rect x="34" y="68" width="28" height="6" rx="3" fill="#E2E8F0"/>
+  <!-- Bright emerald checkmark badge -->
+  <circle cx="84" cy="78" r="18" fill="#10B981"/>
+  <path d="M76 78l5.5 5.5L92 73" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny yellow sparkle -->
+  <circle cx="96" cy="28" r="4" fill="#FBBF24"/>
+</svg>

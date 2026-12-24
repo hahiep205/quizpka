@@ -58,3 +58,100 @@ export const tadvPaidExamOptions: DsaiExamOption[] = [
     durationMinutes: 60,
   },
 ]
+
+export type TadvPaidPartExamOption = DsaiExamOption & {
+  partNumber: 1 | 2 | 3 | 4 | 5 | 6
+}
+
+/** 6 merged-Part drills combining the matching Part across all 8 paid TADV sets (400 Qs total). */
+export const tadvPaidPartExamOptions: TadvPaidPartExamOption[] = [
+  {
+    id: "tadv-paid-part-1",
+    partNumber: 1,
+    title: {
+      en: "TADV Part 1 Drill — Short Listening (40 Qs · 8 Sets)",
+      vi: "Ôn tập Part 1: Nghe ngắn (40 câu · Gom 8 đề)",
+    },
+    description: {
+      en: "All 40 Part 1 Listening questions merged from 8 TADV practice sets.",
+      vi: "Gom trọn 40 câu Part 1 (Nghe thông báo & hội thoại ngắn) từ 8 bộ đề ôn tập TADV.",
+    },
+    questionCount: 40,
+    durationMinutes: 45,
+  },
+  {
+    id: "tadv-paid-part-2",
+    partNumber: 2,
+    title: {
+      en: "TADV Part 2 Drill — Long Conversations (40 Qs · 8 Sets)",
+      vi: "Ôn tập Part 2: Nghe hội thoại dài (40 câu · Gom 8 đề)",
+    },
+    description: {
+      en: "All 40 Part 2 Listening questions merged from 8 TADV practice sets.",
+      vi: "Gom trọn 40 câu Part 2 (Nghe hội thoại dài theo chủ đề) từ 8 bộ đề ôn tập TADV.",
+    },
+    questionCount: 40,
+    durationMinutes: 50,
+  },
+  {
+    id: "tadv-paid-part-3",
+    partNumber: 3,
+    title: {
+      en: "TADV Part 3 Drill — Core Grammar (120 Qs · 8 Sets)",
+      vi: "Ôn tập Part 3: Ngữ pháp trọng tâm (120 câu · Gom 8 đề)",
+    },
+    description: {
+      en: "All 120 Part 3 Grammar questions merged from 8 TADV practice sets.",
+      vi: "Gom trọn 120 câu Part 3 (Ngữ pháp trọng tâm) từ 8 bộ đề ôn tập TADV.",
+    },
+    questionCount: 120,
+    durationMinutes: 90,
+  },
+  {
+    id: "tadv-paid-part-4",
+    partNumber: 4,
+    title: {
+      en: "TADV Part 4 Drill — Vocabulary & Context (120 Qs · 8 Sets)",
+      vi: "Ôn tập Part 4: Từ vựng & Ngữ cảnh (120 câu · Gom 8 đề)",
+    },
+    description: {
+      en: "All 120 Part 4 Vocabulary questions merged from 8 TADV practice sets.",
+      vi: "Gom trọn 120 câu Part 4 (Từ vựng & Ngữ cảnh) từ 8 bộ đề ôn tập TADV.",
+    },
+    questionCount: 120,
+    durationMinutes: 90,
+  },
+  {
+    id: "tadv-paid-part-5",
+    partNumber: 5,
+    title: {
+      en: "TADV Part 5 Drill — Signs & Notices (40 Qs · 8 Sets)",
+      vi: "Ôn tập Part 5: Biển báo & Tin nhắn ngắn (40 câu · Gom 8 đề)",
+    },
+    description: {
+      en: "All 40 Part 5 Signs & Notices questions merged from 8 TADV practice sets.",
+      vi: "Gom trọn 40 câu Part 5 (Biển báo & Tin nhắn ngắn) từ 8 bộ đề ôn tập TADV.",
+    },
+    questionCount: 40,
+    durationMinutes: 45,
+  },
+  {
+    id: "tadv-paid-part-6",
+    partNumber: 6,
+    title: {
+      en: "TADV Part 6 Drill — Reading Passages (40 Qs · 8 Sets)",
+      vi: "Ôn tập Part 6: Đọc hiểu đoạn văn (40 câu · Gom 8 đề)",
+    },
+    description: {
+      en: "All 40 Part 6 Reading Passage questions merged from 8 TADV practice sets.",
+      vi: "Gom trọn 40 câu Part 6 (Đọc hiểu đoạn văn / Blog) từ 8 bộ đề ôn tập TADV.",
+    },
+    questionCount: 40,
+    durationMinutes: 60,
+  },
+]
+
+export function parseTadvPaidPartNumber(examId: string): (1 | 2 | 3 | 4 | 5 | 6) | null {
+  const match = /^tadv-paid-part-([1-6])$/.exec(examId)
+  return match ? (Number(match[1]) as 1 | 2 | 3 | 4 | 5 | 6) : null
+}

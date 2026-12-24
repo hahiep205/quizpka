@@ -1,0 +1,648 @@
+{
+  "title": "TADV - Thực hành 2",
+  "totalParts": 6,
+  "totalQuestions": 50,
+  "parts": [
+    {
+      "partNumber": 1,
+      "partTitle": "PART 1: Listening - Short Conversations",
+      "instruction": "In this part, you will hear 5 short conversations. You will hear each one twice. For questions 1-5, choose the correct answer A, B or C.",
+      "audioUrl": "practice2-part1.mp3",
+      "questions": [
+        {
+          "id": 1,
+          "question": "What will the woman have to drink?",
+          "options": {
+            "A": "orange juice",
+            "B": "coffee",
+            "C": "tea"
+          },
+          "answer": "C",
+          "explainAnswer": "Cô ấy đã uống hai cốc cà phê nên từ chối. Có nước cam và trà để chọn, cô ấy nói “Tea would be lovely” = tôi thích trà.",
+          "transcript": "Man: Would you like some coffee?\nWoman: No, thanks. I've already had two cups today.\nMan: There's orange juice in the fridge, or I can make you some tea.\nWoman: Tea would be lovely, please.\nMan: With milk?\nWoman: No milk, thank you."
+        },
+        {
+          "id": 2,
+          "question": "When is the English test?",
+          "options": {
+            "A": "Wednesday",
+            "B": "Thursday",
+            "C": "Friday"
+          },
+          "answer": "B",
+          "explainAnswer": "Thứ Tư là lịch cũ (It was, but...), thứ Sáu là bài thi toán. Tiếng Anh thi sáng thứ Năm.",
+          "transcript": "Girl: Is our English test on Wednesday?\nMan: It was, but the teacher's ill, so she changed it.\nGirl: Oh. Is it on Friday now?\nMan: No, that's the maths test. English is on Thursday morning.\nGirl: Good. I have one more day to study."
+        },
+        {
+          "id": 3,
+          "question": "How did the man get to work today?",
+          "options": {
+            "A": "on foot",
+            "B": "by bike",
+            "C": "by taxi"
+          },
+          "answer": "A",
+          "explainAnswer": "Bình thường đi xe đạp nhưng xe hỏng, taxi thì đắt. “I walked” = đi bộ = on foot. Đề dùng từ khác nhưng cùng nghĩa.",
+          "transcript": "Woman: You're late! What happened?\nMan: I usually cycle, but my bike's broken.\nWoman: So did you take a taxi?\nMan: No, they're too expensive. I walked, and it took an hour!"
+        },
+        {
+          "id": 4,
+          "question": "What is the boy looking for?",
+          "options": {
+            "A": "his phone",
+            "B": "his school bag",
+            "C": "his keys"
+          },
+          "answer": "C",
+          "explainAnswer": "Điện thoại ở trong túi quần, cặp sách chỉ là nơi cậu ấy đã tìm. Thứ không tìm thấy là chìa khóa (I can't find my keys).",
+          "transcript": "Woman: What are you looking for? Your phone?\nBoy: No, it's here in my pocket. I can't find my keys.\nWoman: Are they in your school bag?\nBoy: No, I've already looked there.\nWoman: Look, they're under the newspaper!"
+        },
+        {
+          "id": 5,
+          "question": "Where are they going to have lunch?",
+          "options": {
+            "A": "at home",
+            "B": "in a park",
+            "C": "in a restaurant"
+          },
+          "answer": "A",
+          "explainAnswer": "Nhà hàng đóng cửa thứ Hai, công viên thì quá lạnh. “Let's go home” và “Perfect!” cho biết hai người chốt ăn ở nhà.",
+          "transcript": "Man: I'm hungry. Shall we go to the Italian restaurant?\nWoman: It's closed on Mondays.\nMan: What about sandwiches in the park?\nWoman: It's too cold to sit outside. Let's go home, and I'll make some noodles.\nMan: Perfect!"
+        }
+      ]
+    },
+    {
+      "partNumber": 2,
+      "partTitle": "PART 2: Listening - Conversation about a Summer Job",
+      "instruction": "You will hear Jack talking to his friend Sophie about her summer job. For each question, choose the correct answer A, B or C.",
+      "audioUrl": "practice2-part2.mp3",
+      "questions": [
+        {
+          "id": 6,
+          "question": "Where is Sophie working this summer?",
+          "options": {
+            "A": "at a zoo",
+            "B": "in a bookshop",
+            "C": "at a hotel"
+          },
+          "answer": "A",
+          "explainAnswer": "Hiệu sách không cần người, khách sạn cần người lớn tuổi hơn. Sau “So now” mới là nơi cô ấy đang làm: sở thú.",
+          "transcript": "Jack: Hi, Sophie! I heard you've got a summer job. Where is it?\nSophie: Well, Jack, I wanted to work in the bookshop, but they didn't need anyone. And the hotel wanted somebody older. So now I'm working at the zoo!\nJack: Wow! How do you get there?\nSophie: It's too far to walk. My dad drove me on the first day, but now I take the bus. It stops right outside.\nJack: And what time do you start?\nSophie: The zoo opens at ten, but I start at half past eight. We have a short meeting at nine.\nJack: That's early! What do you like about the job?\nSophie: Well, I don't earn much money, and the work is quite hard. But I love it because the people I work with are so friendly.\nJack: Do you feed the animals?\nSophie: Not yet. In the morning I work in the gift shop, and in the afternoon I give maps to the visitors. Next month I'm going to help with the penguins!\nJack: That sounds amazing."
+        },
+        {
+          "id": 7,
+          "question": "How does Sophie usually get to work?",
+          "options": {
+            "A": "by car",
+            "B": "on foot",
+            "C": "by bus"
+          },
+          "answer": "C",
+          "explainAnswer": "Bố chở bằng ô tô chỉ trong ngày đầu tiên, đi bộ thì quá xa. “But now I take the bus” = giờ đi xe buýt."
+        },
+        {
+          "id": 8,
+          "question": "What time does Sophie start work?",
+          "options": {
+            "A": "8:30",
+            "B": "9:00",
+            "C": "10:00"
+          },
+          "answer": "A",
+          "explainAnswer": "“Half past eight” = 8:30. 9:00 là giờ họp ngắn, 10:00 là giờ sở thú mở cửa."
+        },
+        {
+          "id": 9,
+          "question": "Sophie likes her job because",
+          "options": {
+            "A": "the money is good.",
+            "B": "the people are nice.",
+            "C": "the work is easy."
+          },
+          "answer": "B",
+          "explainAnswer": "Lương không nhiều, việc khá vất vả. Sau “because”: đồng nghiệp rất thân thiện (friendly) = nice."
+        },
+        {
+          "id": 10,
+          "question": "What does Sophie do in the afternoon?",
+          "options": {
+            "A": "She feeds the animals.",
+            "B": "She works in the shop.",
+            "C": "She gives people maps."
+          },
+          "answer": "C",
+          "explainAnswer": "Buổi sáng ở quầy quà lưu niệm, buổi chiều phát bản đồ cho khách. Chăm chim cánh cụt là việc của tháng sau."
+        }
+      ]
+    },
+    {
+      "partNumber": 3,
+      "partTitle": "PART 3: Grammar",
+      "instruction": "For questions 11-25, choose the correct answer A, B, C or D.",
+      "questions": [
+        {
+          "id": 11,
+          "question": "Water ___ at 100 degrees.",
+          "options": {
+            "A": "boil",
+            "B": "is boiling",
+            "C": "boils",
+            "D": "boiled"
+          },
+          "answer": "C",
+          "explainAnswer": "Sự thật luôn đúng dùng hiện tại đơn. “Water” số ít nên thêm -s: boils."
+        },
+        {
+          "id": 12,
+          "question": "There are no classes tomorrow, so I ___ get up early.",
+          "options": {
+            "A": "mustn't",
+            "B": "don't have to",
+            "C": "have to",
+            "D": "must"
+          },
+          "answer": "B",
+          "explainAnswer": "Mai không có tiết học nên không cần dậy sớm: don't have to. “Mustn't” là cấm, không hợp nghĩa vì dậy sớm đâu có bị cấm."
+        },
+        {
+          "id": 13,
+          "question": "Is your new phone ___ than your old one?",
+          "options": {
+            "A": "good",
+            "B": "best",
+            "C": "better",
+            "D": "more good"
+          },
+          "answer": "C",
+          "explainAnswer": "Có “than” nên dùng so sánh hơn. “Good” là từ bất quy tắc: good → better, không nói “more good”."
+        },
+        {
+          "id": 14,
+          "question": "When I was ten, my family ___ to a new city.",
+          "options": {
+            "A": "moved",
+            "B": "moves",
+            "C": "has moved",
+            "D": "move"
+          },
+          "answer": "A",
+          "explainAnswer": "“When I was ten” (khi tôi mười tuổi) là quá khứ đã xong nên dùng quá khứ đơn: moved."
+        },
+        {
+          "id": 15,
+          "question": "We only have ___ milk, so I need to go to the shop.",
+          "options": {
+            "A": "a few",
+            "B": "a little",
+            "C": "many",
+            "D": "a lot"
+          },
+          "answer": "B",
+          "explainAnswer": "“Milk” (sữa) không đếm được nên dùng a little (một ít). “A few” và “many” đi với danh từ đếm được, “a lot” phải có “of”."
+        },
+        {
+          "id": 16,
+          "question": "I have already bought the tickets. We ___ visit Da Nang next week.",
+          "options": {
+            "A": "will to",
+            "B": "going to",
+            "C": "are going",
+            "D": "are going to"
+          },
+          "answer": "D",
+          "explainAnswer": "Vé đã mua nên đây là kế hoạch có sẵn: be going to + động từ. Chủ ngữ “we” nên là “are going to”, thiếu “are” hoặc “to” đều sai."
+        },
+        {
+          "id": 17,
+          "question": "Have you ever ___ Japanese food?",
+          "options": {
+            "A": "try",
+            "B": "tried",
+            "C": "trying",
+            "D": "tries"
+          },
+          "answer": "B",
+          "explainAnswer": "“Have you ever...?” hỏi về trải nghiệm, dùng have + V3: tried."
+        },
+        {
+          "id": 18,
+          "question": "I ___ call you tonight if I hear any news.",
+          "options": {
+            "A": "will",
+            "B": "would",
+            "C": "am",
+            "D": "did"
+          },
+          "answer": "A",
+          "explainAnswer": "Vế “if I hear” ở hiện tại đơn, nên là điều kiện loại 1 và vế kia dùng will."
+        },
+        {
+          "id": 19,
+          "question": "Anna was sad because she ___ her favourite ring the day before.",
+          "options": {
+            "A": "has lost",
+            "B": "loses",
+            "C": "had lost",
+            "D": "is losing"
+          },
+          "answer": "C",
+          "explainAnswer": "Mất nhẫn xảy ra trước (the day before), buồn xảy ra sau (was). Việc xảy ra trước dùng had + V3: had lost."
+        },
+        {
+          "id": 20,
+          "question": "English ___ in many countries around the world.",
+          "options": {
+            "A": "speaks",
+            "B": "is speaking",
+            "C": "spoke",
+            "D": "is spoken"
+          },
+          "answer": "D",
+          "explainAnswer": "Tiếng Anh không tự nói mà “được nói”, nên dùng bị động hiện tại đơn: is + V3 → is spoken."
+        },
+        {
+          "id": 21,
+          "question": "Lan said that she ___ tired and wanted to go home.",
+          "options": {
+            "A": "was",
+            "B": "is",
+            "C": "has been",
+            "D": "will be"
+          },
+          "answer": "A",
+          "explainAnswer": "Tường thuật với “said” thì lùi thì: is → was. “Wanted” ở cùng câu cũng đã lùi về quá khứ."
+        },
+        {
+          "id": 22,
+          "question": "What ___ you do if you won a lot of money?",
+          "options": {
+            "A": "will",
+            "B": "would",
+            "C": "did",
+            "D": "are"
+          },
+          "answer": "B",
+          "explainAnswer": "“If you won” (quá khứ đơn) là chuyện tưởng tượng, điều kiện loại 2, nên vế kia dùng would."
+        },
+        {
+          "id": 23,
+          "question": "The pharmacy is ___ to the supermarket. They share the same car park.",
+          "options": {
+            "A": "next",
+            "B": "behind",
+            "C": "between",
+            "D": "beside"
+          },
+          "answer": "A",
+          "explainAnswer": "Sau chỗ trống có “to”: next to = ngay bên cạnh. “Behind” và “beside” đi thẳng với danh từ, không có “to”; “between” cần hai nơi."
+        },
+        {
+          "id": 24,
+          "question": "___ you use to walk to school when you were a child?",
+          "options": {
+            "A": "Do",
+            "B": "Were",
+            "C": "Did",
+            "D": "Have"
+          },
+          "answer": "C",
+          "explainAnswer": "Câu hỏi về thói quen trong quá khứ: Did + chủ ngữ + use to...? Đã có “did” thì “used” bỏ d thành “use”."
+        },
+        {
+          "id": 25,
+          "question": "I'm hungry. Is there ___ to eat in the fridge?",
+          "options": {
+            "A": "anything",
+            "B": "anyone",
+            "C": "anywhere",
+            "D": "everyone"
+          },
+          "answer": "A",
+          "explainAnswer": "Hỏi về đồ ăn (vật) nên dùng anything. “Anyone” chỉ người, “anywhere” chỉ nơi chốn."
+        }
+      ]
+    },
+    {
+      "partNumber": 4,
+      "partTitle": "PART 4: Vocabulary",
+      "instruction": "For questions 26-40, choose the correct answer A, B, C or D.",
+      "questions": [
+        {
+          "id": 26,
+          "question": "Our trip to the jungle was a real ____. We even slept in a tree house!",
+          "options": {
+            "A": "adventure",
+            "B": "abbreviation",
+            "C": "ceiling",
+            "D": "solution"
+          },
+          "answer": "A",
+          "explainAnswer": "Adventure = cuộc phiêu lưu. Ngủ trong nhà trên cây giữa rừng là chuyến đi mạo hiểm, thú vị."
+        },
+        {
+          "id": 27,
+          "question": "There is an ____ of old maps at the museum this month.",
+          "options": {
+            "A": "education",
+            "B": "exhibition",
+            "C": "obstacle",
+            "D": "islander"
+          },
+          "answer": "B",
+          "explainAnswer": "Exhibition = triển lãm, thường ở bảo tàng (museum). Obstacle = chướng ngại vật, islander = người dân đảo."
+        },
+        {
+          "id": 28,
+          "question": "On a plane, do you like to sit by the window or by the ____?",
+          "options": {
+            "A": "harbour",
+            "B": "rank",
+            "C": "aisle",
+            "D": "statue"
+          },
+          "answer": "C",
+          "explainAnswer": "Aisle = lối đi giữa các hàng ghế. Trên máy bay có ghế cạnh cửa sổ (window) và ghế cạnh lối đi (aisle)."
+        },
+        {
+          "id": 29,
+          "question": "Look out! Those two boats are going to ____!",
+          "options": {
+            "A": "overhear",
+            "B": "part",
+            "C": "rank",
+            "D": "collide"
+          },
+          "answer": "D",
+          "explainAnswer": "Collide = va vào nhau. “Look out!” (coi chừng) báo nguy hiểm. Overhear = tình cờ nghe thấy."
+        },
+        {
+          "id": 30,
+          "question": "There is a ____ of a famous king in front of the city hall.",
+          "options": {
+            "A": "statue",
+            "B": "storm",
+            "C": "fare",
+            "D": "moustache"
+          },
+          "answer": "A",
+          "explainAnswer": "Statue = bức tượng. Storm = bão, fare = tiền vé, moustache = ria mép."
+        },
+        {
+          "id": 31,
+          "question": "These headphones are ____, so you don't need a cable.",
+          "options": {
+            "A": "formal",
+            "B": "wireless",
+            "C": "engaged",
+            "D": "native"
+          },
+          "answer": "B",
+          "explainAnswer": "Wireless = không dây (wire = dây, -less = không có). Không cần dây cáp là dấu hiệu."
+        },
+        {
+          "id": 32,
+          "question": "My parents were ____ when I passed the exam. They took me out for dinner.",
+          "options": {
+            "A": "disgusting",
+            "B": "massive",
+            "C": "delighted",
+            "D": "vending"
+          },
+          "answer": "C",
+          "explainAnswer": "Delighted = rất vui. Bố mẹ dẫn đi ăn mừng vì con thi đỗ. Massive = to lớn."
+        },
+        {
+          "id": 33,
+          "question": "The dog carried a big ____ into the garden and started to eat it.",
+          "options": {
+            "A": "bone",
+            "B": "tunnel",
+            "C": "storm",
+            "D": "rank"
+          },
+          "answer": "A",
+          "explainAnswer": "Bone = khúc xương, món chó thích. Tunnel = đường hầm, storm = bão, rank = cấp bậc."
+        },
+        {
+          "id": 34,
+          "question": "This market sells ____ fruit. It comes from the farms near our town.",
+          "options": {
+            "A": "wireless",
+            "B": "local",
+            "C": "formal",
+            "D": "engaged"
+          },
+          "answer": "B",
+          "explainAnswer": "Local = của địa phương. “Farms near our town” (nông trại gần thị trấn) là dấu hiệu."
+        },
+        {
+          "id": 35,
+          "question": "It was a difficult problem, but in the end Lan found a ____.",
+          "options": {
+            "A": "mixture",
+            "B": "moustache",
+            "C": "fare",
+            "D": "solution"
+          },
+          "answer": "D",
+          "explainAnswer": "Solution = lời giải, cách giải quyết. Hay đi với “problem” (vấn đề): find a solution."
+        },
+        {
+          "id": 36,
+          "question": "Penguins cannot fly, but they swim very well with their ____.",
+          "options": {
+            "A": "pipes",
+            "B": "flippers",
+            "C": "turbines",
+            "D": "adverts"
+          },
+          "answer": "B",
+          "explainAnswer": "Flippers = vây, chân chèo của chim cánh cụt, cá voi. Pipes = ống nước, turbines = tua-bin."
+        },
+        {
+          "id": 37,
+          "question": "We all loved the ____ last night. The dancers were amazing!",
+          "options": {
+            "A": "destination",
+            "B": "abbreviation",
+            "C": "performance",
+            "D": "obstacle"
+          },
+          "answer": "C",
+          "explainAnswer": "Performance = buổi biểu diễn. “Dancers” (vũ công) là dấu hiệu. Destination = điểm đến."
+        },
+        {
+          "id": 38,
+          "question": "Always check your shoes in the desert. A ____ could be hiding inside!",
+          "options": {
+            "A": "scorpion",
+            "B": "turbine",
+            "C": "tunnel",
+            "D": "statue"
+          },
+          "answer": "A",
+          "explainAnswer": "Scorpion = con bọ cạp, sống ở sa mạc và hay chui vào giày. Các từ còn lại không phải con vật."
+        },
+        {
+          "id": 39,
+          "question": "I saw an ____ for this phone on TV, so I decided to buy one.",
+          "options": {
+            "A": "islander",
+            "B": "experiment",
+            "C": "aisle",
+            "D": "advert"
+          },
+          "answer": "D",
+          "explainAnswer": "Advert = quảng cáo (viết tắt của advertisement). Xem trên TV rồi quyết định mua là dấu hiệu."
+        },
+        {
+          "id": 40,
+          "question": "Their new house is ____! It has twelve bedrooms.",
+          "options": {
+            "A": "massive",
+            "B": "wireless",
+            "C": "engaged",
+            "D": "disgusting"
+          },
+          "answer": "A",
+          "explainAnswer": "Massive = rất to. Nhà có mười hai phòng ngủ là rất to."
+        }
+      ]
+    },
+    {
+      "partNumber": 5,
+      "partTitle": "PART 5: Notices / Signs",
+      "instruction": "For each question, choose the correct answer A, B or C.",
+      "questions": [
+        {
+          "id": 41,
+          "question": "What should the students do?",
+          "options": {
+            "A": "Go to the museum on Thursday.",
+            "B": "Pay for the trip before Wednesday.",
+            "C": "Give Ms Hoa the money on Friday."
+          },
+          "answer": "B",
+          "explainAnswer": "“By Tuesday” = muộn nhất là thứ Ba, tức là trước thứ Tư. Thứ Sáu là ngày đi, thứ Năm là lịch cũ.",
+          "imageUrl": "practice2-q41.svg",
+          "imageAlt": "To: All students. From: Ms Hoa. The museum trip is now on Friday, not Thursday. Please bring me your money by Tuesday."
+        },
+        {
+          "id": 42,
+          "question": "What does the sign mean?",
+          "options": {
+            "A": "You can buy bicycles behind the shop.",
+            "B": "You must not ride a bicycle on this street.",
+            "C": "You should put your bike in a different place."
+          },
+          "answer": "C",
+          "explainAnswer": "Không dựa xe vào cửa kính này, hãy để ở giá phía sau cửa hàng = để xe ở chỗ khác. Biển không cấm đi xe và không bán xe.",
+          "imageUrl": "practice2-q42.svg",
+          "imageAlt": "BICYCLES Do not leave them against this window. Use the racks behind the shop."
+        },
+        {
+          "id": 43,
+          "question": "What does Leo say about his holiday?",
+          "options": {
+            "A": "He goes walking because the sea is cold.",
+            "B": "He swims in the sea every day.",
+            "C": "He wants to go home early."
+          },
+          "answer": "A",
+          "explainAnswer": "Biển quá lạnh để bơi nên họ đi bộ thay vào đó (instead). “Home on Sunday” chỉ là ngày về, không nói muốn về sớm.",
+          "imageUrl": "practice2-q43.svg",
+          "imageAlt": "Dear Grandma, The hotel is lovely, but the sea is too cold for swimming. We go walking every day instead. Home on Sunday! Love, Leo"
+        },
+        {
+          "id": 44,
+          "question": "What does the label tell you?",
+          "options": {
+            "A": "Eat this food two days after you buy it.",
+            "B": "Finish this food soon after you open it.",
+            "C": "Don't put this food in the fridge."
+          },
+          "answer": "B",
+          "explainAnswer": "“Once open, eat within 2 days” = mở ra rồi thì ăn hết trong vòng 2 ngày = finish soon after you open it. Phải để trong tủ lạnh, ngược với C.",
+          "imageUrl": "practice2-q44.svg",
+          "imageAlt": "FRESH TOMATO SOUP Keep in the fridge. Once open, eat within 2 days."
+        },
+        {
+          "id": 45,
+          "question": "What can members do in May?",
+          "options": {
+            "A": "Join the gym for free.",
+            "B": "Use the gym only on Mondays.",
+            "C": "Bring a friend without paying extra."
+          },
+          "answer": "C",
+          "explainAnswer": "Hội viên được dẫn theo một người bạn miễn phí (for free) = không trả thêm tiền. Thứ Hai là ngày áp dụng cho bạn, không phải ngày duy nhất được tập.",
+          "imageUrl": "practice2-q45.svg",
+          "imageAlt": "CITY GYM Members: bring one friend FOR FREE every Monday in May"
+        }
+      ]
+    },
+    {
+      "partNumber": 6,
+      "partTitle": "PART 6: Reading - Kim's Blog",
+      "instruction": "Read the blog and answer the questions. For each question, choose the correct answer A, B or C.",
+      "passage": "Our flat is at the top of a tall building, and there was nothing on the roof except some old chairs. Last spring my grandmother came to live with us. She had always lived in a village, and she missed her garden. So I had an idea. ‘Why don't we make a garden on the roof?’ I said.\n\nFirst, we had to ask Mr Lam, who looks after the building. I was sure he would say no, but he loved the idea! He even gave us some big boxes for the plants. My dad carried the soil up the stairs because the lift was broken that week. He talked about it for days!\n\nGrandma taught me everything. I thought plants only needed water, but she told me that too much water can kill them. In the first month, birds ate all our little tomato plants, and I wanted to stop. Grandma just laughed and said, ‘Now we know. Next time we'll cover them.’\n\nBy August we had tomatoes, onions and lots of herbs. We couldn't eat everything, so we left a basket by the front door with a note: ‘Please take some!’ Since then, many neighbours have come up to help us. Before the garden, I only knew two people in our building. Now I know almost everyone.",
+      "questions": [
+        {
+          "id": 46,
+          "question": "Why did Kim want to make a garden?",
+          "options": {
+            "A": "Kim's grandmother missed her old one.",
+            "B": "The family needed cheap food.",
+            "C": "Mr Lam asked them to make one."
+          },
+          "answer": "A",
+          "explainAnswer": "Đoạn 1: bà nhớ khu vườn ở quê (she missed her garden), “So I had an idea”. “So” (vì vậy) nối lý do với ý tưởng."
+        },
+        {
+          "id": 47,
+          "question": "What surprised Kim about Mr Lam?",
+          "options": {
+            "A": "He refused to help them.",
+            "B": "He was happy about the plan.",
+            "C": "He carried the soil upstairs."
+          },
+          "answer": "B",
+          "explainAnswer": "Kim tưởng ông sẽ từ chối, nhưng ông rất thích ý tưởng (he loved the idea). Người vác đất là bố."
+        },
+        {
+          "id": 48,
+          "question": "What went wrong in the first month?",
+          "options": {
+            "A": "The plants had too much water.",
+            "B": "Someone took the plant boxes.",
+            "C": "Birds ate the young plants."
+          },
+          "answer": "C",
+          "explainAnswer": "Đoạn 3: chim ăn hết cây cà chua con (little = young). Tưới quá nhiều nước chỉ là lời bà dặn, không phải chuyện đã xảy ra."
+        },
+        {
+          "id": 49,
+          "question": "What did the family do with the extra vegetables?",
+          "options": {
+            "A": "They sold them at a market.",
+            "B": "They gave them to other people.",
+            "C": "They threw them away."
+          },
+          "answer": "B",
+          "explainAnswer": "Họ để giỏ rau ở cửa kèm lời nhắn “Please take some!” (mời lấy) = cho người khác."
+        },
+        {
+          "id": 50,
+          "question": "What is the best title for the blog?",
+          "options": {
+            "A": "Life in a small village",
+            "B": "How to cook with herbs",
+            "C": "The garden that helped us make friends"
+          },
+          "answer": "C",
+          "explainAnswer": "Bài kể về khu vườn trên mái và kết bằng việc Kim quen gần hết hàng xóm. Làng quê và rau thơm chỉ là chi tiết nhỏ."
+        }
+      ]
+    }
+  ]
+}

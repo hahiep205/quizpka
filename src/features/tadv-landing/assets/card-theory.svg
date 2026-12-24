@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <!-- Safe-zone butter yellow backdrop (14% inner margin around all objects) -->
+  <rect width="240" height="240" fill="#FFF2CA"/>
+  <circle cx="120" cy="122" r="76" fill="#FFE79E" fill-opacity="0.7"/>
+  <!-- Cute stars well inside safe zone -->
+  <path d="M48 44l4.5 9.5 10.5 1.5-7.5 7.5 1.8 10.5-9.3-5-9.3 5 1.8-10.5-7.5-7.5 10.5-1.5L48 44Z" fill="#FBBF24"/>
+  <path d="M192 50l3.5 7.5 8.5 1.2-6 6 1.4 8.3-7.4-4-7.4 4 1.4-8.3-6-6 8.5-1.2 3.5-7.5Z" fill="#F59E0B" fill-opacity="0.85"/>
+  <!-- Soft floor shadow -->
+  <ellipse cx="122" cy="198" rx="64" ry="10" fill="#E6C775" fill-opacity="0.55"/>
+  <!-- Stacked flashcards fully contained within [34..206] -->
+  <g transform="translate(120 124) scale(0.76) translate(-120 -124)">
+    <!-- Back coral card -->
+    <rect x="48" y="58" width="108" height="136" rx="22" transform="rotate(-12 102 126)" fill="#FF857D"/>
+    <!-- Middle QuizPKA sky card -->
+    <rect x="64" y="52" width="110" height="138" rx="22" transform="rotate(-3 119 121)" fill="#1CB0F6"/>
+    <!-- Front crisp white card -->
+    <g transform="rotate(7 132 124)">
+      <rect x="74" y="50" width="112" height="140" rx="24" fill="#FFFFFF"/>
+      <rect x="83" y="59" width="94" height="122" rx="16" fill="#EBF7FF"/>
+      <!-- Open book emblem -->
+      <path d="M130 100c-9-7-22-9-31-5v44c9-4 22-2 31 5v-44Z" fill="#1CB0F6"/>
+      <path d="M130 100c9-7 22-9 31-5v44c-9-4-22-2-31 5v-44Z" fill="#0E8BD1"/>
+      <rect x="106" y="109" width="16" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+      <rect x="106" y="118" width="12" height="4" rx="2" fill="#BAE6FD"/>
+      <rect x="138" y="109" width="16" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+      <rect x="138" y="118" width="12" height="4" rx="2" fill="#BAE6FD"/>
+      <!-- Tiny golden star on card -->
+      <path d="M161 70l2.8 6 6.6 1-4.8 4.6 1.1 6.6-5.7-3-5.7 3 1.1-6.6-4.8-4.6 6.6-1 2.8-6Z" fill="#FBBF24"/>
+    </g>
+  </g>
+</svg>

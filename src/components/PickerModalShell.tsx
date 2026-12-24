@@ -15,7 +15,7 @@ export function PickerModalShell({
 }: {
   titleId: string
   title: string
-  subtitle: string
+  subtitle?: string
   closeLabel: string
   state: "open" | "closed"
   onClose: () => void
@@ -43,7 +43,7 @@ export function PickerModalShell({
         <div className={modalHeaderClass}>
           <div>
             <h2 id={titleId} className="lp-modal-title">{title}</h2>
-            <p className="lp-modal-desc-spaced">{subtitle}</p>
+            {subtitle ? <p className="lp-modal-desc-spaced">{subtitle}</p> : null}
           </div>
           <button type="button" className="lp-btn lp-btn--secondary lp-btn--icon" onClick={onClose} aria-label={closeLabel}>
             <X className="h-4 w-4" strokeWidth={2} />

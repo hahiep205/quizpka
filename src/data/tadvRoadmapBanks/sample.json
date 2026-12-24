@@ -1,0 +1,2650 @@
+{
+  "title": "Đề Thi Tiếng Anh Tổng Hợp - Test 1",
+  "totalParts": 6,
+  "totalQuestions": 50,
+  "parts": [
+    {
+      "partNumber": 1,
+      "partTitle": "PART 1: Listening - Short Announcements or Instructions",
+      "instruction": "In this part, you will hear 5 short announcements or instructions. You will hear each recording twice. For questions 1-5, choose the correct answer by clicking the best option. Before you listen, you have 20 seconds to look at the questions.",
+      "audioUrl": "tadv/test01/part1-audio.mp3",
+      "imageUrl": null,
+      "passage": null,
+      "referenceNotices": null,
+      "fullTranscript": "(0:00) For each question, choose the correct picture. (0:04) 1. What time are they meeting tomorrow? (0:10) Are we still meeting in town tomorrow? (0:13) Yes, but I have to go to the dentist's at 2. (0:17) I'll be there for about half an hour. (0:20) OK, let's meet at 3 then. (0:23) Sounds good.\n(0:27) 2. When will they work on their project? (0:32) Shall we work on our project on Monday evening? (0:36) I've got basketball practice on Monday. (0:39) Can we do Tuesday or Thursday? (0:43) I'm not free on Thursday, but I can do Tuesday. (0:47) OK, that's great.\n(0:52) 3. How will they travel to Brighton tomorrow? (0:57) Shall we get the bus or the train to Brighton? (1:01) My mum said that she can take us. (1:04) She isn't working tomorrow. (1:06) Oh, that's great. I prefer to go by car. (1:10) Yes, the last time we took the train, it was delayed.\n(1:17) 4. What did the boy eat? (1:23) What was your meal like yesterday? (1:25) It was all right. Anna had a really nice pasta dish. (1:29) What about you? (1:30) I wanted fish, but they didn't have any, so I had chicken. (1:36) It wasn't bad.\n(1:40) 5. Which present is from the girl's mother? (1:46) Did you get any nice presents for your birthday? (1:50) Well, I asked my mum for a mobile phone, (1:53) but she didn't know which one to get me. (1:56) Did she give you money then? (1:58) Yes, so I might get a phone, or I might buy some clothes. (2:03) I don't know yet.",
+      "questions": [
+        {
+          "id": 1,
+          "question": "What time are they meeting tomorrow?",
+          "audioTimestamp": "0:10",
+          "transcript": "Are we still meeting in town tomorrow?\nYes, but I have to go to the dentist's at 2.\nI'll be there for about half an hour.\nOK, let's meet at 3 then.\nSounds good.",
+          "options": {
+            "A": "2:00",
+            "B": "2:30",
+            "C": "3:00"
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "3:00",
+          "type": "listening_announcement",
+          "part": "TADV - Part 1",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "2 giờ là giờ hẹn nha sĩ (dentist's at 2), không phải giờ hai người gặp nhau."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "2:30 chỉ là suy luận (khám khoảng nửa tiếng sau 2 giờ), không được nêu là giờ gặp."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng giờ chốt cuối cùng: 'OK, let's meet at 3 then'."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "dentist's",
+              "paraphrases": ["dental clinic", "dentist's office"],
+              "meaning": "phòng khám nha sĩ"
+            },
+            {
+              "phrase": "for about half an hour",
+              "paraphrases": ["for around thirty minutes"],
+              "meaning": "trong khoảng nửa tiếng"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Nghe mốc giờ - Bắt các con số giờ xuất hiện: 2 (dentist), half an hour, 3.",
+            "Bước 2: Loại giờ nha sĩ - 'at 2' là việc bận, không phải giờ gặp; 2:30 không được nhắc tới.",
+            "Bước 3: Select Option C - Chọn C ('3:00') theo câu chốt 'let's meet at 3 then'."
+          ],
+          "explainAnswer": "Người nói phải đi nha sĩ lúc 2 giờ và mất khoảng nửa tiếng, nên họ quyết định gặp nhau lúc 3 giờ."
+        },
+        {
+          "id": 2,
+          "question": "When will they work on their project?",
+          "audioTimestamp": "0:32",
+          "transcript": "Shall we work on our project on Monday evening?\nI've got basketball practice on Monday.\nCan we do Tuesday or Thursday?\nI'm not free on Thursday, but I can do Tuesday.\nOK, that's great.",
+          "options": {
+            "A": "Monday",
+            "B": "Tuesday",
+            "C": "Thursday"
+          },
+          "answer": "B",
+          "correct_answer": "B",
+          "correct_text": "Tuesday",
+          "type": "listening_announcement",
+          "part": "TADV - Part 1",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "Monday bị loại trực tiếp vì có basketball practice (tập bóng rổ)."
+            },
+            "B": {
+              "status": "correct",
+              "reason": "Đúng ngày chốt: bận Monday, không rảnh Thursday nên chọn Tuesday."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "Thursday bị loại vì 'I'm not free on Thursday'."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "basketball practice",
+              "paraphrases": ["basketball training", "training session"],
+              "meaning": "buổi tập bóng rổ"
+            },
+            {
+              "phrase": "I'm not free on",
+              "paraphrases": ["I'm busy on", "I'm unavailable on"],
+              "meaning": "tôi không rảnh vào"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Nghe các ngày - Bắt Monday, Tuesday, Thursday và lý do đi kèm.",
+            "Bước 2: Loại ngày bận - Monday (basketball), Thursday (not free).",
+            "Bước 3: Select Option B - Chọn B ('Tuesday'), ngày duy nhất còn lại."
+          ],
+          "explainAnswer": "Thứ Hai có bóng rổ, thứ Năm không rảnh, nên họ chọn làm vào thứ Ba (Tuesday)."
+        },
+        {
+          "id": 3,
+          "question": "How will they travel to Brighton tomorrow?",
+          "audioTimestamp": "0:57",
+          "transcript": "Shall we get the bus or the train to Brighton?\nMy mum said that she can take us.\nShe isn't working tomorrow.\nOh, that's great. I prefer to go by car.\nYes, the last time we took the train, it was delayed.",
+          "options": {
+            "A": "car",
+            "B": "bus",
+            "C": "train"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "car",
+          "type": "listening_announcement",
+          "part": "TADV - Part 1",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng phương tiện chốt: mẹ chở đi (My mum said that she can take us) và thích đi ô tô (I prefer to go by car)."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "Bus chỉ là phương án được hỏi (Shall we get the bus...?), không được chọn."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "Train bị loại vì lần trước đi bị trễ (it was delayed)."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "take someone",
+              "paraphrases": ["give someone a lift", "give someone a ride"],
+              "meaning": "chở ai đi đâu đó"
+            },
+            {
+              "phrase": "delayed",
+              "paraphrases": ["late", "held up"],
+              "meaning": "bị trễ"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Nghe phương tiện - Bắt bus, train (câu hỏi) và car/mum (câu trả lời).",
+            "Bước 2: Loại train - Lần trước đi tàu bị trễ nên không chọn lại.",
+            "Bước 3: Select Option A - Chọn A ('car') theo 'she can take us' + 'prefer to go by car'."
+          ],
+          "explainAnswer": "Mẹ của một người sẽ chở họ đi bằng xe hơi. Họ cũng nói thích đi ô tô hơn vì lần trước đi tàu bị trễ."
+        },
+        {
+          "id": 4,
+          "question": "What did the boy eat?",
+          "audioTimestamp": "1:23",
+          "transcript": "What was your meal like yesterday?\nIt was all right. Anna had a really nice pasta dish.\nWhat about you?\nI wanted fish, but they didn't have any, so I had chicken.\nIt wasn't bad.",
+          "options": {
+            "A": "pasta",
+            "B": "fish",
+            "C": "chicken"
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "chicken",
+          "type": "listening_announcement",
+          "part": "TADV - Part 1",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "Pasta là món của Anna (Anna had a pasta dish), không phải của cậu bé."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "Fish là món muốn ăn nhưng đã hết (they didn't have any), nên không ăn được."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng món thực tế đã ăn: 'so I had chicken'."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "pasta dish",
+              "paraphrases": ["pasta meal", "plate of pasta"],
+              "meaning": "món mì Ý"
+            },
+            {
+              "phrase": "wasn't bad",
+              "paraphrases": ["was quite good", "was OK"],
+              "meaning": "cũng không tệ"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Phân biệt want vs had - 'I wanted fish' (muốn) khác 'I had chicken' (thực tế ăn).",
+            "Bước 2: Loại món của người khác - Pasta là của Anna, không phải cậu bé.",
+            "Bước 3: Select Option C - Chọn C ('chicken') theo 'so I had chicken'."
+          ],
+          "explainAnswer": "Cậu bé muốn ăn cá nhưng hết, nên cuối cùng đã ăn thịt gà (chicken)."
+        },
+        {
+          "id": 5,
+          "question": "Which present is from the girl's mother?",
+          "audioTimestamp": "1:46",
+          "transcript": "Did you get any nice presents for your birthday?\nWell, I asked my mum for a mobile phone,\nbut she didn't know which one to get me.\nDid she give you money then?\nYes, so I might get a phone or I might buy some clothes.\nI don't know yet.",
+          "options": {
+            "A": "a mobile phone",
+            "B": "some clothes",
+            "C": "money"
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "money",
+          "type": "listening_announcement",
+          "part": "TADV - Part 1",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "Mobile phone là món xin nhưng mẹ không biết mua loại nào nên không tặng."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "Clothes chỉ là dự định dùng tiền để mua (I might buy some clothes), chưa mua."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng món quà của mẹ: cho tiền ('Did she give you money then? - Yes')."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "birthday presents",
+              "paraphrases": ["birthday gifts"],
+              "meaning": "quà sinh nhật"
+            },
+            {
+              "phrase": "might get or buy",
+              "paraphrases": ["may purchase"],
+              "meaning": "có thể sẽ mua"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Nghe món quà thực tế - Phân biệt 'asked for' (xin) với 'give' (cho).",
+            "Bước 2: Loại phone và clothes - Phone không được tặng, clothes chỉ là dự định.",
+            "Bước 3: Select Option C - Chọn C ('money') theo 'Did she give you money? - Yes'."
+          ],
+          "explainAnswer": "Mẹ không biết mua điện thoại nào nên đã cho tiền. Cô gái chưa quyết định sẽ dùng tiền để mua điện thoại hay quần áo."
+        }
+      ]
+    },
+    {
+      "partNumber": 2,
+      "partTitle": "PART 2: Listening - Conversation about a Computer Game",
+      "instruction": "You will hear Louis talking to his friend Charlotte about a computer game. For each question, choose the correct answer A, B or C.",
+      "audioUrl": "tadv/test01/part2-audio.mp3",
+      "imageUrl": null,
+      "passage": null,
+      "referenceNotices": null,
+      "fullTranscript": "(0:00) Now look at part three. (0:07) For each question, choose the correct answer. (0:11) Look at questions eleven to fifteen now. (0:14) You have twenty seconds.\n(0:36) Charlotte, I've got the computer game called Green Space. (0:41) Where did you find out about it, Louis? (0:43) I borrowed a magazine from a school friend and there was an ad for it. (0:49) I asked my mum and she bought it for me from their website.\n(0:52) I really like that game. (0:55) It's not new, but it's my favourite game because it isn't easy. (1:01) I play it a lot, which is strange because it's not funny at all.\n(1:06) Who are you going to play it with? (1:08) Well, my brother's too busy studying and my cousin Amy only likes board games. (1:15) But my grandad has lots of time, so I want to play with him.\n(1:20) How long do you usually play it for? (1:23) When I was sick last Wednesday, I played for an hour and a half. (1:29) Then on Friday, an hour. (1:31) And on Saturday, three quarters of an hour.\n(1:35) Which part do you like best? (1:37) Crossing the river's really good, but the bit I enjoy most is finding something to eat. (1:44) The part about building a hut's my least favourite. (1:47) Now listen again.\n(1:57) Charlotte, I've got the computer game called Greenspace. (2:02) Where did you find out about it, Louis? (2:05) I borrowed a magazine from a school friend and there was an ad for it. (2:11) I asked my mum and she bought it for me from their website. (2:15) I really like that game. (2:17) It's not new, but it's my favourite game because it isn't easy. (2:22) I play it a lot, which is strange because it's not funny at all. (2:28) Who are you going to play it with? (2:30) Well, my brother's too busy studying and my cousin Amy only likes board games. (2:37) But my grandad has lots of time, so I want to play with him. (2:42) How long do you usually play it for? (2:45) When I was sick last Wednesday, I played for an hour and a half. (2:50) Then on Friday, an hour. (2:53) And on Saturday, three-quarters of an hour. (2:56) Which part do you like best? (2:59) Crossing the river's really good, but the bit I enjoy most is finding something to eat. (3:05) The part about building a hut's my least favourite. (3:15) That is the end of part three.",
+      "questions": [
+        {
+          "id": 6,
+          "question": "Where did Louis first find out about the game?",
+          "audioTimestamp": "0:41",
+          "transcript": "Louis: Charlotte! I’ve got the computer game called Green Space.\nCharlotte: Where did you find out about it, Louis?\nLouis: I borrowed a magazine from a schoolfriend and there was an ad for it. I asked my mum and she bought it for me from their website.\nCharlotte: I really like that game. It’s not new, but it’s my favourite game because it isn’t easy. I play it a lot, which is strange because it’s not funny at all! Who are you going to play it with?\nLouis: Well, my brother’s too busy studying, and my cousin Amy only likes board games. But my granddad has lots of time, so I want to play with him. How long do you usually play it for?\nCharlotte: When I was sick last Wednesday, I played for an hour and a half. Then, on Friday, an hour. And on Saturday, three quarters of an hour! Which part do you like best?\nLouis: Crossing the river’s really good, but the bit I enjoy most is finding something to eat. The part about building a hut’s my least favourite.",
+          "options": {
+            "A": "from a game website",
+            "B": "from a school friend",
+            "C": "from a magazine advertisement"
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "from a magazine advertisement",
+          "type": "listening_conversation",
+          "part": "TADV - Part 2",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "Website chỉ là nơi mẹ mua game (bought it from their website), không phải nơi biết tới game."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "Bạn học chỉ là người cho mượn tạp chí (borrowed a magazine from a school friend), không phải nguồn thông tin trực tiếp."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng nguồn biết tới game: quảng cáo trong tạp chí ('there was an ad for it')."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "find out about",
+              "paraphrases": ["learn about", "hear about"],
+              "meaning": "biết tới / tìm hiểu về"
+            },
+            {
+              "phrase": "magazine ad",
+              "paraphrases": ["advertisement in a magazine", "magazine advert"],
+              "meaning": "quảng cáo trên tạp chí"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Nghe câu trả lời cho Where - Bắt cụm sau 'Where did you find out...?'.",
+            "Bước 2: Phân biệt borrowed from vs ad - Mượn tạp chí từ bạn, nhưng biết game nhờ quảng cáo trong đó.",
+            "Bước 3: Select Option C - Chọn C ('from a magazine advertisement')."
+          ],
+          "explainAnswer": "Louis nói rõ: anh mượn tạp chí của bạn học và thấy quảng cáo game ở đó. Vì vậy đáp án đúng là từ quảng cáo trên tạp chí."
+        },
+        {
+          "id": 7,
+          "question": "Charlotte likes the game because",
+          "audioTimestamp": "0:52",
+          "transcript": "I really like that game.\nIt's not new, but it's my favourite game because it isn't easy.\nI play it a lot, which is strange because it's not funny at all.",
+          "options": {
+            "A": "it’s funny.",
+            "B": "it’s hard.",
+            "C": "it’s new."
+          },
+          "answer": "B",
+          "correct_answer": "B",
+          "correct_text": "it’s hard.",
+          "type": "listening_conversation",
+          "part": "TADV - Part 2",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "Sai trực tiếp: Charlotte nói game 'is not funny at all' (không hề vui)."
+            },
+            "B": {
+              "status": "correct",
+              "reason": "Đúng lý do: 'it isn't easy' (không dễ = khó) nên mới là game yêu thích."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "Sai trực tiếp: Charlotte nói game 'is not new'."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "isn't easy",
+              "paraphrases": ["is hard", "is difficult", "is challenging"],
+              "meaning": "không dễ (= khó)"
+            },
+            {
+              "phrase": "favourite game",
+              "paraphrases": ["best-loved game", "most-liked game"],
+              "meaning": "game yêu thích"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Nghe mệnh đề because - Bắt cụm sau 'because it...'.",
+            "Bước 2: Loại đáp án phủ định sai - 'not funny' và 'not new' loại A và C.",
+            "Bước 3: Select Option B - Chọn B ('it's hard') theo 'it isn't easy'."
+          ],
+          "explainAnswer": "Charlotte thích game vì 'it isn’t easy' (không dễ). Cô ấy cũng nói game không hề vui và cũng không mới."
+        },
+        {
+          "id": 8,
+          "question": "Who does Louis want to play the game with?",
+          "audioTimestamp": "1:06",
+          "transcript": "Who are you going to play it with?\nWell, my brother's too busy studying and my cousin Amy only likes board games.\nBut my grandad has lots of time, so I want to play with him.",
+          "options": {
+            "A": "his brother",
+            "B": "his granddad",
+            "C": "his cousin"
+          },
+          "answer": "B",
+          "correct_answer": "B",
+          "correct_text": "his granddad",
+          "type": "listening_conversation",
+          "part": "TADV - Part 2",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "Anh trai bận học (too busy studying) nên không chơi cùng được."
+            },
+            "B": {
+              "status": "correct",
+              "reason": "Đúng người muốn chơi cùng: ông nội có nhiều thời gian ('has lots of time')."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "Em họ Amy chỉ thích board games, không thích game máy tính."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "too busy studying",
+              "paraphrases": ["occupied with studying", "busy with schoolwork"],
+              "meaning": "bận học quá"
+            },
+            {
+              "phrase": "board games",
+              "paraphrases": ["tabletop games"],
+              "meaning": "trò chơi cờ bàn"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Nghe từng người - Brother (busy), cousin Amy (board games), granddad (lots of time).",
+            "Bước 2: Loại người không chơi - Anh bận, em họ không thích game máy tính.",
+            "Bước 3: Select Option B - Chọn B ('his granddad')."
+          ],
+          "explainAnswer": "Louis nói anh trai bận học, em họ chỉ thích board games, còn ông nội thì có nhiều thời gian nên anh muốn chơi với ông."
+        },
+        {
+          "id": 9,
+          "question": "How long did Charlotte play the game for last Saturday?",
+          "audioTimestamp": "1:20",
+          "transcript": "How long do you usually play it for?\nWhen I was sick last Wednesday, I played for an hour and a half.\nThen on Friday, an hour.\nAnd on Saturday, three quarters of an hour.",
+          "options": {
+            "A": "forty-five minutes",
+            "B": "one hour",
+            "C": "one hour and thirty minutes"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "forty-five minutes",
+          "type": "listening_conversation",
+          "part": "TADV - Part 2",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng thời lượng thứ Bảy: 'three quarters of an hour' = 45 phút."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "One hour là thời lượng của Friday, không phải Saturday."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "An hour and a half là thời lượng của Wednesday khi bị ốm."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "three quarters of an hour",
+              "paraphrases": ["forty-five minutes", "three-quarters of an hour"],
+              "meaning": "ba phần tư giờ (= 45 phút)"
+            },
+            {
+              "phrase": "sick",
+              "paraphrases": ["ill", "unwell"],
+              "meaning": "ốm"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Nghe mốc thứ - Wednesday (1.5h), Friday (1h), Saturday (3/4h).",
+            "Bước 2: Cảnh giác bẫy ngày - Câu hỏi hỏi Saturday, không phải Wednesday/Friday.",
+            "Bước 3: Select Option A - Chọn A ('forty-five minutes') = three quarters of an hour."
+          ],
+          "explainAnswer": "Charlotte kể: thứ Bảy cô chơi 'three quarters of an hour' (ba phần tư giờ), tức là 45 phút."
+        },
+        {
+          "id": 10,
+          "question": "Which part of the game does Louis like best?",
+          "audioTimestamp": "1:35",
+          "transcript": "Which part do you like best?\nCrossing the river's really good, but the bit I enjoy most is finding something to eat.\nThe part about building a hut's my least favourite.",
+          "options": {
+            "A": "finding food",
+            "B": "building a hut",
+            "C": "crossing the river"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "finding food",
+          "type": "listening_conversation",
+          "part": "TADV - Part 2",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng phần thích nhất: 'the bit I enjoy most is finding something to eat'."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "Building a hut là phần ít thích nhất (my least favourite)."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "Crossing the river cũng hay (really good) nhưng không phải nhất."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "enjoy most",
+              "paraphrases": ["like best", "love most"],
+              "meaning": "thích nhất"
+            },
+            {
+              "phrase": "least favourite",
+              "paraphrases": ["liked least", "enjoyed least"],
+              "meaning": "ít yêu thích nhất"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Nghe mức độ thích - really good (hay) vs enjoy most (nhất) vs least favourite (nhất ít).",
+            "Bước 2: Loại least favourite - Building a hut bị loại ngay.",
+            "Bước 3: Select Option A - Chọn A ('finding food') theo 'enjoy most'."
+          ],
+          "explainAnswer": "Louis nói phần anh thích nhất là 'finding something to eat' (tìm đồ ăn). Phần vượt sông cũng hay nhưng không bằng."
+        }
+      ]
+    },
+    {
+      "partNumber": 3,
+      "partTitle": "PART 3: Grammar",
+      "instruction": "For questions 11-25, choose the correct answer by clicking the best option.",
+      "audioUrl": null,
+      "imageUrl": null,
+      "passage": null,
+      "referenceNotices": null,
+      "questions": [
+        {
+          "id": 11,
+          "question": "Every morning, she ___ up early and makes breakfast for her family.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "get",
+            "B": "gets",
+            "C": "is getting",
+            "D": "got"
+          },
+          "answer": "B",
+          "correct_answer": "B",
+          "correct_text": "gets",
+          "type": "grammar",
+          "part": "TADV - Part 3",
+          "grammar_point": "Present Simple - third person singular (-s)",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "Thiếu -s: chủ ngữ 'she' (ngôi ba số ít) bắt buộc động từ thêm -s ở hiện tại đơn."
+            },
+            "B": {
+              "status": "correct",
+              "reason": "Đúng thói quen hàng ngày (every morning) dùng hiện tại đơn, 'she' đi với 'gets'."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "Hiện tại tiếp diễn diễn tả việc đang xảy ra, không dùng cho thói quen 'every morning'."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "Quá khứ đơn mâu thuẫn với mốc lặp lại 'every morning'."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "every morning",
+              "paraphrases": ["each morning", "every day"],
+              "meaning": "mỗi buổi sáng"
+            },
+            {
+              "phrase": "make breakfast",
+              "paraphrases": ["prepare breakfast", "cook breakfast"],
+              "meaning": "nấu bữa sáng"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Bắt trạng từ tần suất - 'Every morning' báo hiệu hiện tại đơn.",
+            "Bước 2: Xét chủ ngữ - 'She' là ngôi ba số ít nên động từ phải thêm -s.",
+            "Bước 3: Select Option B - Chọn B ('gets')."
+          ],
+          "explainAnswer": "Đây là thói quen hàng ngày nên dùng thì hiện tại đơn. Chủ ngữ 'she' nên động từ thêm -s → gets."
+        },
+        {
+          "id": 12,
+          "question": "You ___ touch the paintings in the museum because it's not allowed.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "mustn't",
+            "B": "don't have to",
+            "C": "can",
+            "D": "have to"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "mustn't",
+          "type": "grammar",
+          "part": "TADV - Part 3",
+          "grammar_point": "Modal verbs - prohibition (mustn't) vs lack of necessity",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng nghĩa cấm đoán: không được phép chạm vào tranh nên dùng 'mustn't'."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Don't have to' nghĩa là không cần (được phép nhưng không bắt buộc), ngược với cấm đoán."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "'Can' nghĩa là được phép, ngược hoàn toàn với 'it's not allowed'."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Have to' nghĩa là phải làm, ngược với cấm đoán."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "not allowed",
+              "paraphrases": ["prohibited", "forbidden"],
+              "meaning": "không được phép"
+            },
+            {
+              "phrase": "touch the paintings",
+              "paraphrases": ["feel the artwork", "handle the exhibits"],
+              "meaning": "chạm vào các bức tranh"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Đọc mệnh đề lý do - 'because it's not allowed' báo hiệu cấm đoán.",
+            "Bước 2: Phân biệt mustn't vs don't have to - Cấm (mustn't) khác không cần (don't have to).",
+            "Bước 3: Select Option A - Chọn A ('mustn't')."
+          ],
+          "explainAnswer": "Câu có nghĩa cấm đoán (không được phép chạm vào). 'Mustn't' dùng để diễn tả sự cấm đoán."
+        },
+        {
+          "id": 13,
+          "question": "This new laptop is much ___ than my old one from last year.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "more light",
+            "B": "lightest",
+            "C": "lighter",
+            "D": "the lightest"
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "lighter",
+          "type": "grammar",
+          "part": "TADV - Part 3",
+          "grammar_point": "Comparative adjectives - short adjective + -er + than",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "'More light' sai cấu trúc: tính từ ngắn một âm tiết dùng đuôi -er, không dùng more."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Lightest' là so sánh nhất, không đi với 'than' và thiếu 'the'."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng so sánh hơn: tính từ ngắn 'light' thành 'lighter' đi với 'than'."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'The lightest' là so sánh nhất, mâu thuẫn với cấu trúc so sánh hơn có 'than'."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "laptop",
+              "paraphrases": ["notebook computer", "portable computer"],
+              "meaning": "máy tính xách tay"
+            },
+            {
+              "phrase": "than",
+              "paraphrases": ["compared to", "relative to"],
+              "meaning": "hơn (dùng trong so sánh hơn)"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Bắt từ khóa 'than' - Báo hiệu so sánh hơn, loại ngay dạng nhất B và D.",
+            "Bước 2: Xét độ dài tính từ - 'Light' ngắn nên dùng đuôi -er, loại A.",
+            "Bước 3: Select Option C - Chọn C ('lighter')."
+          ],
+          "explainAnswer": "So sánh hơn của tính từ ngắn 'light' là 'lighter'. Câu có 'than' nên dùng dạng so sánh hơn."
+        },
+        {
+          "id": 14,
+          "question": "Last weekend, we ___ to the beach and had an amazing picnic together.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "going",
+            "B": "gone",
+            "C": "went",
+            "D": "go"
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "went",
+          "type": "grammar",
+          "part": "TADV - Part 3",
+          "grammar_point": "Past Simple with finished time marker (Last weekend)",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "'Going' là V-ing, không thể đứng độc lập làm động từ chính sau chủ ngữ 'we'."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Gone' là quá khứ phân từ, cần trợ động từ 'have' đi kèm."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng quá khứ đơn theo mốc 'Last weekend': go thành 'went'."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Go' là hiện tại đơn, mâu thuẫn với mốc quá khứ 'Last weekend'."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "last weekend",
+              "paraphrases": ["the previous weekend", "the weekend before"],
+              "meaning": "cuối tuần trước"
+            },
+            {
+              "phrase": "have a picnic",
+              "paraphrases": ["have an outdoor meal", "go picnicking"],
+              "meaning": "đi dã ngoại"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Bắt mốc thời gian - 'Last weekend' báo hiệu quá khứ đơn.",
+            "Bước 2: Loại dạng sai - V-ing (A) và P2 thiếu have (B) không đứng độc lập được.",
+            "Bước 3: Select Option C - Chọn C ('went'), dạng quá khứ của go."
+          ],
+          "explainAnswer": "Có mốc thời gian 'Last weekend' nên dùng thì quá khứ đơn. Động từ go ở quá khứ là went."
+        },
+        {
+          "id": 15,
+          "question": "There aren't ___ students in the library today; it's almost completely empty.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "many",
+            "B": "some",
+            "C": "a little",
+            "D": "much"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "many",
+          "type": "grammar",
+          "part": "TADV - Part 3",
+          "grammar_point": "Quantifiers - many/much with countable/uncountable nouns in negatives",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng lượng từ: 'students' đếm được số nhiều + câu phủ định nên dùng 'many'."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Some' thường dùng trong câu khẳng định, không hợp câu phủ định 'aren't'."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "'A little' chỉ đi với danh từ không đếm được, không đi với 'students'."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Much' chỉ đi với danh từ không đếm được, không đi với 'students'."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "library",
+              "paraphrases": ["reading room", "study hall"],
+              "meaning": "thư viện"
+            },
+            {
+              "phrase": "almost completely empty",
+              "paraphrases": ["nearly deserted", "practically vacant"],
+              "meaning": "gần như trống hoàn toàn"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Xét danh từ - 'Students' đếm được số nhiều nên loại C và D.",
+            "Bước 2: Xét thể câu - Câu phủ định 'aren't' nên dùng 'many' thay 'some'.",
+            "Bước 3: Select Option A - Chọn A ('many')."
+          ],
+          "explainAnswer": "'Students' là danh từ đếm được số nhiều. Trong câu phủ định ta dùng 'many'."
+        },
+        {
+          "id": 16,
+          "question": "Don't worry about the dishes; I ___ wash them after we finish dinner.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "will",
+            "B": "going to",
+            "C": "am going to",
+            "D": "would"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "will",
+          "type": "grammar",
+          "part": "TADV - Part 3",
+          "grammar_point": "Future - will for spontaneous decisions and offers",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng quyết định đưa ra ngay lúc nói (lời đề nghị rửa bát) nên dùng 'will'."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Going to' thiếu động từ 'be' (phải là 'am going to') nên sai cấu trúc."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "'Am going to' diễn tả dự định có sẵn từ trước, kém hợp hơn 'will' cho lời hứa ngay lúc nói."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Would' dùng cho giả định hoặc thói quen quá khứ, không diễn tả lời hứa ở tương lai."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "don't worry about",
+              "paraphrases": ["don't be concerned about", "no need to worry about"],
+              "meaning": "đừng lo về"
+            },
+            {
+              "phrase": "finish dinner",
+              "paraphrases": ["be done with dinner", "finish eating"],
+              "meaning": "ăn tối xong"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Nhận diện tình huống - Lời đề nghị giúp đỡ ngay lúc nói.",
+            "Bước 2: Loại cấu trúc sai - B thiếu 'be', D sai thì.",
+            "Bước 3: Select Option A - Chọn A ('will') cho quyết định tức thì."
+          ],
+          "explainAnswer": "Đây là quyết định đưa ra ngay lúc nói nên dùng 'will'."
+        },
+        {
+          "id": 17,
+          "question": "I ___ to Paris three times, but my last trip was in 2019.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "went",
+            "B": "have been",
+            "C": "was going",
+            "D": "had been"
+          },
+          "answer": "B",
+          "correct_answer": "B",
+          "correct_text": "have been",
+          "type": "grammar",
+          "part": "TADV - Part 3",
+          "grammar_point": "Present Perfect for past experience (three times)",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "'Went' là quá khứ đơn, chỉ kể một chuyến cụ thể, không diễn tả kinh nghiệm 'đã từng 3 lần' tính tới nay."
+            },
+            "B": {
+              "status": "correct",
+              "reason": "Đúng kinh nghiệm lũy kế tới hiện tại (three times) nên dùng hiện tại hoàn thành 'have been'."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "'Was going' là quá khứ tiếp diễn, diễn tả hành động đang dở dang, sai ngữ cảnh."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Had been' là quá khứ hoàn thành, cần một mốc quá khứ khác để so sánh trước-sau."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "three times",
+              "paraphrases": ["on three occasions", "thrice"],
+              "meaning": "ba lần"
+            },
+            {
+              "phrase": "last trip",
+              "paraphrases": ["most recent visit", "latest journey"],
+              "meaning": "chuyến đi gần nhất"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Bắt số lần - 'Three times' báo hiệu kinh nghiệm lũy kế.",
+            "Bước 2: Loại quá khứ đơn/tiếp diễn - A và C không diễn tả kinh nghiệm tới hiện tại.",
+            "Bước 3: Select Option B - Chọn B ('have been'), hiện tại hoàn thành."
+          ],
+          "explainAnswer": "Nói về kinh nghiệm (đã từng đến Paris ba lần) nên dùng hiện tại hoàn thành: have been."
+        },
+        {
+          "id": 18,
+          "question": "If she ___ harder for the exam, she will definitely pass it easily.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "studies",
+            "B": "study",
+            "C": "will study",
+            "D": "studied"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "studies",
+          "type": "grammar",
+          "part": "TADV - Part 3",
+          "grammar_point": "First Conditional - If + Present Simple, will + V",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng điều kiện loại 1: sau If dùng hiện tại đơn, chủ ngữ 'she' nên động từ là 'studies'."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Study' thiếu -s khi đi với chủ ngữ 'she'."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "Không dùng 'will' trong mệnh đề If của điều kiện loại 1."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Studied' là quá khứ đơn (điều kiện loại 2), mâu thuẫn với mệnh đề chính 'will pass'."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "pass the exam",
+              "paraphrases": ["succeed in the test", "clear the exam"],
+              "meaning": "đỗ kỳ thi"
+            },
+            {
+              "phrase": "definitely",
+              "paraphrases": ["certainly", "surely"],
+              "meaning": "chắc chắn"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Nhận diện loại điều kiện - Mệnh đề chính 'will pass' báo hiệu loại 1.",
+            "Bước 2: Áp công thức - If + hiện tại đơn; chủ ngữ 'she' cần động từ thêm -s.",
+            "Bước 3: Select Option A - Chọn A ('studies')."
+          ],
+          "explainAnswer": "Câu điều kiện loại 1: If + hiện tại đơn, will + động từ. Chủ ngữ 'she' nên dùng studies."
+        },
+        {
+          "id": 19,
+          "question": "When I called her, she told me she ___ already left the office early.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "has",
+            "B": "was",
+            "C": "had",
+            "D": "have"
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "had",
+          "type": "grammar",
+          "part": "TADV - Part 3",
+          "grammar_point": "Past Perfect - earlier past action (had + P2)",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "'Has' là hiện tại hoàn thành, mâu thuẫn với tường thuật quá khứ 'told me'."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Was' đứng một mình thiếu quá khứ phân từ 'left' đi kèm."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng quá khứ hoàn thành: rời văn phòng xảy ra trước lúc kể nên dùng 'had left'."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Have' sai thì (hiện tại) và sai hòa hợp với chủ ngữ 'she'."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "called her",
+              "paraphrases": ["phoned her", "rang her"],
+              "meaning": "đã gọi cho cô ấy"
+            },
+            {
+              "phrase": "already left",
+              "paraphrases": ["had gone", "had departed"],
+              "meaning": "đã rời đi rồi"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Sắp xếp thứ tự hành động - Rời văn phòng xảy ra trước cuộc gọi.",
+            "Bước 2: Áp quá khứ hoàn thành - Hành động trước trong quá khứ dùng 'had + P2'.",
+            "Bước 3: Select Option C - Chọn C ('had') đi với 'left'."
+          ],
+          "explainAnswer": "Hành động 'rời văn phòng' xảy ra trước lúc cô ấy nói → dùng quá khứ hoàn thành: had left."
+        },
+        {
+          "id": 20,
+          "question": "The Eiffel Tower ___ by millions of tourists from around the world every year.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "visits",
+            "B": "is visiting",
+            "C": "is visited",
+            "D": "visited"
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "is visited",
+          "type": "grammar",
+          "part": "TADV - Part 3",
+          "grammar_point": "Passive Voice - Present Simple (is + P2) with every year",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "'Visits' là chủ động: Tháp Eiffel không thể 'đi thăm' ai nên sai nghĩa."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Is visiting' vẫn là chủ động tiếp diễn, sai nghĩa và sai mốc lặp lại 'every year'."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng bị động hiện tại đơn: 'được thăm' lặp lại hằng năm nên dùng 'is visited'."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Visited' đứng một mình thiếu 'be', chưa tạo thành câu bị động."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "Eiffel Tower",
+              "paraphrases": ["the Iron Lady", "Paris landmark"],
+              "meaning": "Tháp Eiffel"
+            },
+            {
+              "phrase": "millions of tourists",
+              "paraphrases": ["a huge number of visitors"],
+              "meaning": "hàng triệu du khách"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Xác định chủ-bị động - Tháp Eiffel 'được thăm' chứ không tự 'thăm' ai.",
+            "Bước 2: Xét mốc lặp lại - 'Every year' cần hiện tại đơn: is + P2.",
+            "Bước 3: Select Option C - Chọn C ('is visited')."
+          ],
+          "explainAnswer": "Câu bị động (Tháp Eiffel được hàng triệu người thăm) ở thì hiện tại đơn → is visited."
+        },
+        {
+          "id": 21,
+          "question": "She said that she ___ to the party the following evening with her friends.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "would go",
+            "B": "will go",
+            "C": "goes",
+            "D": "has gone"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "would go",
+          "type": "grammar",
+          "part": "TADV - Part 3",
+          "grammar_point": "Reported Speech - backshift will to would",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng lùi thì tường thuật: 'will' trong lời nói trực tiếp lùi thành 'would'."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Will go' giữ nguyên thì, sai quy tắc lùi thì sau 'said that'."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "'Goes' là hiện tại đơn, không phải dạng lùi thì của 'will go'."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Has gone' là hiện tại hoàn thành, sai cấu trúc lùi thì và sai nghĩa tương lai."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "the following evening",
+              "paraphrases": ["the next evening", "the evening after"],
+              "meaning": "tối hôm sau"
+            },
+            {
+              "phrase": "with her friends",
+              "paraphrases": ["together with friends", "accompanied by friends"],
+              "meaning": "cùng với bạn bè"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Nhận diện tường thuật - 'Said that' + mốc 'the following evening' báo hiệu lùi thì.",
+            "Bước 2: Áp quy tắc backshift - Will trong câu gốc lùi thành would.",
+            "Bước 3: Select Option A - Chọn A ('would go')."
+          ],
+          "explainAnswer": "Đây là câu tường thuật. 'Will' khi tường thuật lùi thành 'would'."
+        },
+        {
+          "id": 22,
+          "question": "If I ___ more free time, I would learn to play the guitar.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "had",
+            "B": "have",
+            "C": "will have",
+            "D": "would have"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "had",
+          "type": "grammar",
+          "part": "TADV - Part 3",
+          "grammar_point": "Second Conditional - If + Past Simple, would + V",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng điều kiện loại 2 (giả định trái hiện tại): sau If dùng quá khứ đơn 'had'."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Have' là hiện tại đơn, không tạo giả định loại 2 với 'would learn'."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "Không dùng 'will' trong mệnh đề If."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Would have' thuộc điều kiện loại 3 (quá khứ giả định), mâu thuẫn với 'would learn' ở hiện tại."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "free time",
+              "paraphrases": ["spare time", "leisure time"],
+              "meaning": "thời gian rảnh"
+            },
+            {
+              "phrase": "learn to play the guitar",
+              "paraphrases": ["take up the guitar", "study guitar"],
+              "meaning": "học chơi đàn ghi-ta"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Nhận diện loại điều kiện - 'Would learn' ở mệnh đề chính báo hiệu loại 2.",
+            "Bước 2: Áp công thức - If + quá khứ đơn nên cần 'had'.",
+            "Bước 3: Select Option A - Chọn A ('had')."
+          ],
+          "explainAnswer": "Câu điều kiện loại 2 (giả định trái với hiện tại): If + quá khứ đơn, would + động từ → If I had..."
+        },
+        {
+          "id": 23,
+          "question": "The bookshop is located ___ the bank and the café on the high street.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "near",
+            "B": "next to",
+            "C": "between",
+            "D": "opposite"
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "between",
+          "type": "grammar",
+          "part": "TADV - Part 3",
+          "grammar_point": "Prepositions of place - between for two landmarks",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "'Near' chỉ nghĩa gần chung chung, không diễn tả vị trí kẹp giữa hai địa điểm."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Next to' nghĩa là ngay cạnh một bên, không hợp khi có tới hai mốc hai phía."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng vị trí ở giữa hai địa điểm (bank và café) nên dùng 'between'."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Opposite' nghĩa là đối diện, không phải ở giữa hai địa điểm."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "located",
+              "paraphrases": ["situated", "positioned"],
+              "meaning": "nằm ở / tọa lạc"
+            },
+            {
+              "phrase": "high street",
+              "paraphrases": ["main street", "shopping street"],
+              "meaning": "phố chính"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Đếm địa danh - Hai mốc 'bank' và 'café' nối bằng 'and'.",
+            "Bước 2: Hỏi vị trí giữa - Nằm giữa hai mốc thì dùng 'between'.",
+            "Bước 3: Select Option C - Chọn C ('between')."
+          ],
+          "explainAnswer": "Nằm ở giữa hai địa điểm (ngân hàng và quán cà phê) → dùng between."
+        },
+        {
+          "id": 24,
+          "question": "My grandfather ___ smoke a lot, but he quit years ago for his health.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "uses to",
+            "B": "was used to",
+            "C": "used to",
+            "D": "didn't used to"
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "used to",
+          "type": "grammar",
+          "part": "TADV - Part 3",
+          "grammar_point": "Used to + V for past habits no longer true",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "'Uses to' sai chính tả cấu trúc: dạng khẳng định quá khứ luôn là 'used to'."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Was used to' nghĩa là quen với, phải đi với V-ing hoặc danh từ, không đi với 'smoke' nguyên mẫu."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng thói quen quá khứ nay đã bỏ (but he quit): 'used to smoke'."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "Sau trợ động từ 'did' phải dùng 'use' (didn't use to), và nghĩa phủ định cũng ngược với câu."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "used to smoke",
+              "paraphrases": ["once smoked regularly", "smoked in the past"],
+              "meaning": "đã từng hút thuốc (nay bỏ)"
+            },
+            {
+              "phrase": "quit for his health",
+              "paraphrases": ["gave up for health reasons", "stopped for well-being"],
+              "meaning": "bỏ vì sức khỏe"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Bắt tín hiệu quá khứ - 'But he quit years ago' cho thấy thói quen cũ đã bỏ.",
+            "Bước 2: Phân biệt used to vs be used to - Thói quen cũ dùng 'used to + V'.",
+            "Bước 3: Select Option C - Chọn C ('used to')."
+          ],
+          "explainAnswer": "'Used to' dùng để nói về thói quen trong quá khứ mà bây giờ không còn nữa."
+        },
+        {
+          "id": 25,
+          "question": "I looked everywhere for my keys but I couldn't find them ___ in the house.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "anywhere",
+            "B": "somewhere",
+            "C": "nowhere",
+            "D": "everywhere"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "anywhere",
+          "type": "grammar",
+          "part": "TADV - Part 3",
+          "grammar_point": "Indefinite pronouns - anywhere in negative sentences",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng đại từ bất định trong câu phủ định: 'couldn't find... anywhere'."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Somewhere' dùng trong câu khẳng định, không hợp với 'couldn't'."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "'Nowhere' mang nghĩa phủ định, kết hợp với 'couldn't' tạo phủ định kép sai ngữ pháp."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Everywhere' đã xuất hiện ở vế trước (looked everywhere), vế sau phủ định cần 'anywhere'."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "looked everywhere",
+              "paraphrases": ["searched all over", "looked all around"],
+              "meaning": "tìm khắp mọi nơi"
+            },
+            {
+              "phrase": "couldn't find",
+              "paraphrases": ["was unable to find", "failed to locate"],
+              "meaning": "không thể tìm thấy"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Xác định thể phủ định - 'Couldn't find' cần đại từ họ any-.",
+            "Bước 2: Loại phủ định kép - 'Nowhere' kết hợp 'couldn't' là sai.",
+            "Bước 3: Select Option A - Chọn A ('anywhere')."
+          ],
+          "explainAnswer": "Trong câu phủ định (couldn't find) ta dùng 'anywhere'."
+        }
+      ]
+    },
+    {
+      "partNumber": 4,
+      "partTitle": "PART 4: Vocabulary",
+      "instruction": "For questions 26-40, choose the correct answer by clicking the best option.",
+      "audioUrl": null,
+      "imageUrl": null,
+      "passage": null,
+      "referenceNotices": null,
+      "questions": [
+        {
+          "id": 26,
+          "question": "My new ____ includes walking to work and eating more vegetables.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "health",
+            "B": "lifestyle",
+            "C": "yoga",
+            "D": "ring"
+          },
+          "answer": "B",
+          "correct_answer": "B",
+          "correct_text": "lifestyle",
+          "type": "vocabulary",
+          "part": "TADV - Part 4",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "'Health' là sức khỏe chung chung, không bao quát cả thói quen đi bộ và ăn uống."
+            },
+            "B": {
+              "status": "correct",
+              "reason": "Đúng từ bao quát: đi bộ đi làm + ăn nhiều rau chính là thay đổi 'lifestyle' (lối sống)."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "'Yoga' chỉ là một môn tập cụ thể, hẹp hơn lối sống tổng thể."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Ring' (nhẫn/vòng) vô nghĩa trong ngữ cảnh thói quen sống."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "lifestyle",
+              "paraphrases": ["way of life", "daily routine"],
+              "meaning": "lối sống"
+            },
+            {
+              "phrase": "eating more vegetables",
+              "paraphrases": ["having a healthier diet", "eating more greens"],
+              "meaning": "ăn nhiều rau hơn"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Đọc cả cụm liệt kê - 'Walking to work and eating vegetables' là các thói quen.",
+            "Bước 2: Tìm từ bao quát - Từ nào gói gọn cả thói quen vận động lẫn ăn uống.",
+            "Bước 3: Select Option B - Chọn B ('lifestyle')."
+          ],
+          "explainAnswer": "Lifestyle nghĩa là lối sống. Đi bộ đi làm và ăn nhiều rau chính là thay đổi lối sống."
+        },
+        {
+          "id": 27,
+          "question": "My brother watches ____ on TV because he likes strong sports.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "wrestling",
+            "B": "advert",
+            "C": "mixture",
+            "D": "abbreviation"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "wrestling",
+          "type": "vocabulary",
+          "part": "TADV - Part 4",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng môn thể thao mạnh (đối kháng): 'wrestling' (đấu vật) hợp với 'strong sports'."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Advert' (quảng cáo) không phải môn thể thao."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "'Mixture' (hỗn hợp) không phải môn thể thao."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Abbreviation' (chữ viết tắt) không phải môn thể thao."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "wrestling",
+              "paraphrases": ["grappling sport", "combat sport"],
+              "meaning": "môn đấu vật"
+            },
+            {
+              "phrase": "strong sports",
+              "paraphrases": ["tough sports", "physical sports"],
+              "meaning": "môn thể thao mạnh"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Bắt gợi ý 'strong sports' - Cần một môn thể thao đối kháng mạnh.",
+            "Bước 2: Loại từ không phải thể thao - Advert, mixture, abbreviation đều loại.",
+            "Bước 3: Select Option A - Chọn A ('wrestling')."
+          ],
+          "explainAnswer": "Wrestling là môn đấu vật, thuộc loại thể thao mạnh nên phù hợp nhất."
+        },
+        {
+          "id": 28,
+          "question": "Please walk down the ____ to find your seat on the plane.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "fare",
+            "B": "gate",
+            "C": "aisle",
+            "D": "rank"
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "aisle",
+          "type": "vocabulary",
+          "part": "TADV - Part 4",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "'Fare' là giá vé, không phải nơi để đi bộ tìm ghế."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Gate' là cổng ra máy bay ở sân bay, không phải lối đi bên trong máy bay."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng lối đi giữa các hàng ghế trên máy bay: 'aisle'."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Rank' là cấp bậc/hàng ngũ, không phải lối đi."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "aisle",
+              "paraphrases": ["passageway", "gangway"],
+              "meaning": "lối đi giữa các hàng ghế"
+            },
+            {
+              "phrase": "find your seat",
+              "paraphrases": ["locate your seat", "get to your place"],
+              "meaning": "tìm ghế của bạn"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Xác định bối cảnh - 'On the plane' + 'walk down' cần một lối đi.",
+            "Bước 2: Phân biệt gate vs aisle - Gate ở sân bay, aisle trong khoang máy bay.",
+            "Bước 3: Select Option C - Chọn C ('aisle')."
+          ],
+          "explainAnswer": "Aisle là lối đi giữa các hàng ghế trên máy bay."
+        },
+        {
+          "id": 29,
+          "question": "The young ____ helped visitors find fresh fruit near the harbor.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "cooker",
+            "B": "solution",
+            "C": "islander",
+            "D": "lucky"
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "islander",
+          "type": "vocabulary",
+          "part": "TADV - Part 4",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "'Cooker' là nồi nấu hoặc người nấu ăn, không hợp với giúp du khách tìm trái cây."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Solution' là giải pháp (vật trừu tượng), không thể 'helped visitors'."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng người giúp du khách gần bến cảng: 'islander' (người dân đảo)."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Lucky' là tính từ, sai từ loại vì sau 'young' cần danh từ chỉ người."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "islander",
+              "paraphrases": ["island resident", "local inhabitant"],
+              "meaning": "người dân đảo"
+            },
+            {
+              "phrase": "harbor",
+              "paraphrases": ["port", "seaport"],
+              "meaning": "bến cảng"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Xét từ loại - 'The young ___ helped' cần danh từ chỉ người.",
+            "Bước 2: Loại tính từ và vật trừu tượng - Loại D (tính từ), A và B (không phải người giúp khách).",
+            "Bước 3: Select Option C - Chọn C ('islander'), hợp bối cảnh bến cảng."
+          ],
+          "explainAnswer": "Islander nghĩa là người dân đảo. Người này giúp du khách tìm trái cây gần bến cảng."
+        },
+        {
+          "id": 30,
+          "question": "The meeting room is ____ after lunch, so we can study there.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "available",
+            "B": "delighted",
+            "C": "formal",
+            "D": "local"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "available",
+          "type": "vocabulary",
+          "part": "TADV - Part 4",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng trạng thái phòng: 'available' (trống/có sẵn) nên mới dùng để học được."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Delighted' (vui mừng) chỉ dùng cho người, không mô tả phòng họp."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "'Formal' (trang trọng) mô tả tính chất, không giải thích vì sao dùng được."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Local' (địa phương) mô tả nguồn gốc, không liên quan tới việc dùng phòng."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "available",
+              "paraphrases": ["free", "vacant", "at your disposal"],
+              "meaning": "trống / có sẵn để dùng"
+            },
+            {
+              "phrase": "after lunch",
+              "paraphrases": ["in the afternoon", "post-lunch"],
+              "meaning": "sau bữa trưa"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Đọc mệnh đề kết quả - 'So we can study there' cần phòng trống.",
+            "Bước 2: Loại tính từ chỉ người/không liên quan - Delighted, formal, local.",
+            "Bước 3: Select Option A - Chọn A ('available')."
+          ],
+          "explainAnswer": "Available nghĩa là trống / có sẵn. Phòng họp trống sau giờ ăn trưa nên có thể dùng để học."
+        },
+        {
+          "id": 31,
+          "question": "Anna is ____ to Tom, and they will marry next summer.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "engaged",
+            "B": "disgusting",
+            "C": "massive",
+            "D": "native"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "engaged",
+          "type": "vocabulary",
+          "part": "TADV - Part 4",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng tình trạng trước cưới: 'engaged' (đã đính hôn) hợp với 'will marry next summer'."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Disgusting' (kinh tởm) mang nghĩa tiêu cực, vô lý trước đám cưới."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "'Massive' (khổng lồ) mô tả kích thước, không mô tả quan hệ."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Native' (bản địa) mô tả nguồn gốc, không liên quan tới cưới hỏi."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "engaged",
+              "paraphrases": ["betrothed", "promised in marriage"],
+              "meaning": "đã đính hôn"
+            },
+            {
+              "phrase": "marry next summer",
+              "paraphrases": ["get married next summer", "wed next summer"],
+              "meaning": "sẽ cưới vào mùa hè tới"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Bắt mốc cưới - 'Will marry next summer' cần tình trạng đính hôn.",
+            "Bước 2: Loại nghĩa tiêu cực/không liên quan - Disgusting, massive, native.",
+            "Bước 3: Select Option A - Chọn A ('engaged')."
+          ],
+          "explainAnswer": "Engaged nghĩa là đã đính hôn. Họ sẽ cưới vào mùa hè năm sau."
+        },
+        {
+          "id": 32,
+          "question": "They went on an exciting ____ in the mountains last summer.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "moustache",
+            "B": "adventure",
+            "C": "experiment",
+            "D": "education"
+          },
+          "answer": "B",
+          "correct_answer": "B",
+          "correct_text": "adventure",
+          "type": "vocabulary",
+          "part": "TADV - Part 4",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "'Moustache' (ria mép) là bộ phận cơ thể, không phải chuyến đi."
+            },
+            "B": {
+              "status": "correct",
+              "reason": "Đúng chuyến đi thú vị trên núi: 'adventure' (cuộc phiêu lưu) hợp với 'exciting'."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "'Experiment' (thí nghiệm) thuộc phòng lab, không phải hoạt động trên núi."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Education' (giáo dục) là lĩnh vực học tập, không phải chuyến đi."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "adventure",
+              "paraphrases": ["expedition", "exciting trip"],
+              "meaning": "cuộc phiêu lưu / chuyến đi thú vị"
+            },
+            {
+              "phrase": "in the mountains",
+              "paraphrases": ["in the highlands", "up in the hills"],
+              "meaning": "trên núi"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Bắt tính từ 'exciting' và bối cảnh núi - Cần danh từ chỉ chuyến đi.",
+            "Bước 2: Loại từ sai lĩnh vực - Moustache, experiment, education.",
+            "Bước 3: Select Option B - Chọn B ('adventure')."
+          ],
+          "explainAnswer": "Adventure nghĩa là cuộc phiêu lưu / chuyến đi thú vị. Rất hợp với bối cảnh trên núi."
+        },
+        {
+          "id": 33,
+          "question": "The whales moved quickly through the water with their strong ____.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "flippers",
+            "B": "pumps",
+            "C": "pipes",
+            "D": "turbines"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "flippers",
+          "type": "vocabulary",
+          "part": "TADV - Part 4",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng bộ phận giúp cá voi bơi nhanh: 'flippers' (vây)."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Pumps' (máy bơm) là thiết bị, không phải bộ phận cơ thể cá voi."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "'Pipes' (ống dẫn) là vật dụng, không phải bộ phận cá voi."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Turbines' (tuabin) là động cơ máy móc, không thuộc về động vật."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "flippers",
+              "paraphrases": ["fins", "paddles"],
+              "meaning": "vây (cá voi, cá heo)"
+            },
+            {
+              "phrase": "whales",
+              "paraphrases": ["large sea mammals", "cetaceans"],
+              "meaning": "cá voi"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Xác định chủ thể - 'Whales' + 'strong' cần bộ phận cơ thể khỏe.",
+            "Bước 2: Loại đồ vật/máy móc - Pumps, pipes, turbines đều là vật nhân tạo.",
+            "Bước 3: Select Option A - Chọn A ('flippers')."
+          ],
+          "explainAnswer": "Flippers là vây của cá voi, giúp chúng bơi nhanh."
+        },
+        {
+          "id": 34,
+          "question": "The train went through a long ____ under the mountain yesterday.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "ceiling",
+            "B": "bone",
+            "C": "tunnel",
+            "D": "stone"
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "tunnel",
+          "type": "vocabulary",
+          "part": "TADV - Part 4",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "'Ceiling' (trần nhà) thuộc công trình trong nhà, tàu không đi xuyên qua nó dưới núi."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Bone' (xương) là bộ phận cơ thể, vô nghĩa với đường tàu."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng công trình tàu xuyên qua dưới núi: 'tunnel' (đường hầm)."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Stone' (đá) là vật liệu, không phải công trình để tàu đi qua."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "tunnel",
+              "paraphrases": ["underground passage", "subway tunnel"],
+              "meaning": "đường hầm"
+            },
+            {
+              "phrase": "under the mountain",
+              "paraphrases": ["beneath the mountain", "through the hill"],
+              "meaning": "xuyên dưới núi"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Bắt động từ 'went through' + 'under the mountain' - Cần công trình xuyên núi.",
+            "Bước 2: Loại vật liệu/bộ phận - Ceiling, bone, stone không phải công trình giao thông.",
+            "Bước 3: Select Option C - Chọn C ('tunnel')."
+          ],
+          "explainAnswer": "Tunnel nghĩa là đường hầm. Tàu đi qua đường hầm dưới núi."
+        },
+        {
+          "id": 35,
+          "question": "The two cars might ____ if they drive too fast on this road.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "overhear",
+            "B": "obstacle",
+            "C": "collide",
+            "D": "search"
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "collide",
+          "type": "vocabulary",
+          "part": "TADV - Part 4",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "'Overhear' (nghe lỏm) là hành động của tai, không phải hậu quả của lái nhanh."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Obstacle' là danh từ (chướng ngại vật), sai từ loại vì sau 'might' cần động từ."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng hậu quả của lái quá nhanh: hai xe có thể 'collide' (va chạm)."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Search' (tìm kiếm) không phải hậu quả của lái nhanh."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "collide",
+              "paraphrases": ["crash into each other", "run into one another"],
+              "meaning": "va chạm / đâm vào nhau"
+            },
+            {
+              "phrase": "drive too fast",
+              "paraphrases": ["speed", "drive over the limit"],
+              "meaning": "lái xe quá nhanh"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Xét cấu trúc - 'Might + ___' cần động từ nguyên mẫu nên loại B (danh từ).",
+            "Bước 2: Hỏi hậu quả lái nhanh - Chỉ va chạm là hậu quả trực tiếp.",
+            "Bước 3: Select Option C - Chọn C ('collide')."
+          ],
+          "explainAnswer": "Collide nghĩa là va chạm. Hai xe có thể đâm vào nhau nếu chạy quá nhanh."
+        },
+        {
+          "id": 36,
+          "question": "The tourists took photos beside the tall ____ in the city square.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "statue",
+            "B": "sand",
+            "C": "storm",
+            "D": "space"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "statue",
+          "type": "vocabulary",
+          "part": "TADV - Part 4",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng vật cao ở quảng trường để chụp ảnh cùng: 'statue' (bức tượng)."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Sand' (cát) không cao và không có ở quảng trường thành phố."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "'Storm' (cơn bão) là hiện tượng thời tiết, không phải vật để chụp ảnh."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Space' (không gian) trừu tượng, không phải vật cụ thể cao ở quảng trường."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "statue",
+              "paraphrases": ["sculpture", "monument"],
+              "meaning": "bức tượng"
+            },
+            {
+              "phrase": "city square",
+              "paraphrases": ["town plaza", "public square"],
+              "meaning": "quảng trường thành phố"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Bắt tính từ 'tall' + nơi chốn 'city square' - Cần vật cao cụ thể.",
+            "Bước 2: Loại hiện tượng/vật trừu tượng - Storm, space, sand.",
+            "Bước 3: Select Option A - Chọn A ('statue')."
+          ],
+          "explainAnswer": "Statue nghĩa là bức tượng. Du khách chụp ảnh bên cạnh bức tượng cao."
+        },
+        {
+          "id": 37,
+          "question": "We visited an interesting ____ showing old photos and paintings at the library.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "exhibition",
+            "B": "performance",
+            "C": "scorpion",
+            "D": "destination"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "exhibition",
+          "type": "vocabulary",
+          "part": "TADV - Part 4",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng nơi trưng bày ảnh cũ và tranh: 'exhibition' (triển lãm) hợp với 'showing'."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Performance' (buổi biểu diễn) là trình diễn trực tiếp, không trưng bày ảnh/tranh."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "'Scorpion' (bọ cạp) là động vật, vô nghĩa trong ngữ cảnh thư viện."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Destination' (điểm đến) là nơi đi tới, không phải sự kiện trưng bày."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "exhibition",
+              "paraphrases": ["display", "show", "exhibit"],
+              "meaning": "triển lãm"
+            },
+            {
+              "phrase": "showing old photos and paintings",
+              "paraphrases": ["displaying pictures and artwork"],
+              "meaning": "trưng bày ảnh cũ và tranh vẽ"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Bắt động từ 'showing' + tân ngữ ảnh/tranh - Cần danh từ chỉ sự kiện trưng bày.",
+            "Bước 2: Loại biểu diễn/động vật/địa điểm - Performance, scorpion, destination.",
+            "Bước 3: Select Option A - Chọn A ('exhibition')."
+          ],
+          "explainAnswer": "Exhibition nghĩa là triển lãm. Triển lãm trưng bày ảnh cũ và tranh."
+        },
+        {
+          "id": 38,
+          "question": "The artist used ____ colors to make the picture look bright.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "vending",
+            "B": "wireless",
+            "C": "contrasting",
+            "D": "remote"
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "contrasting",
+          "type": "vocabulary",
+          "part": "TADV - Part 4",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "'Vending' (bán hàng tự động) thuộc lĩnh vực máy bán hàng, không mô tả màu sắc."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Wireless' (không dây) mô tả kết nối, không mô tả màu sắc."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng loại màu làm tranh nổi bật: 'contrasting colors' (màu tương phản) khiến tranh trông sáng."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Remote' (xa xôi/điều khiển từ xa) không mô tả màu sắc."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "contrasting colors",
+              "paraphrases": ["opposing shades", "complementary colors"],
+              "meaning": "màu tương phản"
+            },
+            {
+              "phrase": "look bright",
+              "paraphrases": ["appear vivid", "seem luminous"],
+              "meaning": "trông sáng / rực rỡ"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Hỏi mục đích - 'Make the picture look bright' cần tính từ chỉ màu.",
+            "Bước 2: Loại tính từ sai lĩnh vực - Vending, wireless, remote đều không chỉ màu.",
+            "Bước 3: Select Option C - Chọn C ('contrasting')."
+          ],
+          "explainAnswer": "Contrasting colors nghĩa là màu tương phản. Dùng màu tương phản giúp bức tranh nổi bật, sáng sủa."
+        },
+        {
+          "id": 39,
+          "question": "She found some ____ photos in a box yesterday.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "part",
+            "B": "date",
+            "C": "old",
+            "D": "full"
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "old",
+          "type": "vocabulary",
+          "part": "TADV - Part 4",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "'Part' (bộ phận/vai trò) là danh từ, sai từ loại vì chỗ trống cần tính từ bổ nghĩa cho 'photos'."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Date' (ngày tháng) là danh từ, sai từ loại và vô nghĩa với ảnh trong hộp cũ."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng tính từ quen thuộc nhất đi với ảnh tìm thấy trong hộp cũ: 'old photos'."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Full' (đầy) mô tả mức chứa, không hợp để mô tả ảnh cũ trong hộp."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "old photos",
+              "paraphrases": ["vintage pictures", "aged photographs"],
+              "meaning": "ảnh cũ"
+            },
+            {
+              "phrase": "in a box",
+              "paraphrases": ["inside a container", "stored in a case"],
+              "meaning": "trong một chiếc hộp"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Xét từ loại - 'Some ___ photos' cần tính từ.",
+            "Bước 2: Loại danh từ - Part và date là danh từ nên loại.",
+            "Bước 3: Select Option C - Giữa old và full, 'old photos' là kết hợp tự nhiên nhất."
+          ],
+          "explainAnswer": "Old photos nghĩa là những tấm ảnh cũ. Đây là lựa chọn tự nhiên và hợp nghĩa nhất."
+        },
+        {
+          "id": 40,
+          "question": "The brave shopkeeper called the police when he saw the ____ outside.",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "robber",
+            "B": "painting",
+            "C": "soldier",
+            "D": "music"
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "robber",
+          "type": "vocabulary",
+          "part": "TADV - Part 4",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng đối tượng khiến chủ cửa hàng dũng cảm gọi cảnh sát: 'robber' (tên cướp)."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "'Painting' (bức tranh) là vật vô hại, không ai gọi cảnh sát vì nó."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "'Soldier' (người lính) là lực lượng bảo vệ, không phải mối đe dọa."
+            },
+            "D": {
+              "status": "incorrect",
+              "reason": "'Music' (âm nhạc) trừu tượng, không thể 'thấy bên ngoài' và gọi cảnh sát."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "robber",
+              "paraphrases": ["burglar", "thief", "criminal"],
+              "meaning": "tên cướp"
+            },
+            {
+              "phrase": "called the police",
+              "paraphrases": ["dialed emergency", "reported to the police"],
+              "meaning": "gọi cảnh sát"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Bắt hành động 'called the police' - Cần đối tượng nguy hiểm.",
+            "Bước 2: Loại vật vô hại - Painting, soldier, music đều không gây nguy hiểm.",
+            "Bước 3: Select Option A - Chọn A ('robber')."
+          ],
+          "explainAnswer": "Robber nghĩa là tên cướp. Người bán hàng dũng cảm gọi cảnh sát khi thấy tên cướp."
+        }
+      ]
+    },
+    {
+      "partNumber": 5,
+      "partTitle": "PART 5: Notices / Signs",
+      "instruction": "For each question, choose the correct answer A, B or C.",
+      "audioUrl": null,
+      "imageUrl": null,
+      "passage": null,
+      "referenceNotices": null,
+      "questions": [
+        {
+          "id": 41,
+          "question": "Tony wants Elsa to",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "ask her boss for a week's holiday starting tomorrow.",
+            "B": "find out if she can have time off next month.",
+            "C": "go away with him next week for a month."
+          },
+          "answer": "B",
+          "correct_answer": "B",
+          "correct_text": "find out if she can have time off next month.",
+          "type": "notice",
+          "part": "TADV - Part 5",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "Sai thời gian và quy mô: biển báo nói tháng sau (next month), không phải bắt đầu ngày mai nghỉ cả tuần."
+            },
+            "B": {
+              "status": "correct",
+              "reason": "Đúng yêu cầu: Tony muốn Elsa hỏi xem có được nghỉ phép vào tháng sau không."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "Sai chi tiết: không có chuyện đi xa cả tháng cùng nhau vào tuần tới."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "time off",
+              "paraphrases": ["leave", "holiday", "day off"],
+              "meaning": "nghỉ phép"
+            },
+            {
+              "phrase": "find out",
+              "paraphrases": ["check", "ask about", "inquire"],
+              "meaning": "tìm hiểu / hỏi xem"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Đọc câu hỏi trước - Xác định cần tìm yêu cầu của Tony với Elsa.",
+            "Bước 2: Quét mốc thời gian - Đối chiếu tomorrow/next week/next month với biển báo.",
+            "Bước 3: Select Option B - Chọn B ('time off next month')."
+          ],
+          "explainAnswer": "Tony muốn Elsa hỏi xem cô có thể xin nghỉ phép vào tháng sau không.",
+          "imageUrl": "tadv/test01/1.png",
+          "image_description": "Ảnh chụp mẩu tin nhắn dạng email, người gửi Tony, người nhận Elsa, nội dung: Ranjit needs to know tomorrow whether we're going with him next month to his apartment in New York. Will your boss give you a week off? (Ranjit cần biết vào ngày mai liệu chúng ta có đi cùng anh ấy vào tháng sau tới căn hộ ở New York không. Sếp của bạn có cho bạn nghỉ một tuần không?)"
+        },
+        {
+          "id": 42,
+          "question": "What does the notice mean?",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "Ring and tell us if you are satisfied with the service we have delivered.",
+            "B": "Telephone us if arrangements for collecting goods are not satisfactory.",
+            "C": "Call us to take the goods back if you are not satisfied with them."
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "Call us to take the goods back if you are not satisfied with them.",
+          "type": "notice",
+          "part": "TADV - Part 5",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "Gọi để báo hài lòng về dịch vụ: sai ý, biển báo nói về trả hàng khi không hài lòng."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "Gọi vì cách thu gom hàng không thỏa đáng: sai đối tượng, biển báo nói về trả hàng hóa."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng ý biển báo: gọi để trả hàng nếu không hài lòng với sản phẩm."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "satisfied with",
+              "paraphrases": ["pleased with", "happy with"],
+              "meaning": "hài lòng với"
+            },
+            {
+              "phrase": "take back",
+              "paraphrases": ["return", "send back"],
+              "meaning": "trả lại / mang trả"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Tìm động từ hành động - Ring/telephone/call us để làm gì.",
+            "Bước 2: Gạch điều kiện - 'If you are not satisfied' là chìa khóa, loại A và B.",
+            "Bước 3: Select Option C - Chọn C ('take the goods back')."
+          ],
+          "explainAnswer": "Thông báo yêu cầu khách hàng gọi lại để trả hàng nếu không hài lòng với sản phẩm.",
+          "imageUrl": "tadv/test01/2.png",
+          "image_description": "Ảnh chụp biển báo gửi khách hàng, nội dung: CUSTOMERS - If the goods we have delivered are unsatisfactory, call us to arrange collection. (Nếu hàng hóa chúng tôi đã giao không đạt yêu cầu, hãy gọi để sắp xếp thu hồi.)"
+        },
+        {
+          "id": 43,
+          "question": "What does the notice say about Ruth?",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "Ruth has kept to her plan despite the change in the weather.",
+            "B": "Ruth may not visit the coast if the bad weather continues.",
+            "C": "Ruth intends to leave the mountains early to visit the coast."
+          },
+          "answer": "B",
+          "correct_answer": "B",
+          "correct_text": "Ruth may not visit the coast if the bad weather continues.",
+          "type": "notice",
+          "part": "TADV - Part 5",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "Giữ nguyên kế hoạch bất chấp thời tiết: ngược ý, biển báo nói có thể hủy nếu trời xấu tiếp diễn."
+            },
+            "B": {
+              "status": "correct",
+              "reason": "Đúng ý biển báo: Ruth có thể không đi biển nếu thời tiết xấu còn tiếp diễn."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "Rời núi sớm để đi biển: ngược hướng, không khớp điều kiện thời tiết trong báo."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "the coast",
+              "paraphrases": ["the seaside", "the shore"],
+              "meaning": "bờ biển"
+            },
+            {
+              "phrase": "bad weather continues",
+              "paraphrases": ["poor weather persists", "bad conditions carry on"],
+              "meaning": "thời tiết xấu còn tiếp diễn"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Tìm tên riêng Ruth và điều kiện thời tiết trong báo.",
+            "Bước 2: Phân biệt may not vs kept to plan - Chú ý từ chỉ khả năng hủy.",
+            "Bước 3: Select Option B - Chọn B ('may not visit the coast')."
+          ],
+          "explainAnswer": "Ruth có thể sẽ không đi biển nếu thời tiết xấu vẫn còn tiếp diễn.",
+          "imageUrl": "tadv/test01/3.png",
+          "image_description": "Ảnh chụp bưu thiếp Ruth gửi mẹ, nội dung: Dear Mum, We're staying in the mountains longer than we intended because of storms on the coast. We'll go to the coast before returning home if the weather improves. Ruth. (Mẹ yêu, chúng con ở lại vùng núi lâu hơn dự định vì bão ở bờ biển. Chúng con sẽ ra biển trước khi về nhà nếu thời tiết tốt lên.)"
+        },
+        {
+          "id": 44,
+          "question": "What should you do with the food?",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "Remove this food from the container before placing in a microwave oven.",
+            "B": "It is advisable to use a suitable container for cooking this food.",
+            "C": "You should avoid putting this food in a microwave oven."
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "You should avoid putting this food in a microwave oven.",
+          "type": "notice",
+          "part": "TADV - Part 5",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "Bỏ thức ăn ra khỏi hộp trước khi cho vào lò vi sóng: ngược chỉ dẫn, báo khuyên tránh lò vi sóng."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "Dùng hộp phù hợp để nấu: sai ý, báo không hướng dẫn cách nấu mà cảnh báo tránh."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng chỉ dẫn: tránh cho loại thức ăn này vào lò vi sóng."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "microwave oven",
+              "paraphrases": ["microwave", "micro oven"],
+              "meaning": "lò vi sóng"
+            },
+            {
+              "phrase": "avoid",
+              "paraphrases": ["stay away from", "refrain from", "do not"],
+              "meaning": "tránh"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Tìm từ cấm/khuyên - avoid, do not, never trong biển báo.",
+            "Bước 2: Loại đáp án ngược - Đáp án bảo cho vào lò vi sóng là bẫy.",
+            "Bước 3: Select Option C - Chọn C ('avoid putting in a microwave oven')."
+          ],
+          "explainAnswer": "Thông báo khuyên không nên cho loại thức ăn này vào lò vi sóng.",
+          "imageUrl": "tadv/test01/4.png",
+          "image_description": "Ảnh chụp nhãn cảnh báo trên bao bì thực phẩm, nội dung: The food in this container is not suitable for cooking in a microwave oven. (Thức ăn trong hộp này không phù hợp để nấu bằng lò vi sóng.)"
+        },
+        {
+          "id": 45,
+          "question": "What will happen after 1st January?",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "You will have to pay more to borrow DVDs after 1st January.",
+            "B": "Please return all borrowed DVDs before 1st January.",
+            "C": "There will be additional DVDs to borrow from 1st January."
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "You will have to pay more to borrow DVDs after 1st January.",
+          "type": "notice",
+          "part": "TADV - Part 5",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng thay đổi sau 1/1: phí mượn DVD tăng (pay more to borrow)."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "Trả mọi DVD trước 1/1: biển báo không yêu cầu trả, chỉ báo tăng phí."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "Có thêm DVD để mượn: biển báo không nói về số lượng đầu đĩa mới."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "borrow DVDs",
+              "paraphrases": ["rent discs", "check out movies"],
+              "meaning": "mượn đĩa DVD"
+            },
+            {
+              "phrase": "after 1st January",
+              "paraphrases": ["from January onwards", "starting January 1st"],
+              "meaning": "sau ngày 1 tháng 1"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Khoanh mốc thời gian - 'After 1st January' chia trước/sau.",
+            "Bước 2: Hỏi thay đổi gì - Phí (pay more) chứ không phải trả đĩa hay thêm đĩa.",
+            "Bước 3: Select Option A - Chọn A ('pay more to borrow')."
+          ],
+          "explainAnswer": "Sau ngày 1 tháng 1, phí mượn DVD sẽ tăng lên.",
+          "imageUrl": "tadv/test01/5.png",
+          "image_description": "Ảnh chụp thông báo dán trong thư viện, nội dung: Library - Increased charges for borrowing DVDs will be in place from 1st January. (Phí mượn đĩa DVD sẽ tăng kể từ ngày 1 tháng 1.)"
+        }
+      ]
+    },
+    {
+      "partNumber": 6,
+      "partTitle": "PART 6: Reading - Will’s Blog",
+      "instruction": "Read the blog and answer the questions. For each question, choose the correct answer A, B or C.",
+      "audioUrl": null,
+      "imageUrl": null,
+      "passage": "One day my dad said, ‘Why don’t we have a street party?’ This means that the street is closed so cars can’t use it, and people put tables and chairs out in the street, then have a party! Dad said there was one in 1977 and he still remembers it well. Everyone loved it! I couldn’t believe that since 1977 they never had another one. If it was so good, why not do it again?\n\nWe started to organise it, together with some other people. I helped to make the web page, so everyone on the street knew about the party and could post their old photos from the party in 1977. There were some pictures of my dad when he was a kid, together with his friends, who have moved away from the street now. It was interesting to see that the buildings on the street haven’t changed at all!\n\nMy mum was a bit worried about the party. 'But a lot of people on the street don’t really know each other', she said. 'What if they don’t have anything to talk about?' I just said, 'Relax, Mum. It’ll be great.'\n\nSo, what was the party like? It was fantastic! My friends and I really liked speaking to an old lady called Louisa. She’s 89 and was telling us about when she and her friends were our age. So now I always chat to her when I see her on the street. I didn’t know who she was before, so I’m glad we had the party.",
+      "referenceNotices": null,
+      "questions": [
+        {
+          "id": 46,
+          "question": "Why was Will surprised?",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "His father wanted to have a street party.",
+            "B": "There hasn’t been a street party for a long time.",
+            "C": "Many people remembered the last street party."
+          },
+          "answer": "B",
+          "correct_answer": "B",
+          "correct_text": "There hasn’t been a street party for a long time.",
+          "type": "reading_comprehension",
+          "part": "TADV - Part 6",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "Bố đề xuất tiệc là mở đầu câu chuyện, không phải điều khiến Will ngạc nhiên."
+            },
+            "B": {
+              "status": "correct",
+              "reason": "Đúng điều ngạc nhiên: từ 1977 tới nay chưa hề có thêm bữa tiệc nào ('I couldn't believe that since 1977 they never had another one')."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "Bài không nói nhiều người còn nhớ tiệc cũ, chỉ nói bố vẫn nhớ rõ."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "street party",
+              "paraphrases": ["block party", "neighbourhood celebration"],
+              "meaning": "tiệc đường phố"
+            },
+            {
+              "phrase": "since 1977",
+              "paraphrases": ["from 1977 onwards", "for decades"],
+              "meaning": "từ năm 1977"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Tìm câu cảm xúc ngạc nhiên - 'I couldn't believe that...'.",
+            "Bước 2: Đọc mốc thời gian - 'Since 1977... never had another one'.",
+            "Bước 3: Select Option B - Chọn B ('hasn't been... for a long time')."
+          ],
+          "explainAnswer": "Will ngạc nhiên vì từ năm 1977 đến nay chưa ai tổ chức lại bữa tiệc đường phố, dù lần trước rất thành công."
+        },
+        {
+          "id": 47,
+          "question": "What did the photos from 1977 show?",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "The street still looks the same now.",
+            "B": "There are more children living in the street now.",
+            "C": "The same people still live on the street now."
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "The street still looks the same now.",
+          "type": "reading_comprehension",
+          "part": "TADV - Part 6",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng nội dung ảnh: các tòa nhà trên phố hoàn toàn không thay đổi ('haven't changed at all')."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "Bài không so sánh số trẻ em xưa-nay, chỉ nói bạn bè của bố đã chuyển đi."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "Ngược ý: bạn bè trong ảnh 'have moved away', không còn sống trên phố."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "haven't changed at all",
+              "paraphrases": ["still look the same", "remain unchanged"],
+              "meaning": "hoàn toàn không thay đổi"
+            },
+            {
+              "phrase": "moved away",
+              "paraphrases": ["relocated", "left the area"],
+              "meaning": "chuyển đi nơi khác"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Định vị đoạn ảnh 1977 - Đoạn 2 của blog.",
+            "Bước 2: Đối chiếu từng đáp án - Chỉ A khớp 'haven't changed at all'.",
+            "Bước 3: Select Option A - Chọn A ('still looks the same')."
+          ],
+          "explainAnswer": "Will nhận xét các tòa nhà trên phố gần như không thay đổi gì so với năm 1977."
+        },
+        {
+          "id": 48,
+          "question": "Why was Will’s mother worried?",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "She thought that the party was too expensive.",
+            "B": "She thought that people might not come to the party.",
+            "C": "She thought that the guests might not talk to each other."
+          },
+          "answer": "C",
+          "correct_answer": "C",
+          "correct_text": "She thought that the guests might not talk to each other.",
+          "type": "reading_comprehension",
+          "part": "TADV - Part 6",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "Bài không hề nhắc tới chi phí bữa tiệc."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "Bài không nói mẹ sợ vắng khách, chỉ sợ khách không quen nhau."
+            },
+            "C": {
+              "status": "correct",
+              "reason": "Đúng nỗi lo: nhiều người không quen nhau nên 'không có gì để nói' ('don't have anything to talk about')."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "worried",
+              "paraphrases": ["concerned", "anxious"],
+              "meaning": "lo lắng"
+            },
+            {
+              "phrase": "have nothing to talk about",
+              "paraphrases": ["lack conversation topics", "not know what to say"],
+              "meaning": "không có gì để nói chuyện"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Tìm lời thoại của mẹ - Đoạn 3, câu 'What if they don't have anything to talk about?'.",
+            "Bước 2: Loại đáp án không nhắc tới - Expensive và not come đều không có trong bài.",
+            "Bước 3: Select Option C - Chọn C ('might not talk to each other')."
+          ],
+          "explainAnswer": "Mẹ Will lo lắng vì nhiều người trên phố không quen biết nhau, sợ họ sẽ không có gì để nói chuyện."
+        },
+        {
+          "id": 49,
+          "question": "Will and his friends enjoyed",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "hearing Louisa’s stories.",
+            "B": "meeting Louisa’s friends.",
+            "C": "telling Louisa about their lives."
+          },
+          "answer": "A",
+          "correct_answer": "A",
+          "correct_text": "hearing Louisa’s stories.",
+          "type": "reading_comprehension",
+          "part": "TADV - Part 6",
+          "analysis": {
+            "A": {
+              "status": "correct",
+              "reason": "Đúng điều thích: trò chuyện và nghe bà Louisa kể chuyện thời trẻ ('telling us about when she and her friends were our age')."
+            },
+            "B": {
+              "status": "incorrect",
+              "reason": "Bài không nhắc tới bạn của Louisa, chỉ có Will và bạn bè gặp Louisa."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "Ngược chiều: nhóm Will nghe kể chứ không phải kể về mình cho Louisa."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "old lady",
+              "paraphrases": ["elderly woman", "senior"],
+              "meaning": "bà cụ"
+            },
+            {
+              "phrase": "telling stories about",
+              "paraphrases": ["recounting tales of", "sharing memories of"],
+              "meaning": "kể chuyện về"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Tìm tên Louisa ở đoạn cuối - Đọc kỹ ai kể cho ai nghe.",
+            "Bước 2: Xác định chiều kể chuyện - Louisa kể cho nhóm Will, không ngược lại.",
+            "Bước 3: Select Option A - Chọn A ('hearing Louisa’s stories')."
+          ],
+          "explainAnswer": "Will và bạn bè rất thích nghe bà Louisa kể chuyện về thời còn trẻ của bà."
+        },
+        {
+          "id": 50,
+          "question": "What is the best title for the article?",
+          "audioTimestamp": null,
+          "transcript": null,
+          "options": {
+            "A": "Why I love street parties",
+            "B": "The street party we had",
+            "C": "How to have a street party"
+          },
+          "answer": "B",
+          "correct_answer": "B",
+          "correct_text": "The street party we had",
+          "type": "reading_comprehension",
+          "part": "TADV - Part 6",
+          "analysis": {
+            "A": {
+              "status": "incorrect",
+              "reason": "Bài kể lại một bữa tiệc cụ thể đã tổ chức, không bàn lý do yêu tiệc đường phố nói chung."
+            },
+            "B": {
+              "status": "correct",
+              "reason": "Đúng tiêu đề bao quát: toàn bài kể quá trình chuẩn bị và diễn biến bữa tiệc đã diễn ra."
+            },
+            "C": {
+              "status": "incorrect",
+              "reason": "Bài không phải hướng dẫn cách tổ chức (how-to), chỉ kể lại trải nghiệm."
+            }
+          },
+          "vocabulary": [
+            {
+              "phrase": "best title",
+              "paraphrases": ["most suitable heading", "most fitting headline"],
+              "meaning": "tiêu đề phù hợp nhất"
+            },
+            {
+              "phrase": "article",
+              "paraphrases": ["blog post", "write-up"],
+              "meaning": "bài viết"
+            }
+          ],
+          "strategy": [
+            "Bước 1: Đọc câu đầu và câu cuối - Xác định bài kể chuyện đã xảy ra.",
+            "Bước 2: Loại how-to và why-love - Không có bước hướng dẫn hay lý giải chung.",
+            "Bước 3: Select Option B - Chọn B ('The street party we had')."
+          ],
+          "explainAnswer": "Bài viết kể lại toàn bộ quá trình tổ chức và diễn biến của buổi tiệc đường phố mà họ đã làm. Tiêu đề phù hợp nhất là 'The street party we had'."
+        }
+      ]
+    }
+  ]
+}

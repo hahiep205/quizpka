@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import type { QuizUiVariant } from "@/components/QuizSetupModal"
 import { QuizSession } from "@/components/QuizSession"
+import { TadvQuizSession } from "@/features/tadv-landing/TadvQuizSession"
 import {
   clearPracticeSession,
   goHomeFromPractice,
@@ -13,6 +14,7 @@ import { useSubjectOverrides } from "@/hooks/useSubjectOverrides"
 import { applySubjectDisplayOverrides, getSubjectDisplayName } from "@/features/admin/lib/subjectDisplay"
 import { tadvExamOptions } from "@/data/tadvExams"
 import { dsaiExamOptions } from "@/data/dsaiExams"
+import { tadvPaidPartExamOptions } from "@/data/tadvPaidExams"
 import { getToeicScopeOption } from "@/data/toeic"
 
 type Lang = "en" | "vi"
@@ -32,7 +34,7 @@ const copy = {
   },
 } as const
 
-export function PracticePage({ lang, uiVariant = "basic" }: { lang: Lang; uiVariant?: QuizUiVariant }) {
+export function PracticePage({ lang, uiVariant = "basic" }: { lang: Lang; uiVariant?: QuizUiVariant | "tadv" }) {
   const t = copy[lang]
   const [payload, setPayload] = useState<PracticeSessionPayload | null | undefined>(
     undefined
@@ -105,6 +107,24 @@ export function PracticePage({ lang, uiVariant = "basic" }: { lang: Lang; uiVari
         category: subj.category,
       }
     }
+    const tadvPaidPartOpt = tadvPaidPartExamOptions.find((o) => o.id === payload.examId)
+    if (tadvPaidPartOpt) {
+      const subj = getSubjectById(payload.subjectId)
+      if (!subj) return null
+      return {
+        id: tadvPaidPartOpt.id,
+        type: "final" as const,
+        year: 2026,
+        questionCount: tadvPaidPartOpt.questionCount,
+        durationMinutes: tadvPaidPartOpt.durationMinutes,
+        title: tadvPaidPartOpt.title,
+        description: tadvPaidPartOpt.description,
+        subjectId: subj.id,
+        subjectCode: subj.code,
+        subjectName: getSubjectDisplayName(subj, displayOverrides.get(subj.id)),
+        category: subj.category,
+      }
+    }
     return null
   }, [displayOverrides, payload])
 
@@ -145,15 +165,17 @@ export function PracticePage({ lang, uiVariant = "basic" }: { lang: Lang; uiVari
     )
   }
 
+  const SessionComponent = uiVariant === "tadv" ? TadvQuizSession : QuizSession
+
   return (
     <div>
       <div className={isV2 ? "relative flex min-h-svh flex-col" : "relative flex min-h-svh flex-col pt-4"}>
-        <QuizSession
+        <SessionComponent
           lang={payload.lang ?? lang}
           subject={subject}
           exam={exam}
           setup={payload.setup}
-          uiVariant={uiVariant}
+          uiVariant={uiVariant === "tadv" ? "basic" : uiVariant}
           chapterId={payload.chapterId ?? undefined}
           toeicScope={payload.toeicScope}
           questionIds={payload.questionIds}

@@ -1,0 +1,648 @@
+{
+  "title": "TADV - Thực hành 1",
+  "totalParts": 6,
+  "totalQuestions": 50,
+  "parts": [
+    {
+      "partNumber": 1,
+      "partTitle": "PART 1: Listening - Short Conversations",
+      "instruction": "In this part, you will hear 5 short conversations. You will hear each one twice. For questions 1-5, choose the correct answer A, B or C.",
+      "audioUrl": "practice1-part1.mp3",
+      "questions": [
+        {
+          "id": 1,
+          "question": "What time does the film start today?",
+          "options": {
+            "A": "6:15",
+            "B": "6:45",
+            "C": "7:00"
+          },
+          "answer": "B",
+          "explainAnswer": "“A quarter to seven” là 7 giờ kém 15, tức 6:45. 7:00 là giờ chiếu của tuần trước, còn 6:15 là giờ hai người hẹn gặp nhau.",
+          "transcript": "Woman: The film starts at seven, doesn't it?\nMan: No, that was last week. Today it's at a quarter to seven.\nWoman: OK. Shall we meet at a quarter past six, then?\nMan: Good idea. We can buy some popcorn first."
+        },
+        {
+          "id": 2,
+          "question": "Where did the woman leave her umbrella?",
+          "options": {
+            "A": "on the bus",
+            "B": "at the office",
+            "C": "in a café"
+          },
+          "answer": "C",
+          "explainAnswer": "Cô ấy đã hỏi hãng xe buýt và tìm ở văn phòng, cả hai nơi đều không có. Sau “I remember!” (tôi nhớ ra rồi) mới là đáp án: quán cà phê.",
+          "transcript": "Man: It's raining again. Where's your umbrella?\nWoman: I thought I left it on the bus, but the bus company doesn't have it.\nMan: Did you look in your office?\nWoman: Yes, it isn't there. Oh, I remember! I had it in the café at lunchtime. I put it under my chair."
+        },
+        {
+          "id": 3,
+          "question": "What will the weather be like on Saturday?",
+          "options": {
+            "A": "windy",
+            "B": "sunny",
+            "C": "rainy"
+          },
+          "answer": "A",
+          "explainAnswer": "Mỗi kiểu thời tiết đi với một ngày: hôm nay mưa, thứ Bảy gió to (very windy), Chủ nhật mới nắng. Câu hỏi hỏi thứ Bảy.",
+          "transcript": "Woman: Are we still going to the beach on Saturday?\nMan: I'm not sure. It's raining today, but the rain will stop tomorrow.\nWoman: So will it be sunny on Saturday?\nMan: No, it will be very windy. The sun is coming back on Sunday.\nWoman: OK, let's go on Sunday, then."
+        },
+        {
+          "id": 4,
+          "question": "What is the man going to buy for his sister?",
+          "options": {
+            "A": "a book",
+            "B": "a bag",
+            "C": "a scarf"
+          },
+          "answer": "C",
+          "explainAnswer": "Quyển sách là của bố, túi thì quá đắt. Anh ấy đồng ý với gợi ý khăn quàng (That's a great idea). “A blue one” ở đây là một chiếc khăn màu xanh.",
+          "transcript": "Woman: Is that a present for your sister?\nMan: No, this book is for my dad. I wanted to get my sister a bag, but they were too expensive.\nWoman: What about a scarf? She's always cold.\nMan: That's a great idea. I'll get her a blue one."
+        },
+        {
+          "id": 5,
+          "question": "How much will the girl pay for her ticket?",
+          "options": {
+            "A": "£4",
+            "B": "£6",
+            "C": "£10"
+          },
+          "answer": "B",
+          "explainAnswer": "Người lớn trả 10 bảng, sinh viên trả 6 bảng, sau 4 giờ chỉ còn 4 bảng. Bạn ấy là sinh viên và vào ngay bây giờ nên trả 6 bảng.",
+          "transcript": "Girl: Hello. One ticket for the museum, please.\nMan: It's ten pounds for adults.\nGirl: I'm a student. Is it cheaper for me?\nMan: Yes, students pay six pounds. And after four o'clock, it's only four pounds.\nGirl: I can't wait until four. I'll go in now, please."
+        }
+      ]
+    },
+    {
+      "partNumber": 2,
+      "partTitle": "PART 2: Listening - Conversation about a Cooking Course",
+      "instruction": "You will hear Daniel talking to his friend Mia about a cooking course. For each question, choose the correct answer A, B or C.",
+      "audioUrl": "practice1-part2.mp3",
+      "questions": [
+        {
+          "id": 6,
+          "question": "How did Daniel find out about the course?",
+          "options": {
+            "A": "from his sister",
+            "B": "from a website",
+            "C": "from a poster"
+          },
+          "answer": "C",
+          "explainAnswer": "Chị/em gái có tìm trên mạng nhưng không thấy. Daniel tự nhìn thấy tấm áp phích (poster) ở trung tâm thể thao rồi gọi điện.",
+          "transcript": "Daniel: Mia, I've started a cooking course!\nMia: Really, Daniel? How did you hear about it?\nDaniel: My sister looked for one on the internet, but she didn't find anything. Then I saw a poster at the sports centre, and I phoned them the same day.\nMia: Great! Do you go every Saturday?\nDaniel: No, the Saturday class was full, and I have football on Tuesdays. So I go on Thursday evenings.\nMia: I did a course like that last year. The kitchen was small and it wasn't cheap, but I liked it because the teacher was very patient.\nDaniel: Mine is nice too.\nMia: What have you made so far?\nDaniel: In the first week we made soup. Last week it was bread, and it was delicious. Next week we're going to make a chocolate cake.\nMia: Are you going to cook for your family?\nDaniel: My parents are away this month, and my sister never eats my food! But my neighbour is coming to dinner on Sunday, so I'll cook for him.\nMia: Lucky man!"
+        },
+        {
+          "id": 7,
+          "question": "When does Daniel go to his cooking class?",
+          "options": {
+            "A": "on Tuesdays",
+            "B": "on Thursdays",
+            "C": "on Saturdays"
+          },
+          "answer": "B",
+          "explainAnswer": "Lớp thứ Bảy đã đầy, thứ Ba bận đá bóng, nên cậu ấy học tối thứ Năm (Thursday evenings)."
+        },
+        {
+          "id": 8,
+          "question": "Mia liked her course because",
+          "options": {
+            "A": "the teacher was patient.",
+            "B": "the kitchen was big.",
+            "C": "it was cheap."
+          },
+          "answer": "A",
+          "explainAnswer": "Mia nói bếp nhỏ (small) và học phí không rẻ (wasn't cheap). Lý do nằm ngay sau “because”: giáo viên rất kiên nhẫn."
+        },
+        {
+          "id": 9,
+          "question": "What did Daniel make last week?",
+          "options": {
+            "A": "soup",
+            "B": "a cake",
+            "C": "bread"
+          },
+          "answer": "C",
+          "explainAnswer": "Tuần đầu nấu súp, tuần trước làm bánh mì (bread), tuần sau mới làm bánh sô-cô-la. Chú ý “last week”, không phải “first week” hay “next week”."
+        },
+        {
+          "id": 10,
+          "question": "Who is Daniel going to cook for on Sunday?",
+          "options": {
+            "A": "his parents",
+            "B": "his neighbour",
+            "C": "his sister"
+          },
+          "answer": "B",
+          "explainAnswer": "Bố mẹ đi vắng, chị/em gái không ăn đồ cậu ấy nấu. Người đến ăn tối Chủ nhật là hàng xóm (neighbour)."
+        }
+      ]
+    },
+    {
+      "partNumber": 3,
+      "partTitle": "PART 3: Grammar",
+      "instruction": "For questions 11-25, choose the correct answer A, B, C or D.",
+      "questions": [
+        {
+          "id": 11,
+          "question": "My father usually ___ the bus to work, but today he is driving.",
+          "options": {
+            "A": "take",
+            "B": "takes",
+            "C": "is taking",
+            "D": "took"
+          },
+          "answer": "B",
+          "explainAnswer": "“Usually” (thường) báo thói quen nên dùng hiện tại đơn. “My father” = he nên động từ thêm -s: takes."
+        },
+        {
+          "id": 12,
+          "question": "Visitors ___ feed the animals. Our food can make them sick.",
+          "options": {
+            "A": "mustn't",
+            "B": "don't have to",
+            "C": "have to",
+            "D": "should"
+          },
+          "answer": "A",
+          "explainAnswer": "Thức ăn làm con vật bị ốm, nên đây là điều cấm: mustn't (không được). “Don't have to” chỉ là không cần, làm cũng được."
+        },
+        {
+          "id": 13,
+          "question": "The new library is much ___ than the old one.",
+          "options": {
+            "A": "biggest",
+            "B": "more big",
+            "C": "the biggest",
+            "D": "bigger"
+          },
+          "answer": "D",
+          "explainAnswer": "Có “than” nên dùng so sánh hơn. “Big” là tính từ ngắn, gấp đôi g rồi thêm -er: bigger."
+        },
+        {
+          "id": 14,
+          "question": "We ___ a new television two weeks ago.",
+          "options": {
+            "A": "buy",
+            "B": "have bought",
+            "C": "bought",
+            "D": "buying"
+          },
+          "answer": "C",
+          "explainAnswer": "“Two weeks ago” (hai tuần trước) là mốc quá khứ nên dùng quá khứ đơn: buy → bought. Đã có “ago” thì không dùng have + V3."
+        },
+        {
+          "id": 15,
+          "question": "How ___ sugar do you put in your coffee?",
+          "options": {
+            "A": "much",
+            "B": "many",
+            "C": "few",
+            "D": "any"
+          },
+          "answer": "A",
+          "explainAnswer": "“Sugar” (đường) không đếm được nên hỏi “How much”. “How many” đi với danh từ đếm được số nhiều."
+        },
+        {
+          "id": 16,
+          "question": "“This bag is too heavy for me.” – “Give it to me. I ___ carry it for you.”",
+          "options": {
+            "A": "would",
+            "B": "going to",
+            "C": "am",
+            "D": "will"
+          },
+          "answer": "D",
+          "explainAnswer": "Người nghe quyết định giúp ngay lúc nói nên dùng will + động từ nguyên mẫu. “Going to” thiếu “am” nên sai."
+        },
+        {
+          "id": 17,
+          "question": "Linda ___ for this company since 2018, and she still loves her job.",
+          "options": {
+            "A": "works",
+            "B": "has worked",
+            "C": "worked",
+            "D": "had worked"
+          },
+          "answer": "B",
+          "explainAnswer": "“Since 2018” (từ 2018 đến nay) và cô ấy vẫn đang làm, nên dùng hiện tại hoàn thành: has worked."
+        },
+        {
+          "id": 18,
+          "question": "If you ___ now, you will catch the last train.",
+          "options": {
+            "A": "leave",
+            "B": "will leave",
+            "C": "left",
+            "D": "leaves"
+          },
+          "answer": "A",
+          "explainAnswer": "Câu điều kiện loại 1: If + hiện tại đơn, will + động từ. Chủ ngữ “you” nên động từ không thêm -s: leave."
+        },
+        {
+          "id": 19,
+          "question": "When I got home, my parents ___ already eaten dinner.",
+          "options": {
+            "A": "has",
+            "B": "was",
+            "C": "had",
+            "D": "did"
+          },
+          "answer": "C",
+          "explainAnswer": "Bố mẹ ăn xong trước khi tôi về nhà (got home, quá khứ). Việc xảy ra trước một việc quá khứ dùng had + V3: had already eaten."
+        },
+        {
+          "id": 20,
+          "question": "These photos ___ by my uncle in 1990.",
+          "options": {
+            "A": "took",
+            "B": "were taken",
+            "C": "are taken",
+            "D": "take"
+          },
+          "answer": "B",
+          "explainAnswer": "Ảnh không tự chụp mà “được chụp bởi” (by) chú tôi, nên dùng bị động. Năm 1990 là quá khứ, “photos” số nhiều: were taken."
+        },
+        {
+          "id": 21,
+          "question": "Tom said that he ___ me the next morning.",
+          "options": {
+            "A": "will call",
+            "B": "calls",
+            "C": "has called",
+            "D": "would call"
+          },
+          "answer": "D",
+          "explainAnswer": "Tường thuật với “said” thì lùi thì: will → would. “The next morning” cho biết việc gọi xảy ra sau lúc nói."
+        },
+        {
+          "id": 22,
+          "question": "If I ___ you, I would talk to the teacher.",
+          "options": {
+            "A": "am",
+            "B": "were",
+            "C": "will be",
+            "D": "would be"
+          },
+          "answer": "B",
+          "explainAnswer": "Có “would” ở vế sau nên là điều kiện loại 2. Mẫu khuyên quen thuộc: If I were you (nếu tôi là bạn)."
+        },
+        {
+          "id": 23,
+          "question": "The cat is sleeping ___ the table, so I can only see its tail.",
+          "options": {
+            "A": "under",
+            "B": "between",
+            "C": "next",
+            "D": "through"
+          },
+          "answer": "A",
+          "explainAnswer": "Mèo nằm dưới gầm bàn nên chỉ thấy cái đuôi: under. “Between” cần hai vật, “next” phải có “to”."
+        },
+        {
+          "id": 24,
+          "question": "My mother ___ to play tennis, but now she prefers swimming.",
+          "options": {
+            "A": "uses",
+            "B": "is used",
+            "C": "use",
+            "D": "used"
+          },
+          "answer": "D",
+          "explainAnswer": "Trước đây chơi, bây giờ không chơi nữa: used to + động từ nguyên mẫu."
+        },
+        {
+          "id": 25,
+          "question": "There isn't ___ at home. The whole family has gone out.",
+          "options": {
+            "A": "someone",
+            "B": "nobody",
+            "C": "anyone",
+            "D": "everyone"
+          },
+          "answer": "C",
+          "explainAnswer": "Sau “isn't” (phủ định) dùng anyone. “Nobody” đã mang nghĩa phủ định nên không đi cùng “isn't”."
+        }
+      ]
+    },
+    {
+      "partNumber": 4,
+      "partTitle": "PART 4: Vocabulary",
+      "instruction": "For questions 26-40, choose the correct answer A, B, C or D.",
+      "questions": [
+        {
+          "id": 26,
+          "question": "The doctor told him to change his ____: eat less sugar and do more sport.",
+          "options": {
+            "A": "lifestyle",
+            "B": "ceiling",
+            "C": "rank",
+            "D": "harbour"
+          },
+          "answer": "A",
+          "explainAnswer": "Lifestyle = lối sống. Ăn ít đường, tập thể thao nhiều hơn là đổi lối sống. Ceiling = trần nhà, rank = cấp bậc, harbour = bến cảng."
+        },
+        {
+          "id": 27,
+          "question": "Our plane leaves in thirty minutes. Please go to ____ number 12.",
+          "options": {
+            "A": "fare",
+            "B": "luggage",
+            "C": "gate",
+            "D": "tunnel"
+          },
+          "answer": "C",
+          "explainAnswer": "Gate = cửa ra máy bay. Fare = tiền vé, luggage = hành lý, tunnel = đường hầm."
+        },
+        {
+          "id": 28,
+          "question": "How much is the bus ____ from here to the airport?",
+          "options": {
+            "A": "rank",
+            "B": "fare",
+            "C": "gate",
+            "D": "bone"
+          },
+          "answer": "B",
+          "explainAnswer": "Fare = tiền vé xe, tàu, máy bay. “How much” (bao nhiêu tiền) là dấu hiệu."
+        },
+        {
+          "id": 29,
+          "question": "Is this table ____? – Sorry, somebody has already booked it.",
+          "options": {
+            "A": "available",
+            "B": "local",
+            "C": "formal",
+            "D": "native"
+          },
+          "answer": "A",
+          "explainAnswer": "Available = còn trống, dùng được. Người kia xin lỗi vì bàn đã có người đặt."
+        },
+        {
+          "id": 30,
+          "question": "They got ____ last month, and the wedding is in June.",
+          "options": {
+            "A": "delighted",
+            "B": "native",
+            "C": "disgusting",
+            "D": "engaged"
+          },
+          "answer": "D",
+          "explainAnswer": "Engaged = đã đính hôn. “Wedding” (đám cưới) là dấu hiệu. Delighted = rất vui, disgusting = kinh tởm."
+        },
+        {
+          "id": 31,
+          "question": "It was very dark when our train went into the ____.",
+          "options": {
+            "A": "statue",
+            "B": "tunnel",
+            "C": "performance",
+            "D": "advert"
+          },
+          "answer": "B",
+          "explainAnswer": "Tunnel = đường hầm, tàu chạy vào thì tối. Statue = tượng, performance = buổi diễn, advert = quảng cáo."
+        },
+        {
+          "id": 32,
+          "question": "You should wear ____ clothes to a job interview, like a suit and a tie.",
+          "options": {
+            "A": "formal",
+            "B": "wireless",
+            "C": "remote",
+            "D": "delighted"
+          },
+          "answer": "A",
+          "explainAnswer": "Formal = trang trọng, lịch sự. Vest và cà vạt là đồ trang trọng. Wireless = không dây, remote = xa xôi."
+        },
+        {
+          "id": 33,
+          "question": "There was a terrible ____ last night. The wind broke two trees in our garden.",
+          "options": {
+            "A": "sand",
+            "B": "moustache",
+            "C": "storm",
+            "D": "space"
+          },
+          "answer": "C",
+          "explainAnswer": "Storm = cơn bão. Gió làm gãy cây là dấu hiệu. Sand = cát, space = không gian."
+        },
+        {
+          "id": 34,
+          "question": "In our science class, we did an ____ with ice and salt.",
+          "options": {
+            "A": "obstacle",
+            "B": "experiment",
+            "C": "islander",
+            "D": "abbreviation"
+          },
+          "answer": "B",
+          "explainAnswer": "Experiment = thí nghiệm, hợp với “science class” (lớp khoa học). Obstacle = chướng ngại vật, islander = người dân đảo."
+        },
+        {
+          "id": 35,
+          "question": "“Dr” is the ____ of “doctor”.",
+          "options": {
+            "A": "solution",
+            "B": "mixture",
+            "C": "education",
+            "D": "abbreviation"
+          },
+          "answer": "D",
+          "explainAnswer": "Abbreviation = từ viết tắt. Solution = lời giải, mixture = hỗn hợp, education = giáo dục."
+        },
+        {
+          "id": 36,
+          "question": "This old milk smells ____. Don't drink it!",
+          "options": {
+            "A": "disgusting",
+            "B": "delighted",
+            "C": "lucky",
+            "D": "available"
+          },
+          "answer": "A",
+          "explainAnswer": "Disgusting = kinh tởm. Sữa cũ có mùi khó chịu nên không được uống."
+        },
+        {
+          "id": 37,
+          "question": "The police caught the ____ who took the money from the bank.",
+          "options": {
+            "A": "shopkeeper",
+            "B": "islander",
+            "C": "robber",
+            "D": "painting"
+          },
+          "answer": "C",
+          "explainAnswer": "Robber = tên cướp. Shopkeeper = chủ cửa hàng, islander = người dân đảo, painting = bức tranh."
+        },
+        {
+          "id": 38,
+          "question": "You can buy a cold drink from the ____ machine next to the door.",
+          "options": {
+            "A": "formal",
+            "B": "vending",
+            "C": "engaged",
+            "D": "contrasting"
+          },
+          "answer": "B",
+          "explainAnswer": "Vending machine = máy bán hàng tự động. Hai từ này luôn đi cùng nhau, nên học cả cụm."
+        },
+        {
+          "id": 39,
+          "question": "My uncle has a big black ____, and it moves when he laughs.",
+          "options": {
+            "A": "moustache",
+            "B": "tunnel",
+            "C": "pump",
+            "D": "fare"
+          },
+          "answer": "A",
+          "explainAnswer": "Moustache = ria mép. Pump = máy bơm, fare = tiền vé."
+        },
+        {
+          "id": 40,
+          "question": "We sat by the sea and watched the boats come into the ____.",
+          "options": {
+            "A": "ceiling",
+            "B": "aisle",
+            "C": "education",
+            "D": "harbour"
+          },
+          "answer": "D",
+          "explainAnswer": "Harbour = bến cảng, nơi tàu thuyền vào đậu. Ceiling = trần nhà, aisle = lối đi giữa các hàng ghế."
+        }
+      ]
+    },
+    {
+      "partNumber": 5,
+      "partTitle": "PART 5: Notices / Signs",
+      "instruction": "For each question, choose the correct answer A, B or C.",
+      "questions": [
+        {
+          "id": 41,
+          "question": "Ben wants Sam to",
+          "options": {
+            "A": "play tennis on a different day.",
+            "B": "help him with his car.",
+            "C": "meet him later today."
+          },
+          "answer": "A",
+          "explainAnswer": "“Are you free tomorrow instead?” = mai bạn rảnh không, thay cho hôm nay. Tức là đổi sang ngày khác (a different day). Xe hỏng chỉ là lý do.",
+          "imageUrl": "practice1-q41.svg",
+          "imageAlt": "Ben: Hi Sam, I can't play tennis at 4 today. My car won't start. Are you free tomorrow instead? Same time, same place."
+        },
+        {
+          "id": 42,
+          "question": "What does the sign mean?",
+          "options": {
+            "A": "All T-shirts are cheaper this month.",
+            "B": "You get three T-shirts for the price of two.",
+            "C": "You can only buy two T-shirts."
+          },
+          "answer": "B",
+          "explainAnswer": "Mua hai tặng một (get one free) = lấy ba áo, trả tiền hai áo. Chương trình chỉ có cuối tuần này, không phải cả tháng.",
+          "imageUrl": "practice1-q42.svg",
+          "imageAlt": "T-SHIRTS Buy two, get one FREE This weekend only"
+        },
+        {
+          "id": 43,
+          "question": "What should you do with these tablets?",
+          "options": {
+            "A": "Take them before you eat.",
+            "B": "Give them to young children.",
+            "C": "Have something to eat first."
+          },
+          "answer": "C",
+          "explainAnswer": "“After meals” = sau bữa ăn, nên phải ăn trước rồi mới uống thuốc. “Keep away from children” = để xa tầm tay trẻ em.",
+          "imageUrl": "practice1-q43.svg",
+          "imageAlt": "Take ONE tablet after meals. No more than three a day. Keep away from children."
+        },
+        {
+          "id": 44,
+          "question": "What does the notice say?",
+          "options": {
+            "A": "The stairs are closed until Friday.",
+            "B": "The lift isn't working at the moment.",
+            "C": "You can use the lift before Friday."
+          },
+          "answer": "B",
+          "explainAnswer": "“Out of order” = bị hỏng, không hoạt động (isn't working). Thứ Sáu mới sửa, trong lúc đó đi cầu thang bộ.",
+          "imageUrl": "practice1-q44.svg",
+          "imageAlt": "LIFT OUT OF ORDER Please use the stairs. It will be repaired on Friday."
+        },
+        {
+          "id": 45,
+          "question": "What will happen from 1st March?",
+          "options": {
+            "A": "The café will close earlier.",
+            "B": "The café will open later.",
+            "C": "The café will be closed all day."
+          },
+          "answer": "A",
+          "explainAnswer": "Trước đóng cửa lúc 7 giờ tối, nay 5 giờ chiều, tức là đóng sớm hơn (close earlier). Thông báo không nói gì về giờ mở cửa.",
+          "imageUrl": "practice1-q45.svg",
+          "imageAlt": "GARDEN CAFÉ From 1st March we will close at 5 pm, not 7 pm."
+        }
+      ]
+    },
+    {
+      "partNumber": 6,
+      "partTitle": "PART 6: Reading - Nina's Blog",
+      "instruction": "Read the blog and answer the questions. For each question, choose the correct answer A, B or C.",
+      "passage": "Last month our teacher, Mr Harris, gave us some unusual homework. ‘Try to live without your phone for one weekend,’ he said, ‘and then write about it.’ Most of my classmates laughed, but I was nervous. I use my phone for everything, even to wake up in the morning!\n\nOn Saturday I gave my phone to my mum, and she put it in a kitchen drawer. The morning was hard. I wanted to check my messages every five minutes. I also got lost on my way to the new swimming pool because I didn't have a map. In the end, I asked a woman at a bus stop, and she walked there with me. She was really kind.\n\nIn the afternoon it rained, so I couldn't go out. My brother found an old board game under his bed. We hadn't played it since we were little. We played for three hours and laughed a lot. Usually we just sit in the same room and look at our screens.\n\nOn Sunday evening Mum gave me my phone back. I had 86 messages, but only two of them were important! I still love my phone, but now I leave it in the drawer every Sunday afternoon. My brother does the same, and we have already bought a new game.",
+      "questions": [
+        {
+          "id": 46,
+          "question": "How did Nina feel about the homework at first?",
+          "options": {
+            "A": "She thought it was funny.",
+            "B": "She was worried.",
+            "C": "She was angry with her teacher."
+          },
+          "answer": "B",
+          "explainAnswer": "“I was nervous” (tôi lo) = was worried. Người cười là các bạn cùng lớp, không phải Nina."
+        },
+        {
+          "id": 47,
+          "question": "How did Nina find the swimming pool?",
+          "options": {
+            "A": "She used a map.",
+            "B": "Her mum took her there.",
+            "C": "Someone showed her the way."
+          },
+          "answer": "C",
+          "explainAnswer": "Nina không có bản đồ nên bị lạc. Một người phụ nữ ở trạm xe buýt đã đi cùng tới nơi (walked there with me) = someone showed her the way."
+        },
+        {
+          "id": 48,
+          "question": "What did Nina and her brother do on Saturday afternoon?",
+          "options": {
+            "A": "They played a game together.",
+            "B": "They went out in the rain.",
+            "C": "They looked at their phones."
+          },
+          "answer": "A",
+          "explainAnswer": "Đoạn 3: trời mưa nên ở nhà, hai chị em chơi trò chơi cũ suốt ba tiếng. “Look at our screens” là việc thường ngày, không phải hôm đó."
+        },
+        {
+          "id": 49,
+          "question": "What does Nina say about her 86 messages?",
+          "options": {
+            "A": "She answered all of them.",
+            "B": "Her mum read them.",
+            "C": "Most of them were not important."
+          },
+          "answer": "C",
+          "explainAnswer": "Chỉ 2 trong 86 tin là quan trọng (only two of them were important), nghĩa là phần lớn không quan trọng."
+        },
+        {
+          "id": 50,
+          "question": "What is the best title for the blog?",
+          "options": {
+            "A": "My weekend without a phone",
+            "B": "How to choose a new phone",
+            "C": "Why my brother loves games"
+          },
+          "answer": "A",
+          "explainAnswer": "Cả bài kể về một cuối tuần không dùng điện thoại. Trò chơi chỉ là một chi tiết ở đoạn 3, còn mua điện thoại mới thì bài không nhắc tới."
+        }
+      ]
+    }
+  ]
+}

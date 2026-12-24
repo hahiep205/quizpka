@@ -1,0 +1,296 @@
+.tadv-font-scope {
+  --tadv-bg: #f6f7fb;
+  --tadv-canvas: #f6f7fb;
+  --tadv-surface: #ffffff;
+  --tadv-ink: #100f3e;
+  --tadv-muted: #64748b;
+  --tadv-brand: #1cb0f6;
+  --tadv-brand-edge: #189cd8;
+  --tadv-brand-strong: #129bdc;
+  --tadv-sky: #ddf3fd;
+  --tadv-mint: #dcf2e8;
+  --tadv-butter: #fff2ca;
+  --tadv-peach: #ffe3d8;
+  --tadv-lilac: #efeaff;
+}
+
+.dark .tadv-font-scope {
+  --tadv-bg: #020617;
+  --tadv-canvas: #020617;
+  --tadv-surface: #0f172a;
+  --tadv-ink: #f1f5f9;
+  --tadv-muted: #94a3b8;
+}
+
+/* Clean QuizPKA dashboard background (#F6F7FB) */
+.tadv-canvas {
+  background-color: var(--tadv-bg);
+  padding-bottom: 110px;
+}
+
+@media (min-width: 768px) {
+  .tadv-canvas {
+    padding-bottom: 48px;
+  }
+}
+
+.dark .tadv-canvas {
+  background-color: #020617;
+}
+
+/* Inherit QuizPKA's exact typography across all /tadv headings */
+.tadv-font-scope h1,
+.tadv-font-scope h2,
+.tadv-font-scope h3 {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+/* index.css đặt `button { font: inherit }` ngoài layer nên đè mất cỡ chữ/độ đậm
+   Tailwind ghi trên nút. Trả lại giá trị đó cho nút trong trang (trừ lp-btn, lp-chip;
+   không đụng tới các modal dùng chung nằm ngoài header/main). */
+.tadv-canvas > header button:not(.lp-btn, .lp-chip),
+.tadv-canvas > main button:not(.lp-btn, .lp-chip),
+.tadv-drawer button:not(.lp-btn, .lp-chip) {
+  font-size: revert-layer;
+  font-weight: revert-layer;
+  line-height: revert-layer;
+}
+
+.tadv-font-scope button,
+.tadv-font-scope input,
+.tadv-font-scope select,
+.tadv-font-scope textarea {
+  font-family: inherit;
+}
+
+/* ============================================================================
+   ForumFlash-Equivalent Motion & Hover Micro-Interactions (QuizPKA Colors)
+   GPU-composited transform/opacity only, strictly scoped to /tadv & /start
+   ============================================================================ */
+
+/* 1. Thẻ bấm được: nhấc nhẹ khi rê chuột, đế bóng do class của thẻ quyết định */
+.tadv-track-card {
+  transition:
+    transform 150ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.tadv-track-card:hover {
+  transform: translateY(-2px);
+}
+
+.tadv-track-card:active {
+  transform: translateY(2px);
+}
+
+.tadv-track-arrow {
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.tadv-track-card:hover .tadv-track-arrow {
+  transform: translateX(4px);
+}
+
+/* 2. Progress Bar Smooth Fill (.progress-fill equivalent) */
+.tadv-progress-fill {
+  background: linear-gradient(90deg, #129bdc, #1cb0f6, #38bdf8);
+  transition: width 0.7s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+/* 3. Topbar Segmented Nav & Spring-Gliding Pill Indicator */
+.tadv-nav-rail {
+  position: relative;
+  isolation: isolate;
+}
+
+.tadv-nav-slider {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, width;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+
+.tadv-nav-mobile-slider {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 5);
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tadv-nav-btn {
+  position: relative;
+  z-index: 1;
+  transition:
+    color 200ms ease,
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease;
+}
+
+.tadv-nav-btn:active {
+  transform: scale(0.96);
+}
+
+.tadv-nav-btn .tadv-nav-icon {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+}
+
+.tadv-nav-btn:hover .tadv-nav-icon,
+.tadv-nav-btn[data-active="true"] .tadv-nav-icon {
+  transform: translateY(-0.5px) scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tadv-nav-slider,
+  .tadv-nav-mobile-slider,
+  .tadv-nav-btn,
+  .tadv-nav-btn .tadv-nav-icon {
+    transition: none !important;
+  }
+}
+
+/* 4. Floating Bottom Controls (.support-trigger equivalent) */
+.tadv-float-pill {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.tadv-float-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(16, 15, 62, 0.22);
+}
+
+/* 5. Keyframes — Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes tadv-tree-grow-in {
+    0% {
+      opacity: 0;
+      transform: scaleY(0.4);
+    }
+    100% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes tadv-tree-canopy-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.72);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes tadv-tree-light-shift {
+    0% {
+      opacity: 0.42;
+      transform: scale(0.96);
+    }
+    100% {
+      opacity: 0.72;
+      transform: scale(1.04);
+    }
+  }
+
+  @keyframes tadv-streak-flicker {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    30% {
+      transform: scale(0.97, 1.04) rotate(-1.5deg);
+    }
+    60% {
+      transform: scale(1.02, 0.97) rotate(1deg);
+    }
+  }
+
+  @keyframes tadv-streak-glow {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    45% {
+      opacity: 0.76;
+      transform: scale(0.94);
+    }
+  }
+
+  @keyframes tadv-drawer-in {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes tadv-popover-in {
+    0% {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .tadv-tree-badge {
+    transform-origin: 50% 80%;
+    animation: tadv-tree-canopy-in 0.52s cubic-bezier(0.2, 0.75, 0.25, 1) 80ms both;
+  }
+
+  .tadv-tree-halo {
+    animation: tadv-tree-light-shift 4.8s ease-in-out 0.7s infinite alternate;
+  }
+
+  .tadv-streak-lit {
+    position: relative;
+  }
+
+  .tadv-streak-lit::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 20px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.34), transparent 70%);
+    animation: tadv-streak-glow 2.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .tadv-streak-lit svg {
+    transform-origin: 50% 92%;
+    animation: tadv-streak-flicker 2.4s ease-in-out infinite;
+  }
+
+  .tadv-drawer {
+    animation: tadv-drawer-in 0.22s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  .tadv-popover-in {
+    animation: tadv-popover-in 0.2s ease-out both;
+  }
+}

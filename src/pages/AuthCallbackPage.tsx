@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import { appRoutes, navigate } from "@/app/navigation"
+import { appRoutes, isTadvSubdomain, navigate } from "@/app/navigation"
 import { useAuth } from "@/auth/AuthProvider"
 
 const BLOCKED_AUTO_SIGN_OUT_SECONDS = 10
@@ -16,7 +16,14 @@ export function AuthCallbackPage() {
 
   useEffect(() => {
     if (status === "authenticated") {
-      navigate(profile?.welcome_completed === false ? appRoutes.welcomeNewUser : appRoutes.dashboard, { replace: true })
+      navigate(
+        profile?.welcome_completed === false
+          ? appRoutes.welcomeNewUser
+          : isTadvSubdomain()
+            ? appRoutes.tadv
+            : appRoutes.dashboard,
+        { replace: true },
+      )
     }
   }, [status, profile?.welcome_completed])
 

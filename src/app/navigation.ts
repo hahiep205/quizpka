@@ -19,6 +19,12 @@ export const appRoutes = {
   quiz: "/quiz",
   test: "/test",
   toeic: "/toeic",
+  tadv: "/tadv",
+  tadvRoadmap: "/tadv/roadmap",
+  tadvTheory: "/tadv/theory",
+  tadvTests: "/tadv/tests",
+  tadvHistory: "/tadv/history",
+  tadvPractice: "/tadv/practice",
   admin: "/admin",
   adminOverview: "/admin/overview",
   adminUsers: "/admin/users",
@@ -49,12 +55,43 @@ export function navigate(path: AppPath, options: { replace?: boolean; search?: s
   window.dispatchEvent(new PopStateEvent("popstate"))
 }
 
+const DEV_SUBDOMAIN_KEY = "quizpka-dev-subdomain"
+
+function readDevSubdomain(): string | null {
+  if (typeof window === "undefined") return null
+  const host = window.location.hostname.toLowerCase()
+  const isLocal = host === "localhost" || host === "127.0.0.1"
+  const params = new URLSearchParams(window.location.search)
+  const querySub = params.get("subdomain")?.toLowerCase() ?? null
+  if (querySub) {
+    if (isLocal) {
+      try {
+        if (querySub === "none" || querySub === "main") sessionStorage.removeItem(DEV_SUBDOMAIN_KEY)
+        else sessionStorage.setItem(DEV_SUBDOMAIN_KEY, querySub)
+      } catch { /* noop */ }
+    }
+    return querySub
+  }
+  if (!isLocal) return null
+  try {
+    return sessionStorage.getItem(DEV_SUBDOMAIN_KEY)
+  } catch {
+    return null
+  }
+}
+
 export function isToeicSubdomain(): boolean {
   if (typeof window === "undefined") return false
   const host = window.location.hostname.toLowerCase()
   if (host === "toeic.quizpka.online" || host.startsWith("toeic.")) return true
-  const params = new URLSearchParams(window.location.search)
-  return params.get("subdomain") === "toeic"
+  return readDevSubdomain() === "toeic"
+}
+
+export function isTadvSubdomain(): boolean {
+  if (typeof window === "undefined") return false
+  const host = window.location.hostname.toLowerCase()
+  if (host === "tadv.quizpka.online" || host.startsWith("tadv.")) return true
+  return readDevSubdomain() === "tadv"
 }
 
 export function useAppPath() {

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <!-- Safe-zone warm peach backdrop matching 8 Bộ đề card (#FFE3D8) -->
+  <rect width="240" height="240" fill="#FFE3D8"/>
+  <circle cx="120" cy="122" r="78" fill="#FFD3C2" fill-opacity="0.65"/>
+  <!-- Cute stars well inside 14% safe margin -->
+  <path d="M52 42l5 10.5 11.5 1.7-8.3 8.1 2 11.5-10.2-5.4-10.2 5.4 2-11.5-8.3-8.1 11.5-1.7L52 42Z" fill="#FBBF24"/>
+  <path d="M188 48l3.5 7.5 8.2 1.2-6 5.8 1.4 8.2-7.1-3.8-7.1 3.8 1.4-8.2-6-5.8 8.2-1.2 3.5-7.5Z" fill="#FB923C"/>
+  <!-- Soft warm floor shadow -->
+  <ellipse cx="120" cy="186" rx="68" ry="12" fill="#E8A994" fill-opacity="0.45"/>
+  <!-- Chunky QuizPKA-blue game controller centered with 15% safe margin all around -->
+  <g transform="translate(120 128) scale(0.72) rotate(5) translate(-120 -132)">
+    <!-- Shoulder bumpers -->
+    <rect x="44" y="76" width="44" height="20" rx="10" fill="#FF7B7B"/>
+    <rect x="152" y="76" width="44" height="20" rx="10" fill="#FF7B7B"/>
+    <!-- Main body -->
+    <path d="M56 86h128c22 0 38 18 40 42l4 32c2 18-10 30-26 30-12 0-22-8-30-20l-6-8H74l-6 8c-8 12-18 20-30 20-16 0-28-12-26-30l4-32c2-24 18-42 40-42Z" fill="#1CB0F6"/>
+    <!-- Inner crisp face plate -->
+    <rect x="34" y="96" width="172" height="58" rx="29" fill="#FFFFFF"/>
+    <!-- D-Pad -->
+    <rect x="64" y="109" width="14" height="34" rx="5" fill="#1CB0F6"/>
+    <rect x="54" y="119" width="34" height="14" rx="5" fill="#1CB0F6"/>
+    <!-- Action buttons -->
+    <circle cx="164" cy="112" r="8.5" fill="#FBBF24"/>
+    <circle cx="180" cy="126" r="8.5" fill="#FF7B7B"/>
+    <circle cx="164" cy="140" r="8.5" fill="#34D399"/>
+    <circle cx="148" cy="126" r="8.5" fill="#A78BFA"/>
+  </g>
+  <!-- Tiny playful dots well inside frame -->
+  <circle cx="52" cy="184" r="5" fill="#FF7B7B" fill-opacity="0.75"/>
+  <circle cx="192" cy="178" r="5.5" fill="#FBBF24" fill-opacity="0.85"/>
+</svg>
