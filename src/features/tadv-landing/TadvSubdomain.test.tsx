@@ -309,7 +309,7 @@ describe("TadvSubdomainPage functional & bilingual tests", () => {
     // ForumFlash /home signature sections present
     expect(screen.getByRole("heading", { name: "Lộ trình ôn tập Tiếng anh đầu vào - Đại học Phenikaa" })).toBeTruthy()
     expect(screen.getByText("Chọn nội dung học")).toBeTruthy()
-    expect(screen.getByText("6 Part chuẩn đề thi")).toBeTruthy()
+    expect(screen.getByText("Lộ trình ôn tập theo từng Part")).toBeTruthy()
     expect(screen.getByText("Chưa có chuỗi ngày học")).toBeTruthy()
 
     // Guest CTA triggers login
@@ -378,6 +378,15 @@ describe("TadvDashboardPage functional, paywall & history isolation tests", () =
     localStorage.setItem(`${PRACTICE_HISTORY_KEY}:test-tadv-user-1`, JSON.stringify(items))
   }
 
+  it("shows an empty score chart before the first attempt", () => {
+    render(
+      <TadvDashboardPage lang="vi" theme="light" onToggleLang={vi.fn()} onToggleTheme={vi.fn()} onOpenContact={vi.fn()} />,
+    )
+    fireEvent.click(screen.getAllByRole("button", { name: "Lịch sử" })[0])
+    expect(screen.getByText("0 lượt làm bài")).toBeTruthy()
+    expect(screen.getByRole("group", { name: /Biểu đồ đường điểm số 0/ })).toBeTruthy()
+  })
+
   it("computes TADV-only stats and never leaks non-TADV subjects into TADV history", () => {
     seedMixedHistory()
     render(
@@ -393,8 +402,9 @@ describe("TadvDashboardPage functional, paywall & history isolation tests", () =
 
     // Navigate to History view & verify TADV-only isolation (8.4 TADV present, 9.5 HCM excluded)
     fireEvent.click(screen.getAllByRole("button", { name: "Lịch sử" })[0])
-    expect(screen.getByText("8.4")).toBeTruthy()
-    expect(screen.getByText("Thi thử Tiếng Anh Đầu Vào - Đề thi mẫu của trường")).toBeTruthy()
+    expect(screen.getByRole("group", { name: /Biểu đồ đường điểm số 1/ })).toBeTruthy()
+    expect(screen.getAllByText("8.4").length).toBeGreaterThan(1)
+    expect(screen.getAllByText("Thi thử Tiếng Anh Đầu Vào - Đề thi mẫu của trường")).toHaveLength(2)
     expect(screen.queryByText("Tư tưởng Hồ Chí Minh — Đề cuối kỳ")).toBeNull()
   })
 
@@ -481,8 +491,12 @@ describe("TadvDashboardPage functional, paywall & history isolation tests", () =
     // Switch to 6-Part Roadmap view -> click Part 3 node -> opens 4-step Part Workspace
     navigate(appRoutes.tadvRoadmap)
     fireEvent.click(screen.getAllByRole("button", { name: "Lộ trình" })[0])
-    expect(screen.getByText("Kiểm tra trình độ đầu vào TADV")).toBeTruthy()
+    expect(screen.getByText("Bắt đầu ôn tập từ Part 1")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: /^Part 3 —/ }))
+
+    fireEvent.click(screen.getByRole("button", { name: "Lộ trình 6 Part" }))
+    expect(screen.getByText("Tiếp tục ôn tập Part 3")).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: "Tiếp tục" }))
 
     // Verify all 4 step tabs exist
     expect(screen.getByRole("tab", { name: /1\. Làm thử Đề mẫu/ })).toBeTruthy()
@@ -715,6 +729,58 @@ describe("TadvDashboardPage functional, paywall & history isolation tests", () =
     )
     expect(screen.getByText("Cây đã lớn hết cỡ")).toBeTruthy()
     expect(screen.getByText("Chưa có chuỗi ngày học")).toBeTruthy()
+  })
+
+  it("counts only completed roadmap Parts in both the home label and progress bar", () => {
+    navigate(appRoutes.tadv)
+    writeTadvCompletedStages(["stage-1", "stage-2", "stage-5", "stage-8"], "test-tadv-user-1")
+    render(
+      <TadvDashboardPage lang="vi" theme="light" onToggleLang={vi.fn()} onToggleTheme={vi.fn()} onOpenContact={vi.fn()} />,
+    )
+    const bar = screen.getByText("Đã hoàn thành 2/6 Part").nextElementSibling!
+    expect(bar.children).toHaveLength(6)
+    expect(bar.querySelectorAll(".bg-white")).toHaveLength(2)
+  })
+
+  it("shows both first-attempt exemptions and closes the score guide with either action", () => {
+    navigate(appRoutes.tadv)
+    render(
+      <TadvDashboardPage lang="vi" theme="light" onToggleLang={vi.fn()} onToggleTheme={vi.fn()} onOpenContact={vi.fn()} />,
+    )
+    const trigger = screen.getByRole("button", { name: /Bạn cần ít nhất bao nhiêu điểm/ })
+    for (const name of ["OK", "Đóng"]) {
+      fireEvent.click(trigger)
+      const dialog = within(screen.getByRole("dialog"))
+      expect(dialog.getAllByText("Nếu ở lần thi TADV ĐẦU TIÊN")).toHaveLength(2)
+      expect(dialog.getByText("3 điểm")).toBeTruthy()
+      expect(dialog.getByRole("img").getAttribute("src")).toContain("8082071924249849135_n.jpg")
+      fireEvent.click(dialog.getByRole("button", { name }))
+      expect(screen.queryByRole("dialog")).toBeNull()
+    }
+  })
+
+  it("previews all sample pages and offers the same PDF for download and a new tab", async () => {
+    navigate(appRoutes.tadv)
+    render(
+      <TadvDashboardPage lang="vi" theme="light" onToggleLang={vi.fn()} onToggleTheme={vi.fn()} onOpenContact={vi.fn()} />,
+    )
+    fireEvent.click(screen.getByRole("button", { name: /Xem đề thi mẫu TADV mới nhất/ }))
+    const dialog = within(screen.getByRole("dialog"))
+    expect(dialog.getAllByRole("img")).toHaveLength(8)
+    const download = dialog.getByRole("button", { name: "Tải về" })
+    const tab = dialog.getByRole("link", { name: "Mở trong tab mới" })
+    expect(tab.getAttribute("href")).toBe("https://pub-2b172bb81d224085aab3d04e88be8508.r2.dev/tadv.pdf")
+    expect(tab.getAttribute("target")).toBe("_blank")
+    const request = vi.spyOn(globalThis, "fetch").mockRejectedValueOnce(new Error("offline"))
+    try {
+      fireEvent.click(download)
+      expect(request).toHaveBeenCalledWith(tab.getAttribute("href"))
+      expect(await dialog.findByRole("alert")).toBeTruthy()
+    } finally {
+      request.mockRestore()
+    }
+    fireEvent.click(dialog.getByRole("button", { name: "Đóng" }))
+    expect(screen.queryByRole("dialog")).toBeNull()
   })
 
   it("opens each home Part card straight into that Part of the Roadmap", () => {

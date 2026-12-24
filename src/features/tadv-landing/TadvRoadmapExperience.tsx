@@ -68,7 +68,7 @@ export function TadvRoadmapExperience({
   onToggleComplete,
   onEarnStars,
   onPractice,
-  onOpenSampleTest,
+  stageStars,
   onOpenTheoryTopic,
   menuOpen = false,
   onCloseMenu,
@@ -80,7 +80,7 @@ export function TadvRoadmapExperience({
   onToggleComplete?: (stageId: string) => void
   onEarnStars?: (stageId: string, minStars: number) => void
   onPractice: (target: "sample" | "paid") => void
-  onOpenSampleTest: () => void
+  stageStars: Record<string, number>
   onOpenTheoryTopic?: (topicId: string) => void
   menuOpen?: boolean
   onCloseMenu?: () => void
@@ -96,11 +96,25 @@ export function TadvRoadmapExperience({
 
   const completedPercent = Math.round((completedPartsCount / SIX_PART_ROADMAP.length) * 100)
 
-  const nextRecommendedPart = useMemo(
-    () =>
-      SIX_PART_ROADMAP.find((p) => !completedStages.includes(p.stageId))?.partNumber ?? 1,
-    [completedStages],
-  )
+  const [lastPart, setLastPart] = useState<number | null>(null)
+  const unfinished = SIX_PART_ROADMAP.filter((part) => !completedStages.includes(part.stageId))
+  const inProgress =
+    unfinished.find((part) => part.partNumber === lastPart) ??
+    unfinished.find((part) => stageStars[part.stageId] > 0)
+  const nextRecommendedPart = (inProgress ?? unfinished[0] ?? SIX_PART_ROADMAP[0]).partNumber
+  const allDone = unfinished.length === 0
+  const isNew = !inProgress && completedPartsCount === 0
+  const vi = lang === "vi"
+  const bannerTitle = allDone
+    ? vi ? "Bạn đã hoàn thành cả 6 Part" : "You’ve completed all 6 Parts"
+    : isNew
+      ? vi ? "Bắt đầu ôn tập từ Part 1" : "Start studying with Part 1"
+      : vi ? `Tiếp tục ôn tập Part ${nextRecommendedPart}` : `Continue studying Part ${nextRecommendedPart}`
+  const actionLabel = allDone
+    ? vi ? "Ôn lại Part 1" : "Review Part 1"
+    : isNew
+      ? vi ? "Bắt đầu" : "Start"
+      : vi ? "Tiếp tục" : "Continue"
 
   const markStepDone = (partNumber: number, step: PartStepKey, stageId: string) => {
     setDoneStepsByPart((prev) => {
@@ -114,6 +128,7 @@ export function TadvRoadmapExperience({
   }
 
   const closePartWorkspace = () => {
+    setLastPart(activePartNumber)
     setActivePartNumber(null)
     writePartToUrl(null)
   }
@@ -498,13 +513,13 @@ export function TadvRoadmapExperience({
 
         {/* Right Main Pastel Winding Road Canvas */}
         <div className="space-y-3.5">
-          {/* Compact 1-Row Placement Check Strip */}
+          {/* Roadmap recommendation */}
           <div className={cn(tadvBannerClass, "flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5")}>
             <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-14 h-44 w-44 rounded-full bg-white/15" />
             <span aria-hidden="true" className="pointer-events-none absolute -bottom-12 left-1/3 h-28 w-28 rounded-full bg-white/10" />
             <div className="relative min-w-0">
               <p className="text-[16px] font-black leading-snug tracking-[-0.02em] sm:text-[18px]">
-                {lang === "vi" ? "Kiểm tra trình độ đầu vào TADV" : "TADV Placement Check"}
+                {bannerTitle}
               </p>
               <p className="mt-0.5 text-[12.5px] font-semibold leading-5 text-white/85">
                 {lang === "vi"
@@ -514,10 +529,10 @@ export function TadvRoadmapExperience({
             </div>
             <button
               type="button"
-              onClick={onOpenSampleTest}
+              onClick={() => openPartWorkspace(nextRecommendedPart, inProgress && lastPart === nextRecommendedPart ? activeStep : "sample")}
               className="lp-btn lp-btn--secondary lp-btn--sm relative w-full shrink-0 sm:w-auto"
             >
-              <span>{lang === "vi" ? "Thi thử Đề mẫu" : "Take Sample Test"}</span>
+              <span>{actionLabel}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -527,7 +542,7 @@ export function TadvRoadmapExperience({
             <div className="relative mx-auto max-w-[640px]">
               {SIX_PART_ROADMAP.map((item, idx) => {
                 const done = completedStages.includes(item.stageId)
-                const isNext = item.partNumber === nextRecommendedPart
+                const isNext = !allDone && item.partNumber === nextRecommendedPart
                 const isRightSide = idx % 2 === 1
                 const hasNextNode = idx < SIX_PART_ROADMAP.length - 1
 

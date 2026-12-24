@@ -188,6 +188,8 @@ export function TadvDashboardPage({
     if (sampleExam) handleTryNow(sampleExam)
   }, [handleTryNow, sampleExam])
 
+  const paidPriceLabel = (paidExam ? formatSubjectPrice(paidExam.subjectCode) : null) ?? t.tests.paidCta
+
   const openPaidFlow = useCallback(() => {
     if (!paidExam) return
     if (hasPaidAccess) {
@@ -427,6 +429,7 @@ export function TadvDashboardPage({
            ================================================================ */}
         {view === "home" ? (
           <TadvHomeView
+            paidPriceLabel={paidPriceLabel}
             lang={lang}
             t={t}
             authenticated
@@ -434,7 +437,7 @@ export function TadvDashboardPage({
             xpInfo={xpInfo}
             streakCount={streakCount}
             streakDays={studyState.streakDays}
-            completedStagesCount={completedStages.length}
+            completedStages={completedStages}
             onOpenRoadmap={() => goView("roadmap")}
             onOpenPart={(partNumber) => {
               navigate(appRoutes.tadvRoadmap, { search: `?part=${partNumber}` })
@@ -458,7 +461,7 @@ export function TadvDashboardPage({
             onToggleComplete={toggleStageComplete}
             onEarnStars={handleEarnStars}
             onPractice={handlePracticeTarget}
-            onOpenSampleTest={openSampleFlow}
+            stageStars={studyState.stageStars}
             onOpenTheoryTopic={(topicId) => {
               navigate(appRoutes.tadvTheory, { search: `?topic=${encodeURIComponent(topicId)}` })
               window.scrollTo({ top: 0 })
@@ -489,9 +492,7 @@ export function TadvDashboardPage({
           <TadvTestsView
             lang={lang}
             hasPaidAccess={hasPaidAccess}
-            paidPriceLabel={
-              (paidExam ? formatSubjectPrice(paidExam.subjectCode) : null) ?? t.tests.paidCta
-            }
+            paidPriceLabel={paidPriceLabel}
             sampleCtaLabel={t.tests.sampleCta}
             paidOwnedCtaLabel={t.tests.paidOwnedCta}
             history={tadvHistory}

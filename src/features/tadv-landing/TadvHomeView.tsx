@@ -1,3 +1,6 @@
+import { TadvPracticeBundleCard } from "./TadvPracticeBundleCard"
+import { TadvScoreGuide } from "./TadvScoreGuide"
+import { TadvSamplePreview } from "./TadvSamplePreview"
 import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react"
 import { computeTadvXp } from "@/data/tadvFlashcards"
 import { tadvExamParts } from "@/data/tadvRoadmap"
@@ -11,12 +14,14 @@ import { tadvBannerClass, tadvCardClass } from "./tadvStyles"
 
 export function TadvHomeView({
   lang,
+  t,
+  paidPriceLabel = t.tests.paidCta,
   authenticated,
   hasPaidAccess = false,
   xpInfo: xpInfoProp,
   streakCount = 0,
   streakDays = [],
-  completedStagesCount = 0,
+  completedStages = [],
   onOpenRoadmap,
   onOpenPart,
   onOpenTheory,
@@ -26,12 +31,13 @@ export function TadvHomeView({
 }: {
   lang: Language
   t: TadvCopy
+  paidPriceLabel?: string
   authenticated: boolean
   hasPaidAccess?: boolean
   xpInfo?: ReturnType<typeof computeTadvXp>
   streakCount?: number
   streakDays?: string[]
-  completedStagesCount?: number
+  completedStages?: string[]
   onOpenRoadmap: () => void
   onOpenPart: (partNumber: number) => void
   onOpenTheory?: () => void
@@ -39,6 +45,9 @@ export function TadvHomeView({
   onOpenPaidOrTests: () => void
   onPrimaryAction: () => void
 }) {
+  const completedParts = tadvExamParts.filter((part) =>
+    completedStages.includes(`stage-${part.partNumber + 1}`),
+  ).length
   const xpInfo =
     xpInfoProp ??
     computeTadvXp({
@@ -54,7 +63,7 @@ export function TadvHomeView({
       </h1>
 
       {/* ====================================================================
-          2. FEATURED HERO CARD + DESKTOP GROWTH SUMMARY
+          2. FEATURED HERO CARD + GROWTH SUMMARY
          ==================================================================== */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
         {/* Featured Roadmap Card */}
@@ -81,7 +90,9 @@ export function TadvHomeView({
 
           <div className="relative">
             <p className="text-[14px] font-bold text-white/90">
-              {`Part ${Math.min(6, completedStagesCount + 1)}/6`}
+              {lang === "vi"
+                ? `Đã hoàn thành ${completedParts}/${tadvExamParts.length} Part`
+                : `${completedParts}/${tadvExamParts.length} Parts completed`}
             </p>
             <div className="mt-2 grid grid-cols-6 gap-1.5" aria-hidden="true">
               {tadvExamParts.map((part, idx) => (
@@ -89,7 +100,7 @@ export function TadvHomeView({
                   key={part.partNumber}
                   className={cn(
                     "h-2 rounded-full",
-                    idx < completedStagesCount ? "bg-white" : "bg-white/25",
+                    idx < completedParts ? "bg-white" : "bg-white/25",
                   )}
                 />
               ))}
@@ -145,11 +156,10 @@ export function TadvHomeView({
         </h2>
 
         <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 md:gap-4">
-          {/* Card 1: Cây học tập — Mint (#DCF2E8) */}
           <button
             type="button"
             onClick={authenticated ? onOpenRoadmap : onPrimaryAction}
-            className={cn(tadvCardClass, "tadv-track-card group flex w-full items-center gap-3.5 p-3.5 text-left sm:gap-4 sm:p-4 lg:hidden")}
+            className={cn(tadvCardClass, "tadv-track-card group hidden w-full items-center gap-4 p-4 text-left md:col-span-2 md:flex lg:hidden")}
           >
             <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[14px] bg-emerald-50 dark:bg-emerald-500/10 sm:h-20 sm:w-20">
               <TadvPlant
@@ -173,7 +183,35 @@ export function TadvHomeView({
             </div>
           </button>
 
-          {/* Card 2: Lý thuyết trọng tâm — Butter (#FFF2CA) */}
+          <TadvSamplePreview lang={lang} />
+          <TadvScoreGuide lang={lang} />
+
+          <button
+            type="button"
+            onClick={onOpenSample}
+            className={cn(tadvCardClass, "tadv-track-card group flex w-full items-center gap-3.5 p-3.5 text-left sm:gap-4 sm:p-4")}
+          >
+            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[14px] bg-indigo-50 dark:bg-indigo-500/10 sm:h-20 sm:w-20">
+              <img
+                src={tadvImages.cardSample}
+                alt=""
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+            <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-[16px] font-black leading-snug tracking-[-0.02em] text-[#100F3E] sm:text-lg dark:text-white">
+                  {lang === "vi" ? "Làm thử đề thi mẫu của trường" : "Try the official sample exam"}
+                </p>
+                <p className="mt-0.5 text-[13px] font-semibold leading-5 text-slate-500 dark:text-slate-300">
+                  {lang === "vi" ? "Miễn phí · 50 câu · 60 phút" : "Free · 50 Qs · 60 mins"}
+                </p>
+              </div>
+              <ChevronRight className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#1CB0F6]" />
+            </div>
+          </button>
+
           <button
             type="button"
             onClick={onOpenTheory ?? onOpenRoadmap}
@@ -200,70 +238,14 @@ export function TadvHomeView({
             </div>
           </button>
 
-          {/* Card 3: Đề thi mẫu — Lilac (#EFEAFF) with transparent full-body mascot */}
-          <button
-            type="button"
-            onClick={onOpenSample}
-            className={cn(tadvCardClass, "tadv-track-card group flex w-full items-center gap-3.5 p-3.5 text-left sm:gap-4 sm:p-4")}
-          >
-            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[14px] bg-indigo-50 dark:bg-indigo-500/10 sm:h-20 sm:w-20">
-              <img
-                src={tadvImages.cardSample}
-                alt={lang === "vi" ? "Đề thi mẫu của trường" : "Official Sample Exam"}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
-            <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-[16px] font-black leading-snug tracking-[-0.02em] text-[#100F3E] sm:text-lg dark:text-white">
-                  {lang === "vi" ? "Đề thi mẫu của trường" : "Official Sample Exam"}
-                </p>
-                <p className="mt-0.5 text-[13px] font-semibold leading-5 text-slate-500 dark:text-slate-300">
-                  {lang === "vi" ? "Miễn phí · 50 câu · 60 phút" : "Free · 50 Qs · 60 mins"}
-                </p>
-              </div>
-              <ChevronRight className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#1CB0F6]" />
-            </div>
-          </button>
-
-          {/* Card 4: 8 Bộ đề — Peach (#FFE3D8) */}
-          <button
-            type="button"
-            onClick={onOpenPaidOrTests}
-            className={cn(tadvCardClass, "tadv-track-card group flex w-full items-center gap-3.5 p-3.5 text-left sm:gap-4 sm:p-4 md:col-span-2 lg:col-span-2")}
-          >
-            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[14px] bg-orange-50 dark:bg-orange-500/10 sm:h-20 sm:w-20">
-              <img
-                src={tadvImages.cardSets}
-                alt={lang === "vi" ? "8 Bộ đề chuẩn TADV" : "8 TADV Practice Sets"}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
-            <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-[11px] font-black uppercase tracking-[0.06em] text-[#129BDC] dark:text-sky-300">
-                  {hasPaidAccess
-                    ? lang === "vi"
-                      ? "Đã mở khóa trọn bộ"
-                      : "Full bundle unlocked"
-                    : lang === "vi"
-                      ? "Luyện đề thực chiến"
-                      : "Mock Exam Arena"}
-                </p>
-                <p className="mt-0.5 text-[16px] font-black leading-snug tracking-[-0.02em] text-[#100F3E] sm:text-lg dark:text-white">
-                  {lang === "vi" ? "8 Bộ đề chuẩn TADV" : "8 TADV Practice Sets"}
-                </p>
-                <p className="mt-0.5 text-[13px] font-semibold text-slate-500 dark:text-slate-300">
-                  {lang === "vi"
-                    ? "400 câu, giải thích chi tiết"
-                    : "400 questions, detailed explanations"}
-                </p>
-              </div>
-              <ChevronRight className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#1CB0F6]" />
-            </div>
-          </button>
+          <div className="md:col-span-2">
+            <TadvPracticeBundleCard
+              lang={lang}
+              hasPaidAccess={hasPaidAccess}
+              actionLabel={hasPaidAccess ? t.tests.paidOwnedCta : paidPriceLabel}
+              onOpenPaid={onOpenPaidOrTests}
+            />
+          </div>
         </div>
       </section>
 
@@ -276,15 +258,8 @@ export function TadvHomeView({
             id="tadv-parts-heading"
             className="text-[20px] leading-tight text-[#100F3E] dark:text-white sm:text-[22px]"
           >
-            {lang === "vi" ? "6 Part chuẩn đề thi" : "All 6 Exam Parts"}
+            {lang === "vi" ? "Lộ trình ôn tập theo từng Part" : "Study Roadmap by Part"}
           </h2>
-          <button
-            type="button"
-            onClick={onOpenRoadmap}
-            className="text-[13.5px] font-bold text-[#129BDC] transition hover:text-[#129BDC] dark:text-sky-300"
-          >
-            {lang === "vi" ? "Tất cả" : "View all"}
-          </button>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">

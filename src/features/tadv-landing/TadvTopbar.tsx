@@ -207,7 +207,7 @@ export function TadvTopbar({
               alt={t.brand}
               className="h-5 w-auto object-contain min-[375px]:h-6 sm:h-7"
             />
-            <span className="rounded-[8px] bg-[#1CB0F6] px-1.5 py-0.5 text-[9.5px] font-black tracking-wide text-white shadow-[0_2px_0_#189CD8] sm:text-[10px]">
+            <span className="rounded-[8px] bg-[#1CB0F6] px-1.5 py-0.5 text-[12px] font-black leading-tight tracking-wide text-white shadow-[0_2px_0_#189CD8] min-[375px]:text-[14px] sm:text-[16px]">
               {t.subdomainLabel}
             </span>
           </span>

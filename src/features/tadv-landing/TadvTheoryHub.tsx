@@ -241,8 +241,8 @@ export function TadvTheoryHub({
         </div>
       </section>
 
-      {/* Mobile & Tablet (<1024px) Collapsible TOC */}
-      <div className="lg:hidden">
+      {/* Tablet-only collapsible TOC */}
+      <div className="hidden md:block lg:hidden">
         <button
           type="button"
           onClick={() => setMobileTocOpen((v) => !v)}
@@ -294,8 +294,9 @@ export function TadvTheoryHub({
         </aside>
 
         {/* Right Editorial Theory Reader */}
-        <article className={cn(tadvCardClass, "min-w-0 p-5 sm:p-7 lg:p-9")}>
-          {/* Article Top Meta */}
+        <div className="min-w-0 space-y-5">
+          <article className={cn(tadvCardClass, "p-5 sm:p-7 lg:p-9")}>
+              {/* Article Top Meta */}
               <div className="flex items-center justify-end border-b border-slate-100 pb-4 dark:border-white/10">
                 <button
                   type="button"
@@ -930,43 +931,7 @@ export function TadvTheoryHub({
                 </section>
               ) : null}
 
-              {/* Action Footer: Apply to Roadmap / Mock Tests + Prev/Next */}
-              <footer className="mt-9 space-y-5 border-t border-slate-100 pt-6 dark:border-white/10">
-                <div className={cn(tadvBannerClass, "flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5")}>
-                  <div className="flex items-start gap-3">
-                    <Target className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-                    <div>
-                      <p className="text-[14px] font-extrabold">
-                        {lang === "vi"
-                          ? "Vừa học lý thuyết xong — áp dụng ngay vào bài tập!"
-                          : "Apply this theory right away!"}
-                      </p>
-                      <p className="mt-0.5 text-[12.5px] text-white/90">
-                        {lang === "vi"
-                          ? "Luyện từng chặng trong Lộ trình hoặc bấm giờ thử sức với 1 Đề mẫu + 8 Bộ đề."
-                          : "Practice stage-by-stage in Roadmap or test yourself with 1 Sample + 8 Mock sets."}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={onOpenRoadmap}
-                      className="lp-btn lp-btn--secondary lp-btn--sm"
-                    >
-                      <span>{lang === "vi" ? "Vào Lộ trình" : "Open Roadmap"}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={onOpenTests}
-                      className="lp-btn lp-btn--sm bg-white/15 text-white transition hover:bg-white/25"
-                    >
-                      <span>{lang === "vi" ? "Luyện tập" : "Practice"}</span>
-                    </button>
-                  </div>
-                </div>
-
+              <footer className="mt-9 border-t border-slate-100 pt-6 dark:border-white/10">
                 {/* Prev / Next Topic Navigation */}
                 <div className="flex items-center justify-between gap-3">
                   {prevTopic ? (
@@ -994,7 +959,43 @@ export function TadvTheoryHub({
                   ) : null}
                 </div>
               </footer>
-        </article>
+          </article>
+
+          <div className={cn(tadvBannerClass, "flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5")}>
+            <div className="flex items-start gap-3">
+              <Target className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+              <div>
+                <p className="text-[14px] font-extrabold">
+                  {lang === "vi"
+                    ? "Vừa học lý thuyết xong — áp dụng ngay vào bài tập!"
+                    : "Apply this theory right away!"}
+                </p>
+                <p className="mt-0.5 text-[12.5px] text-white/90">
+                  {lang === "vi"
+                    ? "Luyện từng chặng trong Lộ trình hoặc bấm giờ thử sức với 1 Đề mẫu + 8 Bộ đề."
+                    : "Practice stage-by-stage in Roadmap or test yourself with 1 Sample + 8 Mock sets."}
+                </p>
+              </div>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={onOpenRoadmap}
+                className="lp-btn lp-btn--secondary lp-btn--sm"
+              >
+                <span>{lang === "vi" ? "Vào Lộ trình" : "Open Roadmap"}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={onOpenTests}
+                className="lp-btn lp-btn--sm bg-white/15 text-white transition hover:bg-white/25"
+              >
+                <span>{lang === "vi" ? "Luyện tập" : "Practice"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )

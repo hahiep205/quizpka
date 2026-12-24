@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import {
   AlertCircle,
   ArrowRight,
@@ -12,7 +12,6 @@ import {
   ListFilter,
   Play,
   RotateCcw,
-  Sparkles,
   Target,
   TrendingDown,
   TrendingUp,
@@ -166,8 +165,9 @@ export function TadvHistoryView({
      ======================================================================== */
   if (items.length === 0) {
     return (
-      <div className="dashboard-reveal mx-auto max-w-[600px]">
-        <div className={cn(tadvCardClass, "p-6 text-center sm:p-9")}>
+      <div className="dashboard-reveal space-y-5">
+        <ScoreTrendLineChart items={recentTrend} lang={lang} />
+        <div className={cn(tadvCardClass, "mx-auto max-w-[600px] p-6 text-center sm:p-9")}>
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[12px] bg-[#EBF7FF] text-[#1CB0F6] dark:bg-sky-500/15">
             <History className="h-8 w-8" aria-hidden="true" />
           </div>
@@ -275,7 +275,7 @@ export function TadvHistoryView({
                 <span>{lang === "vi" ? "Ổn định so với lần trước" : "Steady vs last"}</span>
               )
             ) : (
-              <span>{lang === "vi" ? "Mục tiêu chuẩn ≥ 8.0/10" : "Target ≥ 8.0/10"}</span>
+              <span>{lang === "vi" ? "Cần ít nhất 3 điểm để qua môn này" : "You need at least 3 points to pass this course"}</span>
             )}
             </>
           }
@@ -304,10 +304,7 @@ export function TadvHistoryView({
         />
       </section>
 
-      {/* 2. Score Trend Smooth Line Chart (Shown when >= 2 attempts) */}
-      {recentTrend.length >= 2 ? (
-        <ScoreTrendLineChart items={recentTrend} lang={lang} />
-      ) : null}
+      <ScoreTrendLineChart items={recentTrend} lang={lang} />
 
       {/* 4. Refined Filter & Sort Bar */}
       <div className={"flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"}>
@@ -571,10 +568,21 @@ function ScoreTrendLineChart({
 }) {
   const [activeIdx, setActiveIdx] = useState<number | null>(null)
 
-  const width = 560
-  const height = 186
-  const padLeft = 34
-  const padRight = 22
+  const chartRef = useRef<HTMLDivElement>(null)
+  const [width, setWidth] = useState(320)
+  useEffect(() => {
+    const chart = chartRef.current
+    if (!chart || typeof ResizeObserver === "undefined") return
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width) setWidth(Math.round(entry.contentRect.width))
+    })
+    observer.observe(chart)
+    return () => observer.disconnect()
+  }, [])
+
+  const height = width < 480 ? 180 : 216
+  const padLeft = 28
+  const padRight = 16
   const padTop = 26
   const padBottom = 28
   const plotW = width - padLeft - padRight
@@ -601,60 +609,43 @@ function ScoreTrendLineChart({
       ? `${linePath} L ${points[points.length - 1].x} ${baselineY} L ${points[0].x} ${baselineY} Z`
       : ""
 
-  const goalY = toY(8)
-  const activePoint = activeIdx !== null ? points[activeIdx] ?? null : null
+  const goalY = toY(3)
+  const activePoint = points[activeIdx ?? points.length - 1] ?? points[points.length - 1]
+  const vi = lang === "vi"
 
   return (
-    <section className={cn(tadvCardClass, "p-4 sm:p-5")}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-[#1CB0F6]" aria-hidden="true" />
-          <h2 className="text-[15px] text-[#100F3E] dark:text-white">
-            {lang === "vi"
-              ? `Xu hướng ${items.length} lần làm gần nhất`
-              : `Last ${items.length} Attempts Trend`}
-          </h2>
+    <section className={cn(tadvCardClass, "min-w-0 p-3.5 sm:p-5")}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <span className="rounded-xl bg-sky-50 p-2 text-sky-600 dark:bg-sky-400/10 dark:text-sky-300">
+            <TrendingUp className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div>
+            <h2 className="text-base font-black leading-tight text-[#100F3E] dark:text-white">
+              {vi ? "Xu hướng điểm số" : "Score trend"}
+            </h2>
+            <p className="mt-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              {items.length} {vi ? (items.length ? "lần làm gần nhất" : "lượt làm bài") : items.length === 1 ? "attempt" : "attempts"}
+            </p>
+          </div>
         </div>
-
-        <div className="flex items-center gap-3 text-[11px] font-bold text-slate-500 dark:text-slate-400">
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            ≥ 8.0
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#1CB0F6]" />
-            6.5–7.9
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-amber-400" />
-            {"< 6.5"}
-          </span>
-        </div>
+        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+          <span className="w-5 border-t-2 border-dashed border-emerald-500" />
+          {vi ? "Qua môn" : "Pass"} ≥ 3.0
+        </span>
       </div>
 
-      {/* Selected/Hovered Point Detail Strip */}
-      {activePoint ? (
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-[12px] bg-[#F6F7FB] px-3 py-2 text-[12px] dark:bg-white/5">
-          <span className="min-w-0 truncate font-bold text-[#100F3E] dark:text-white">
-            #{activePoint.idx + 1} · {activePoint.entry.title}
-          </span>
-          <span className="shrink-0 font-extrabold text-[#129BDC] tabular-nums dark:text-sky-300">
-            {activePoint.entry.score.toFixed(1)}/10 ({activePoint.entry.accuracy}%)
-          </span>
-        </div>
-      ) : null}
-
-      <div className="mt-3 w-full">
+      <div ref={chartRef} className="mt-2 w-full">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          role="img"
+          role="group"
           aria-label={
             lang === "vi"
               ? `Biểu đồ đường điểm số ${items.length} lần làm gần nhất`
               : `Score line chart for last ${items.length} attempts`
           }
-          className="h-[176px] w-full overflow-visible sm:h-[200px]"
-          onMouseLeave={() => setActiveIdx(null)}
+          height={height}
+          className="block w-full overflow-visible"
         >
           <defs>
             <linearGradient id="tadv-line-area-grad" x1="0" y1="0" x2="0" y2="1">
@@ -681,7 +672,7 @@ function ScoreTrendLineChart({
                   x={padLeft - 8}
                   y={y + 3.5}
                   textAnchor="end"
-                  className="fill-slate-400 text-[10px] font-bold tabular-nums"
+                  className="fill-slate-400 text-[11px] font-bold tabular-nums"
                 >
                   {tick}
                 </text>
@@ -689,7 +680,7 @@ function ScoreTrendLineChart({
             )
           })}
 
-          {/* Goal 8.0 Dashed Line */}
+          {/* Passing score */}
           <line
             x1={padLeft}
             y1={goalY}
@@ -700,15 +691,6 @@ function ScoreTrendLineChart({
             strokeWidth="1.25"
             strokeDasharray="5 5"
           />
-          <text
-            x={width - padRight}
-            y={goalY - 5}
-            textAnchor="end"
-            className="fill-emerald-600 text-[9.5px] font-extrabold dark:fill-emerald-400"
-          >
-            {lang === "vi" ? "Mục tiêu 8.0" : "Goal 8.0"}
-          </text>
-
           {/* Soft Area Gradient Under Curve */}
           {areaPath ? <path d={areaPath} fill="url(#tadv-line-area-grad)" /> : null}
 
@@ -724,23 +706,36 @@ function ScoreTrendLineChart({
 
           {/* Interactive Data Points + Score Labels + X-axis (#1..#N) */}
           {points.map((pt) => {
-            const isSelected = activeIdx === pt.idx
+            const isSelected = activePoint.idx === pt.idx
             const dotColor = getDotHex(pt.entry.score)
-            const labelY = pt.y < padTop + 18 ? pt.y + 18 : pt.y - 11
+            const labelY = Math.abs(pt.y - 14 - goalY) < 9 ? pt.y + 21 : pt.y - 12
 
             return (
               <g
                 key={pt.entry.id}
                 className="cursor-pointer"
-                onMouseEnter={() => setActiveIdx(pt.idx)}
-                onClick={() => setActiveIdx((cur) => (cur === pt.idx ? null : pt.idx))}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isSelected}
+                aria-label={`#${pt.idx + 1} · ${pt.entry.title} · ${pt.entry.score.toFixed(1)}/10`}
+                onFocus={() => setActiveIdx(pt.idx)}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse") setActiveIdx(pt.idx)
+                }}
+                onClick={() => setActiveIdx(pt.idx)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault()
+                    setActiveIdx(pt.idx)
+                  }
+                }}
               >
                 <title>
                   {`${pt.entry.title} — ${pt.entry.score.toFixed(1)}/10 (${pt.entry.accuracy}%)`}
                 </title>
 
                 {/* Invisible larger hit target for easy touch on mobile */}
-                <circle cx={pt.x} cy={pt.y} r={16} fill="transparent" />
+                <rect x={pt.x - Math.min(22, plotW / 2 / Math.max(1, points.length - 1))} y={0} width={Math.min(44, plotW / Math.max(1, points.length - 1))} height={height} fill="transparent" />
 
                 {/* Active halo */}
                 {isSelected ? (
@@ -762,7 +757,7 @@ function ScoreTrendLineChart({
                   x={pt.x}
                   y={labelY}
                   textAnchor="middle"
-                  className="fill-[#100F3E] text-[10.5px] font-extrabold tabular-nums dark:fill-slate-200"
+                  className="fill-[#100F3E] text-[12px] font-extrabold tabular-nums dark:fill-slate-200"
                 >
                   {pt.entry.score.toFixed(1)}
                 </text>
@@ -784,6 +779,29 @@ function ScoreTrendLineChart({
           })}
         </svg>
       </div>
+      {activePoint ? (
+        <div className="mt-3 flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-2.5 dark:bg-white/5">
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold text-sky-700 dark:text-sky-300">
+              {vi ? "Lần làm" : "Attempt"} #{activePoint.idx + 1}
+              {activePoint.idx === points.length - 1 && (vi ? " · Mới nhất" : " · Latest")}
+            </p>
+            <p className="mt-0.5 line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-[#100F3E] sm:min-h-0 sm:line-clamp-1 dark:text-white">
+              {activePoint.entry.title}
+            </p>
+          </div>
+          <div className="shrink-0 text-right tabular-nums">
+            <p className="text-lg font-black text-[#100F3E] dark:text-white">
+              {activePoint.entry.score.toFixed(1)}<span className="text-xs text-slate-500 dark:text-slate-400">/10</span>
+            </p>
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{activePoint.entry.accuracy}%</p>
+          </div>
+        </div>
+      ) : (
+        <p className="rounded-xl bg-slate-50 p-3 text-center text-sm font-semibold text-slate-600 dark:bg-white/5 dark:text-slate-300">
+          {vi ? "Điểm sẽ xuất hiện sau lần làm bài đầu tiên." : "Your score will appear after your first attempt."}
+        </p>
+      )}
     </section>
   )
 }

@@ -39,7 +39,7 @@ export function ContactModal({ open, type, onClose, lang = "vi" }: ContactModalP
   }
 
   return (
-    <Dialog open={open} onClose={onClose} title={heading} closeLabel={t.closeModal} panelClassName={cn("max-w-[520px] rounded-[16px] border-2 border-[#E5E5E5] bg-white shadow-[var(--shadow-3)] dark:border-white/10 dark:bg-slate-900", modalFrameClass)}>
+    <Dialog open={open} onClose={onClose} title={heading} closeLabel={t.closeModal} panelClassName={cn("max-w-[520px] rounded-[16px] border-2 border-[#E5E5E5] bg-white shadow-[var(--shadow-3)] dark:border-white/10 dark:bg-slate-900", modalFrameClass, "lp-modal-frame--auto")}>
         <div className={modalHeaderClass}>
           <h2 className="lp-modal-title text-[17px]">
             {heading}
@@ -49,8 +49,8 @@ export function ContactModal({ open, type, onClose, lang = "vi" }: ContactModalP
           </button>
         </div>
 
-        <div className={cn(modalBodyClass, "!overflow-hidden bg-[#F6F7FB] p-3 dark:bg-slate-900 sm:p-3.5")}>
-          <div className="h-full overflow-hidden rounded-[12px] border-2 border-[#E5E5E5] bg-white shadow-[0_2px_0_#DCDCDC] dark:border-white/10 dark:bg-slate-900">
+        <div className={cn(modalBodyClass, "bg-[#F6F7FB] p-3 dark:bg-slate-900 sm:p-3.5")}>
+          <div className="rounded-[12px] border-2 border-[#E5E5E5] bg-white shadow-[0_2px_0_#DCDCDC] dark:border-white/10 dark:bg-slate-900">
             {type === "Report" || type === "Contribute" || type === "Support" ? (
               <div className="space-y-4 p-4 sm:p-5">
                 {type === "Report" ? (
