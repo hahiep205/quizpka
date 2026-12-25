@@ -21,6 +21,8 @@ export type TadvRoadmapStage = {
   traps: TadvStageTrap[]
   mnemonic: LocalizedText
   keyTopics: LocalizedText[]
+  /** Các bài Lý thuyết nên học trước khi làm Part này, xếp theo thứ tự ưu tiên */
+  studyFirst?: string[]
   practiceTarget: "sample" | "paid"
   practiceHint: LocalizedText
 }
@@ -63,8 +65,8 @@ export const tadvExamParts: TadvExamPartMeta[] = [
     optionsCount: "A / B / C",
     minutes: "6–7'",
     description: {
-      en: "5 short conversations, each played twice. Meeting time, day, transport, food and a present.",
-      vi: "5 đoạn hội thoại ngắn, mỗi đoạn nghe 2 lần. Đề mẫu hỏi giờ hẹn, ngày hẹn, phương tiện, món ăn và món quà.",
+      en: "5 short conversations, each played twice. Objects, places, people, food, reasons and times.",
+      vi: "5 đoạn hội thoại ngắn, mỗi đoạn nghe 2 lần. Hay hỏi đồ vật, nơi chốn, người, món ăn, lý do, giờ giấc.",
     },
   },
   {
@@ -76,8 +78,8 @@ export const tadvExamParts: TadvExamPartMeta[] = [
     optionsCount: "A / B / C",
     minutes: "7–8'",
     description: {
-      en: "Two friends talk about a computer game. Questions follow the audio: where, why, who, how long, favourite.",
-      vi: "Hai người bạn nói về một trò chơi máy tính. Câu hỏi đi theo thứ tự băng: từ đâu, vì sao, với ai, bao lâu, thích gì nhất.",
+      en: "One longer conversation. Mostly opinions and favourites, then details and numbers.",
+      vi: "Một cuộc nói chuyện dài hơn. Hỏi nhiều nhất về ý kiến và điều thích nhất, sau đó là chi tiết và con số.",
     },
   },
   {
@@ -89,8 +91,8 @@ export const tadvExamParts: TadvExamPartMeta[] = [
     optionsCount: "A / B / C / D",
     minutes: "12–15'",
     description: {
-      en: "15 grammar points: tenses, conditionals, passive, reported speech, comparison, mustn't, many/much, between, used to, anywhere.",
-      vi: "15 điểm ngữ pháp: các thì, câu điều kiện, bị động, tường thuật, so sánh, mustn't, many/much, between, used to, anywhere.",
+      en: "Tenses, conditionals, passive, comparison, mustn't, used to, quantity words, adjective + preposition.",
+      vi: "Các thì, câu điều kiện, bị động, so sánh, mustn't, used to, từ chỉ lượng, tính từ + giới từ.",
     },
   },
   {
@@ -102,8 +104,8 @@ export const tadvExamParts: TadvExamPartMeta[] = [
     optionsCount: "A / B / C / D",
     minutes: "12–15'",
     description: {
-      en: "Four very different words per question. One clue word in the sentence points to the answer.",
-      vi: "Mỗi câu có 4 từ khác hẳn nghĩa nhau. Dựa vào một từ gợi ý trong câu để chọn đúng.",
+      en: "Four very different words per question: people, travel, weather, places, adjectives, sport, work.",
+      vi: "Mỗi câu có 4 từ khác hẳn nghĩa nhau, theo chủ đề: người, đi lại, thời tiết, địa điểm, tính từ, thể thao, công việc.",
     },
   },
   {
@@ -115,21 +117,21 @@ export const tadvExamParts: TadvExamPartMeta[] = [
     optionsCount: "A / B / C",
     minutes: "6–7'",
     description: {
-      en: "A message, a shop notice, a postcard, a food label and a library notice: choose the same meaning.",
-      vi: "Tin nhắn, thông báo cửa hàng, bưu thiếp, nhãn đồ ăn, thông báo thư viện: chọn câu có cùng nghĩa.",
+      en: "About half signs and notices, half personal messages. Choose the same meaning.",
+      vi: "Khoảng một nửa là biển báo, một nửa là tin nhắn cá nhân. Chọn câu có cùng nghĩa.",
     },
   },
   {
     partNumber: 6,
-    name: { en: "Part 6: Reading Passage", vi: "Part 6: Đọc hiểu bài blog" },
+    name: { en: "Part 6: Reading Passage", vi: "Part 6: Đọc hiểu một bài ngắn" },
     skill: "reading",
     questionCount: 5,
     questionRange: "46–50",
     optionsCount: "A / B / C",
     minutes: "8–10'",
     description: {
-      en: "One blog post: reasons, details, who tells whom and the best title.",
-      vi: "Một bài blog 4 đoạn: hỏi vì sao, chi tiết, ai kể cho ai và tiêu đề phù hợp.",
+      en: "One short text. Mostly details and reasons, sometimes the title or purpose.",
+      vi: "Một bài ngắn. Hỏi nhiều nhất về chi tiết và lý do, đôi khi hỏi tiêu đề hoặc mục đích.",
     },
   },
 ]
@@ -195,6 +197,10 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
       { en: "60-minute pacing", vi: "Chia mốc 60 phút" },
       { en: "Elimination habit", vi: "Thói quen loại trừ nhanh" },
     ],
+    studyFirst: [
+      "gioi-thieu-chung",
+      "lo-trinh-tu-on-thi",
+    ],
     practiceTarget: "sample",
     practiceHint: {
       en: "Start with the Free School Sample Exam (50 questions)",
@@ -210,8 +216,8 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
       vi: "Part 1: Nghe hội thoại ngắn (Câu 1–5)",
     },
     subtitle: {
-      en: "Meeting time, day, transport, food, present: 5 small facts, 5 points.",
-      vi: "Giờ hẹn, ngày hẹn, phương tiện, món ăn, món quà: 5 chi tiết nhỏ, 5 điểm.",
+      en: "Objects, places, people, food, reasons, times: one small fact each.",
+      vi: "Đồ vật, nơi chốn, người, món ăn, lý do, giờ giấc: mỗi đoạn hỏi một chi tiết nhỏ.",
     },
     skill: "listening",
     questionRange: { en: "Questions 1–5 (5 pts)", vi: "Câu 1–5 (5 câu)" },
@@ -230,16 +236,16 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
     },
     steps: [
       {
-        en: "Step 1: Before the audio, read the question word (What time, When, How, What, Which) and say A, B, C in your head.",
-        vi: "Bước 1: Trước khi băng chạy, đọc từ để hỏi (What time, When, How, What, Which) và đọc thầm 3 đáp án.",
+        en: "Step 1: Use the 20 seconds or so before the audio to read the question word (What time, When, How, What, Which) and say A, B, C in your head.",
+        vi: "Bước 1: Dùng khoảng 20 giây trước khi băng chạy để đọc từ để hỏi (What time, When, How, What, Which) và 3 đáp án.",
       },
       {
         en: "Step 2: First listening: next to each choice, note who it belongs to and whether it is accepted or refused.",
         vi: "Bước 2: Nghe lần 1: cạnh mỗi đáp án ghi nhanh dấu ✗ nếu bị từ chối, dấu ✓ nếu được đồng ý.",
       },
       {
-        en: "Step 3: Second listening: check only the last agreement (OK, great, sounds good) and choose.",
-        vi: "Bước 3: Nghe lần 2: chỉ kiểm tra câu đồng ý cuối (OK, great, sounds good) rồi chọn.",
+        en: "Step 3: Second listening: check any change of mind and the last agreement (OK, great, sounds good), then choose. Don't translate every word.",
+        vi: "Bước 3: Nghe lần 2: kiểm tra chỗ đổi ý và câu đồng ý cuối (OK, great, sounds good) rồi chọn. Đừng dịch từng từ.",
       },
     ],
     traps: [
@@ -261,9 +267,15 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
       vi: "“Nhắc cả ba, chốt chỉ một”",
     },
     keyTopics: [
-      { en: "Times and days", vi: "Giờ và ngày trong tuần" },
+      { en: "Objects, places and people come up most", vi: "Hỏi nhiều nhất: đồ vật, nơi chốn, người" },
       { en: "Agreeing and refusing", vi: "Câu đồng ý và câu từ chối" },
-      { en: "Wanted vs. really had", vi: "Muốn có và thật sự có" },
+      { en: "Now vs. before", vi: "Bây giờ và trước đây" },
+    ],
+    studyFirst: [
+      "part-1-listening",
+      "so-gio-ngay",
+      "gioi-tu-noi-chon",
+      "ky-thuat-paraphrase",
     ],
     practiceTarget: "sample",
     practiceHint: {
@@ -280,8 +292,8 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
       vi: "Part 2: Nghe hội thoại dài (Câu 6–10)",
     },
     subtitle: {
-      en: "One talk about a computer game, 5 questions in the same order as the talk.",
-      vi: "Một đoạn nói chuyện về trò chơi máy tính, 5 câu hỏi đi đúng thứ tự trong băng.",
+      en: "One conversation, 5 questions in the same order as the talk.",
+      vi: "Một cuộc nói chuyện, 5 câu hỏi đi đúng thứ tự trong băng.",
     },
     skill: "listening",
     questionRange: { en: "Questions 6–10 (5 pts)", vi: "Câu 6–10 (5 câu)" },
@@ -291,26 +303,17 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
       vi: "Nhận ra cùng một ý khi nó được nói bằng từ khác.",
     },
     whatItTests: {
-      en: "One conversation between two friends, played twice. Questions ask where, why, who, how long and which one is best.",
-      vi: "Một cuộc nói chuyện giữa hai người bạn, nghe 2 lần. Hỏi: từ đâu, vì sao, với ai, bao lâu, thích gì nhất.",
+      en: "One conversation, played twice. Most questions ask for an opinion or favourite, then details and numbers.",
+      vi: "Một cuộc nói chuyện, nghe 2 lần. Hỏi nhiều nhất về ý kiến và điều thích nhất, sau đó là chi tiết và con số.",
     },
     example: {
       en: "“It's my favourite game because it isn't easy.” → Charlotte likes it because it's hard.",
       vi: "“Trò này không dễ” → Charlotte thích trò chơi vì nó khó (B. it's hard).",
     },
     steps: [
-      {
-        en: "Step 1: Read all 5 questions first. They tell you the story: where → why → who → how long → favourite.",
-        vi: "Bước 1: Đọc trước cả 5 câu hỏi. Chúng cho bạn biết băng sẽ nói gì: từ đâu → vì sao → với ai → bao lâu → thích nhất.",
-      },
-      {
-        en: "Step 2: While listening, keep a finger on the current question and look at the next one.",
-        vi: "Bước 2: Khi nghe, đặt bút ở câu đang làm và liếc sẵn câu kế tiếp. Lỡ câu nào thì bỏ qua ngay.",
-      },
-      {
-        en: "Step 3: On the second listening, fill the gaps and check “not”, “but”, “most” and “least”.",
-        vi: "Bước 3: Nghe lần 2 để điền câu còn thiếu, chú ý not (không), but (nhưng), most (nhất), least (ít nhất).",
-      },
+      { en: "Step 1: Use the 20 seconds or so before the audio to read all 5 questions, noting question words and names.", vi: "Bước 1: Dùng khoảng 20 giây trước khi băng chạy để đọc cả 5 câu hỏi, chú ý từ để hỏi và tên người." },
+      { en: "Step 2: While listening, answer the current question and look at the next one. Missed one? Move on.", vi: "Bước 2: Khi nghe, làm câu hiện tại và liếc sẵn câu kế tiếp. Lỡ câu nào thì bỏ qua ngay." },
+      { en: "Step 3: On the second listening, fill the gaps and check “not”, “but”, “most” and “least”.", vi: "Bước 3: Nghe lần 2 để điền câu còn thiếu, chú ý not (không), but (nhưng), most (nhất), least (ít nhất)." },
     ],
     traps: [
       {
@@ -331,9 +334,14 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
       vi: "“Đáp án đúng: cùng ý, khác từ”",
     },
     keyTopics: [
+      { en: "Opinions and favourites come up most", vi: "Hỏi nhiều nhất: ý kiến và điều thích nhất" },
       { en: "Same idea, other words", vi: "Nói lại bằng từ khác (isn't easy = hard)" },
-      { en: "quarter, half, hour", vi: "Thời lượng: quarter, half, hour" },
-      { en: "most vs. least", vi: "Thích nhất (most) và ít thích nhất (least)" },
+      { en: "Numbers, prices and the final decision", vi: "Con số, giá tiền và quyết định cuối" },
+    ],
+    studyFirst: [
+      "part-2-listening",
+      "ky-thuat-paraphrase",
+      "so-gio-ngay",
     ],
     practiceTarget: "sample",
     practiceHint: {
@@ -346,12 +354,12 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
     stageNumber: 4,
     partBadge: { en: "Stage 4 • Part 3", vi: "Chặng 4 • Part 3" },
     title: {
-      en: "Part 3: 15 Grammar Points (Questions 11–25)",
-      vi: "Part 3: 15 điểm ngữ pháp (Câu 11–25)",
+      en: "Part 3: Core Grammar (Questions 11–25)",
+      vi: "Part 3: Ngữ pháp trọng tâm (Câu 11–25)",
     },
     subtitle: {
-      en: "Each question tests exactly one point. Learn them one by one.",
-      vi: "Mỗi câu kiểm tra đúng một điểm. Học từng điểm một, không cần học hết ngữ pháp tiếng Anh.",
+      en: "Each question tests exactly one point, and the same points come back again and again.",
+      vi: "Mỗi câu kiểm tra đúng một điểm, và các điểm này lặp lại từ đề này sang đề khác.",
     },
     skill: "grammar",
     questionRange: { en: "Questions 11–25 (15 pts)", vi: "Câu 11–25 (15 câu)" },
@@ -361,8 +369,8 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
       vi: "Tìm được từ dấu hiệu trong câu và ghép với đúng dạng ngữ pháp.",
     },
     whatItTests: {
-      en: "15 gap-fill sentences with 4 choices: 5 tenses, 2 conditionals, passive, reported speech, comparison, mustn't, many/much, between, used to, anywhere.",
-      vi: "15 câu điền chỗ trống, 4 đáp án: 5 câu về thì, 2 câu điều kiện, bị động, tường thuật, so sánh, mustn't, many/much, between, used to, anywhere.",
+      en: "15 gap-fill sentences with 4 choices. The usual set: tenses, 2 conditionals, passive, comparison, mustn't, used to, quantity words, prepositions.",
+      vi: "15 câu điền chỗ trống, 4 đáp án. Hay gặp: các thì, 2 câu điều kiện, bị động, so sánh, mustn't, used to, từ chỉ lượng, giới từ.",
     },
     example: {
       en: "“If I ___ more free time, I would learn…” → “would” → had",
@@ -396,8 +404,8 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
         fix: { en: "mustn't = forbidden. don't have to = not necessary (Question 12).", vi: "mustn't = cấm. don't have to = không cần (câu 12)." },
       },
       {
-        trap: { en: "Using two negatives: couldn't … nowhere.", vi: "Dùng hai lần phủ định: couldn't … nowhere." },
-        fix: { en: "One “not” is enough: couldn't … anywhere (Question 25).", vi: "Một chữ not là đủ: couldn't … anywhere (câu 25)." },
+        trap: { en: "Translating the preposition from Vietnamese: good in, different with.", vi: "Dịch giới từ từ tiếng Việt: good in, different with." },
+        fix: { en: "Learn the whole phrase: good at, different from.", vi: "Học cả cụm: good at, different from." },
       },
     ],
     mnemonic: {
@@ -405,9 +413,25 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
       vi: "“Tìm dấu hiệu trước, chọn dạng sau”",
     },
     keyTopics: [
-      { en: "5 tense questions (11, 14, 16, 17, 19)", vi: "5 câu về thì (11, 14, 16, 17, 19)" },
-      { en: "Conditionals, passive, reported speech (18, 20, 21, 22)", vi: "Điều kiện, bị động, tường thuật (18, 20, 21, 22)" },
-      { en: "6 single points (12, 13, 15, 23, 24, 25)", vi: "6 điểm lẻ dễ lấy điểm (12, 13, 15, 23, 24, 25)" },
+      { en: "Tenses: about a quarter of Part 3", vi: "Các thì: khoảng một phần tư Part 3" },
+      { en: "Conditionals and modals", vi: "Câu điều kiện và mustn't, might, have to" },
+      { en: "Adjective + preposition", vi: "Tính từ + giới từ" },
+    ],
+    studyFirst: [
+      "cau-truc-cau",
+      "dong-tu-bat-quy-tac",
+      "he-thong-thi",
+      "thi-hoan-thanh",
+      "dong-tu-khuyet-thieu",
+      "cau-dieu-kien",
+      "tinh-tu-gioi-tu",
+      "will-going-to",
+      "so-sanh",
+      "cau-bi-dong",
+      "used-to",
+      "luong-tu",
+      "gioi-tu-noi-chon",
+      "cau-tuong-thuat",
     ],
     practiceTarget: "sample",
     practiceHint: {
@@ -431,12 +455,12 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
     questionRange: { en: "Questions 26–40 (15 pts)", vi: "Câu 26–40 (15 câu)" },
     recommendedMinutes: { en: "12–15 minutes", vi: "12–15 phút" },
     goal: {
-      en: "Know the 15 answer words and guess the others from the clue.",
-      vi: "Thuộc 15 từ đáp án của đề mẫu và biết đoán từ lạ nhờ từ gợi ý.",
+      en: "Know the core words of 7 topics and guess the others from the clue.",
+      vi: "Thuộc các từ chính của 7 chủ đề và biết đoán từ lạ nhờ từ gợi ý.",
     },
     whatItTests: {
-      en: "15 gap-fill sentences with 4 choices about daily life, travel, animals, art, accidents and crime.",
-      vi: "15 câu điền từ, 4 đáp án, về đời sống, đi lại, động vật, nghệ thuật, tai nạn và tội phạm.",
+      en: "15 gap-fill sentences with 4 choices about people, travel, weather, places, adjectives, health and work.",
+      vi: "15 câu điền từ, 4 đáp án, thuộc 7 chủ đề: người, đi lại, thời tiết và thói quen, tính từ, địa điểm, sức khỏe, công việc.",
     },
     example: {
       en: "“My brother watches ____ on TV because he likes strong sports.” → sports → wrestling",
@@ -452,8 +476,8 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
         vi: "Bước 2: Gạch chân từ gợi ý (sports, plane, whales, police…).",
       },
       {
-        en: "Step 3: Cross out words from another topic or of the wrong type, then choose.",
-        vi: "Bước 3: Gạch những từ khác chủ đề hoặc sai loại từ, rồi chọn từ còn lại.",
+        en: "Step 3: Cross out words from another topic or of the wrong type. Reread the sentence to check the word fits the words next to it.",
+        vi: "Bước 3: Gạch những từ khác chủ đề hoặc sai loại từ. Đọc lại cả câu xem từ còn lại có đi được với từ bên cạnh không.",
       },
     ],
     traps: [
@@ -475,9 +499,19 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
       vi: "“Tìm từ gợi ý trước, tìm đáp án sau”",
     },
     keyTopics: [
-      { en: "15 answer words", vi: "15 từ đáp án của đề mẫu" },
-      { en: "Person, thing, action or description", vi: "Chỗ trống cần người, vật, hành động hay từ miêu tả" },
+      { en: "People and travel come up most", vi: "Nhiều nhất: người và quan hệ, đi lại" },
+      { en: "Learn phrases, not single words", vi: "Học theo cụm: get on well, run errands" },
       { en: "Crossing out other topics", vi: "Gạch bỏ từ khác chủ đề" },
+    ],
+    studyFirst: [
+      "tu-loai",
+      "tu-vung-con-nguoi",
+      "tu-vung-di-lai",
+      "tu-vung-thoi-tiet",
+      "tu-vung-tinh-tu",
+      "tu-vung-dia-diem",
+      "tu-vung-suc-khoe",
+      "tu-vung-cong-viec",
     ],
     practiceTarget: "sample",
     practiceHint: {
@@ -494,8 +528,8 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
       vi: "Part 5: Thông báo & tin nhắn ngắn (Câu 41–45)",
     },
     subtitle: {
-      en: "A message, a shop notice, a postcard, a food label and a library notice.",
-      vi: "Một tin nhắn, một thông báo cửa hàng, một bưu thiếp, một nhãn đồ ăn, một thông báo thư viện.",
+      en: "About half signs and notices, half personal messages.",
+      vi: "Khoảng một nửa là biển báo, thông báo; một nửa là tin nhắn cá nhân.",
     },
     skill: "reading",
     questionRange: { en: "Questions 41–45 (5 pts)", vi: "Câu 41–45 (5 câu)" },
@@ -518,8 +552,8 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
         vi: "Bước 1: Xem ai viết và viết cho ai (Tony viết cho Elsa, cửa hàng viết cho khách).",
       },
       {
-        en: "Step 2: What do they want, forbid or change? Circle not, un-, if and all dates.",
-        vi: "Bước 2: Họ muốn gì, cấm gì, thay đổi gì? Khoanh các chữ not, un-, if và mọi mốc thời gian.",
+        en: "Step 2: What do they want, forbid or change, and on what condition? Notice not, never, mustn't, un-, if and all dates.",
+        vi: "Bước 2: Họ muốn gì, cấm gì, thay đổi gì, kèm điều kiện nào? Chú ý not, never, mustn't, un-, if và mọi mốc thời gian.",
       },
       {
         en: "Step 3: Compare A, B, C with the text and cross out any choice with one wrong detail.",
@@ -545,9 +579,14 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
       vi: "“Ai viết – Muốn gì – Khi nào”",
     },
     keyTopics: [
-      { en: "not / un- / avoid", vi: "Chữ phủ định: not, un-, avoid" },
-      { en: "if → may / may not", vi: "Có if → có thể, chưa chắc" },
+      { en: "not / un- / without / only", vi: "Chữ đổi nghĩa: not, un-, without, only" },
+      { en: "What does the writer want?", vi: "Người viết muốn gì: could you, let me know" },
       { en: "Dates and what they belong to", vi: "Mốc thời gian nào đi với việc nào" },
+    ],
+    studyFirst: [
+      "part-5-notices",
+      "dong-tu-khuyet-thieu",
+      "ky-thuat-paraphrase",
     ],
     practiceTarget: "sample",
     practiceHint: {
@@ -560,8 +599,8 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
     stageNumber: 7,
     partBadge: { en: "Stage 7 • Part 6", vi: "Chặng 7 • Part 6" },
     title: {
-      en: "Part 6: Reading a Blog (Questions 46–50)",
-      vi: "Part 6: Đọc hiểu bài blog (Câu 46–50)",
+      en: "Part 6: Reading a Short Text (Questions 46–50)",
+      vi: "Part 6: Đọc hiểu một bài ngắn (Câu 46–50)",
     },
     subtitle: {
       en: "Find the one sentence that proves each answer.",
@@ -575,8 +614,8 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
       vi: "Chỉ tay được vào câu chứng minh trong bài cho từng đáp án.",
     },
     whatItTests: {
-      en: "One blog of 4 short paragraphs. Questions ask why, what, who tells whom, and the best title.",
-      vi: "Một bài blog gồm 4 đoạn ngắn. Hỏi vì sao, chi tiết gì, ai kể cho ai và tiêu đề phù hợp nhất.",
+      en: "One short text of 3–5 paragraphs. Mostly details and reasons, sometimes the title or purpose.",
+      vi: "Một bài ngắn 3–5 đoạn. Hỏi nhiều nhất về chi tiết, rồi đến lý do. Đôi khi hỏi tiêu đề hoặc mục đích bài viết.",
     },
     example: {
       en: "Why was Will surprised? → “I couldn't believe that since 1977 they never had another one.” → B",
@@ -615,9 +654,13 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
       vi: "“Đọc câu hỏi trước, tìm câu chứng minh, tiêu đề làm cuối”",
     },
     keyTopics: [
-      { en: "Feeling words (surprised, worried, enjoyed)", vi: "Từ chỉ cảm xúc (surprised, worried, enjoyed)" },
-      { en: "Who tells whom", vi: "Ai kể cho ai nghe" },
-      { en: "Story, reasons or instructions", vi: "Bài kể chuyện, nêu lý do hay hướng dẫn" },
+      { en: "Details come up most", vi: "Hỏi nhiều nhất: chi tiết" },
+      { en: "Reasons and feelings", vi: "Lý do và cảm xúc" },
+      { en: "Title and purpose", vi: "Tiêu đề và mục đích bài viết" },
+    ],
+    studyFirst: [
+      "part-6-reading",
+      "ky-thuat-paraphrase",
     ],
     practiceTarget: "sample",
     practiceHint: {
@@ -649,8 +692,8 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
       vi: "Sức bền tập trung, quản lý thời gian và độ ổn định qua cả 6 Part dưới áp lực 60 phút giống phòng thi thật.",
     },
     example: {
-      en: "Tests 1–4 in Practice Mode (learn deeply from explanations) → Tests 5–8 in Exam Mode (60' timed simulation).",
-      vi: "Đề 1–4 làm Practice Mode (xem giải thích ngay để lấp lỗ hổng) → Đề 5–8 làm Exam Mode (bấm giờ 60 phút như thi thật).",
+      en: "Tests 1–5 follow the Sample Exam closely. Tests 6–8 add new points: adjective + preposition, weather, relationships, work.",
+      vi: "Đề 1–5 rất giống khuôn đề mẫu. Đề 6–8 thêm phần mới: tính từ + giới từ, thời tiết, quan hệ, công việc.",
     },
     steps: [
       {
@@ -685,6 +728,10 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
       { en: "Tests 5–8: Exam Mode 60'", vi: "Đề 5–8: Exam Mode 60 phút thực chiến" },
       { en: "Retry Wrong loop", vi: "Vòng lặp Làm lại câu sai trong Lịch sử" },
     ],
+    studyFirst: [
+      "lo-trinh-tu-on-thi",
+      "gioi-thieu-chung",
+    ],
     practiceTarget: "paid",
     practiceHint: {
       en: "Unlock all 8 Practice Sets (400 questions — 24,000 VND) and start Test 1",
@@ -693,48 +740,65 @@ export const tadvRoadmapStages: TadvRoadmapStage[] = [
   },
 ]
 
+/** Số bài trong Kho Lý thuyết. Để riêng ở đây để trang chủ không phải tải toàn bộ nội dung bài. */
+export const TADV_THEORY_LESSON_COUNT = 30
+
 export const tadvStudyPlan14Days: TadvStudyDay[] = [
   {
     day: { en: "Day 1", vi: "Ngày 1" },
-    focus: { en: "Diagnostic & Blueprint", vi: "Đo trình độ & Nắm cấu trúc" },
+    focus: { en: "Starting score", vi: "Đo điểm xuất phát" },
     stages: "Chặng 1",
-    action: { en: "Read Stage 1 + take the Free School Sample Exam (Exam Mode 60')", vi: "Đọc Chặng 1 + thi thử Đề mẫu miễn phí (Exam Mode 60 phút)" },
+    action: { en: "Take the Sample Exam (60') and write down your score", vi: "Làm đề mẫu bấm giờ 60 phút, ghi lại điểm" },
     examTag: "sample",
   },
   {
     day: { en: "Day 2–3", vi: "Ngày 2–3" },
-    focus: { en: "Listening Part 1 & Part 2", vi: "Làm chủ Nghe Part 1 & Part 2" },
-    stages: "Chặng 2 & 3",
-    action: { en: "Study traps in Stages 2–3 + re-listen to Sample Exam audio & Test 1 (Practice Mode)", vi: "Học bẫy đổi ý & paraphrase + luyện nghe lại Đề mẫu & Đề ôn tập 1" },
-    examTag: "both",
-  },
-  {
-    day: { en: "Day 4–6", vi: "Ngày 4–6" },
-    focus: { en: "Grammar Core (Part 3)", vi: "Tổng ôn Ngữ pháp Part 3" },
+    focus: { en: "Foundations", vi: "Nền tảng cho người mất gốc" },
     stages: "Chặng 4",
-    action: { en: "Master the 6 tenses, passive & conditionals + practice Tests 2 & 3 (Practice Mode)", vi: "Nắm 6 thì, bị động, điều kiện + làm Đề ôn tập 2 & 3 (Practice Mode)" },
-    examTag: "paid",
+    action: { en: "Sentence basics, V1–V2–V3, word types, numbers and times", vi: "Học câu tiếng Anh, V1 – V2 – V3, loại từ, số và giờ" },
+    examTag: "sample",
   },
   {
-    day: { en: "Day 7–9", vi: "Ngày 7–9" },
-    focus: { en: "Vocabulary & Collocations (Part 4)", vi: "Tích lũy Từ vựng Part 4" },
+    day: { en: "Day 4–8", vi: "Ngày 4–8" },
+    focus: { en: "Core grammar (Part 3)", vi: "Ngữ pháp trọng tâm (Part 3)" },
+    stages: "Chặng 4",
+    action: { en: "Two or three short lessons a day + Part 3 of Practice 1 and 2 + 10 minutes of listening", vi: "Mỗi ngày 2–3 bài ngắn + Part 3 của Thực hành 1, 2 + nghe lại đề mẫu 10 phút" },
+    examTag: "sample",
+  },
+  {
+    day: { en: "Day 9–10", vi: "Ngày 9–10" },
+    focus: { en: "Vocabulary by topic (Part 4)", vi: "Từ vựng theo chủ đề (Part 4)" },
     stages: "Chặng 5",
-    action: { en: "Note 5 collocations/day + practice Tests 4 & 5 and review explanations", vi: "Ghi 5 cụm từ/ngày + luyện Đề ôn tập 4 & 5 và đọc kỹ giải thích" },
-    examTag: "paid",
+    action: { en: "People, travel, weather, adjectives + Part 4 of Practice 1 and 2", vi: "Người, đi lại, thời tiết, tính từ + Part 4 của Thực hành 1, 2" },
+    examTag: "sample",
   },
   {
-    day: { en: "Day 10–11", vi: "Ngày 10–11" },
-    focus: { en: "Notices & Reading (Part 5 & 6)", vi: "Chắc điểm Đọc Part 5 & Part 6" },
+    day: { en: "Day 11", vi: "Ngày 11" },
+    focus: { en: "Listening (Part 1 & 2)", vi: "Nghe (Part 1 và 2)" },
+    stages: "Chặng 2 & 3",
+    action: { en: "Skill lessons + Part 1 and 2 of Practice 1 and 2", vi: "Bài kỹ năng + Part 1, 2 của Thực hành 1 và 2" },
+    examTag: "sample",
+  },
+  {
+    day: { en: "Day 12", vi: "Ngày 12" },
+    focus: { en: "Reading (Part 5 & 6)", vi: "Đọc (Part 5 và 6)" },
     stages: "Chặng 6 & 7",
-    action: { en: "Apply “Who-What-When” & Scan method on Tests 6 & 7", vi: "Áp dụng mẹo biển báo & quét từ khóa trên Đề ôn tập 6 & 7" },
-    examTag: "paid",
+    action: { en: "Skill lessons + Part 5 and 6 of Practice 1 and 2", vi: "Bài kỹ năng + Part 5, 6 của Thực hành 1 và 2" },
+    examTag: "sample",
   },
   {
-    day: { en: "Day 12–14", vi: "Ngày 12–14" },
-    focus: { en: "Full Timed Simulation & Mistake Cleanup", vi: "Thi thử 60 phút & Quét sạch câu sai" },
-    stages: "Chặng 8",
-    action: { en: "Take Test 8 + re-do Sample Exam (Exam Mode 60') + Retry Wrong on all weak items", vi: "Thi thử Đề ôn tập 8 + làm lại Đề mẫu (60 phút) + Làm lại toàn bộ câu từng sai" },
+    day: { en: "Day 13", vi: "Ngày 13" },
+    focus: { en: "Remaining topics", vi: "Các chủ đề còn lại" },
+    stages: "Chặng 5 & 8",
+    action: { en: "Places, health, work. If you own the 8 sets, take one timed", vi: "Địa điểm, sức khỏe, công việc. Có bộ 8 đề thì làm 1 đề bấm giờ" },
     examTag: "both",
+  },
+  {
+    day: { en: "Day 14", vi: "Ngày 14" },
+    focus: { en: "Final check", vi: "Tổng kiểm tra" },
+    stages: "Chặng 8",
+    action: { en: "Redo your mistakes, take the Sample Exam again and compare with Day 1", vi: "Làm lại câu sai, làm lại đề mẫu và so điểm với ngày 1" },
+    examTag: "sample",
   },
 ]
 

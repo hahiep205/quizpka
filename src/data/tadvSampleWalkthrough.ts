@@ -257,7 +257,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“Don't worry” (đừng lo) → người nói nhận làm giúp ngay lúc đó.",
     rule: "Lời hứa, lời đề nghị giúp vừa nghĩ ra lúc nói → will + động từ nguyên mẫu.",
     eliminate: "going to thiếu am. am going to đúng ngữ pháp nhưng dùng cho kế hoạch có sẵn. would dùng cho chuyện giả định.",
-    topicId: "he-thong-thi",
+    topicId: "will-going-to",
   },
   {
     no: 17,
@@ -270,7 +270,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“three times” (ba lần) – đếm số lần từ trước tới nay.",
     rule: "Kể kinh nghiệm “đã từng … lần” → have / has + V3. Đã từng tới một nơi: have been to.",
     eliminate: "“in 2019” thuộc vế sau (my last trip), đừng để nó kéo bạn sang went. was going là đang đi. had been cần một mốc quá khứ khác.",
-    topicId: "he-thong-thi",
+    topicId: "thi-hoan-thanh",
   },
   {
     no: 18,
@@ -296,7 +296,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“called”, “told” là quá khứ; “already left” xảy ra trước cả hai việc đó.",
     rule: "Hai việc đều ở quá khứ, việc xảy ra TRƯỚC dùng had + V3: had already left.",
     eliminate: "has / have là hiện tại, không khớp với told. was không đi với left theo nghĩa này.",
-    topicId: "he-thong-thi",
+    topicId: "thi-hoan-thanh",
   },
   {
     no: 20,
@@ -389,7 +389,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“walking to work” + “eating more vegetables” = các thói quen hằng ngày.",
     rule: "Nhiều thói quen sống gộp lại là lifestyle (life = cuộc sống + style = phong cách).",
     eliminate: "health = sức khỏe (không “gồm” việc đi bộ). yoga chỉ là một môn tập. ring = chiếc nhẫn.",
-    topicId: "tu-vung-dap-an",
+    topicId: "tu-vung-suc-khoe",
   },
   {
     no: 27,
@@ -402,7 +402,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“sports” (thể thao) → chỗ trống phải là tên một môn thể thao.",
     rule: "Trong 4 từ chỉ có wrestling là môn thể thao. Không cần biết hết các từ còn lại vẫn chọn được.",
     eliminate: "advert = quảng cáo. mixture = hỗn hợp. abbreviation = chữ viết tắt.",
-    topicId: "tu-vung-dap-an",
+    topicId: "tu-vung-suc-khoe",
   },
   {
     no: 28,
@@ -415,7 +415,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“walk down” (đi dọc theo), “seat” (ghế), “on the plane” (trên máy bay).",
     rule: "Trên máy bay, chỗ đi dọc theo để tìm ghế là aisle.",
     eliminate: "gate = cửa ra máy bay, nằm ở sân bay chứ không ở trên máy bay. fare = tiền vé. rank = cấp bậc.",
-    topicId: "tu-vung-dap-an",
+    topicId: "tu-vung-di-lai",
   },
   {
     no: 29,
@@ -428,7 +428,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“The young ___ helped” → cần một danh từ chỉ NGƯỜI. “harbor” = bến cảng.",
     rule: "island (đảo) + -er = islander, người sống trên đảo.",
     eliminate: "cooker = cái bếp (người nấu ăn là cook). solution = giải pháp. lucky = may mắn, là tính từ.",
-    topicId: "tu-loai",
+    topicId: "tu-vung-con-nguoi",
   },
   {
     no: 30,
@@ -441,7 +441,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“so we can study there” (nên ta có thể học ở đó).",
     rule: "Dùng được phòng vì phòng đang trống → available.",
     eliminate: "delighted = vui mừng, chỉ tả người. formal = trang trọng. local = thuộc địa phương. Không từ nào giải thích được vế “so”.",
-    topicId: "tu-vung-dap-an",
+    topicId: "tu-vung-tinh-tu",
   },
   {
     no: 31,
@@ -454,7 +454,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“they will marry next summer” (họ sẽ cưới) và giới từ “to”.",
     rule: "Trước khi cưới là đính hôn: be engaged to + người.",
     eliminate: "disgusting = kinh tởm. massive = khổng lồ. native = bản địa.",
-    topicId: "tu-vung-dap-an",
+    topicId: "tu-vung-con-nguoi",
   },
   {
     no: 32,
@@ -467,7 +467,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“went on an exciting ___”, “in the mountains”.",
     rule: "go on an adventure = đi phiêu lưu. Núi non + thú vị → adventure.",
     eliminate: "moustache = ria mép. experiment = thí nghiệm. education = giáo dục.",
-    topicId: "tu-vung-dap-an",
+    topicId: "tu-vung-di-lai",
   },
   {
     no: 33,
@@ -480,7 +480,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“whales” (cá voi) + “their” → chỗ trống là bộ phận cơ thể của cá voi.",
     rule: "Bộ phận giúp cá voi bơi là flippers.",
     eliminate: "pumps (máy bơm), pipes (ống dẫn), turbines (tua-bin) đều là máy móc.",
-    topicId: "tu-vung-dap-an",
+    topicId: "tu-vung-dia-diem",
   },
   {
     no: 34,
@@ -493,7 +493,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“went through” (đi xuyên qua) + “under the mountain” (dưới núi).",
     rule: "Tàu đi xuyên qua dưới núi là đi trong tunnel.",
     eliminate: "ceiling = trần nhà. bone = xương. stone = hòn đá.",
-    topicId: "tu-vung-dap-an",
+    topicId: "tu-vung-di-lai",
   },
   {
     no: 35,
@@ -506,7 +506,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“might” (có thể) → sau nó là ĐỘNG TỪ. “two cars”, “too fast” → tai nạn.",
     rule: "Hai xe + quá nhanh = va chạm → collide.",
     eliminate: "obstacle = chướng ngại vật, là danh từ nên sai từ loại. overhear = nghe lỏm. search = tìm kiếm.",
-    topicId: "tu-loai",
+    topicId: "tu-vung-di-lai",
   },
   {
     no: 36,
@@ -519,7 +519,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“took photos beside the tall ___” + “city square” (quảng trường).",
     rule: "Thứ cao, đứng ở quảng trường, khách thích chụp ảnh cùng → statue.",
     eliminate: "sand = cát. storm = cơn bão. space = khoảng trống, vũ trụ.",
-    topicId: "tu-vung-dap-an",
+    topicId: "tu-vung-dia-diem",
   },
   {
     no: 37,
@@ -532,7 +532,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“showing old photos and paintings” (trưng bày ảnh và tranh).",
     rule: "Nơi trưng bày ảnh, tranh cho mọi người xem → exhibition.",
     eliminate: "performance = buổi biểu diễn (ca, múa, kịch). scorpion = con bọ cạp. destination = điểm đến.",
-    topicId: "tu-vung-dap-an",
+    topicId: "tu-vung-dia-diem",
   },
   {
     no: 38,
@@ -545,7 +545,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“colors” (màu sắc) đứng ngay sau chỗ trống.",
     rule: "Từ duy nhất tả được màu sắc là contrasting: màu đối lập nhau nên nổi bật.",
     eliminate: "vending (máy bán hàng tự động: vending machine). wireless = không dây. remote = xa xôi.",
-    topicId: "tu-vung-dap-an",
+    topicId: "tu-vung-tinh-tu",
   },
   {
     no: 39,
@@ -558,7 +558,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "Chỗ trống đứng trước danh từ “photos” → cần tính từ.",
     rule: "Tính từ đứng trước danh từ: old photos = những tấm ảnh cũ.",
     eliminate: "part (phần) và date (ngày) là danh từ. full (đầy) là tính từ nhưng ảnh không thể “đầy”.",
-    topicId: "tu-loai",
+    topicId: "tu-vung-tinh-tu",
   },
   {
     no: 40,
@@ -571,7 +571,7 @@ export const TADV_SAMPLE_WALKTHROUGH: TadvSampleWalkthroughItem[] = [
     clue: "“called the police” (gọi cảnh sát).",
     rule: "Gọi cảnh sát vì có kẻ xấu → robber (rob = cướp + -er = người).",
     eliminate: "painting = bức tranh. soldier = người lính. music = âm nhạc. Không ai gọi cảnh sát vì những thứ này.",
-    topicId: "tu-vung-dap-an",
+    topicId: "tu-vung-con-nguoi",
   },
 
   /* ------------------------------ PART 5 ------------------------------ */

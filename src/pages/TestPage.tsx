@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react"
 import {
   BarChart3,
   BookOpen,
@@ -16,7 +15,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import type { Language } from "@/shared/types/app"
-import { R2_PUBLIC_ASSET_BASE } from "@/lib/mediaUrl"
+import startIllustration from "@/features/landing/start-illustration.svg"
 
 type Lang = Language
 
@@ -91,46 +90,6 @@ const STEP_ICONS: LucideIcon[] = [
 
 export function TestPage({ lang }: { lang: Lang }) {
   const t = copy[lang]
-  const frameRef = useRef<HTMLIFrameElement>(null)
-
-  // Dark mode: ép nền body trong iframe thành #020617 (màu nền trang).
-  useEffect(() => {
-    const frame = frameRef.current
-    const syncBg = () => {
-      const doc = frame?.contentDocument
-      const body = doc?.body
-      if (!doc || !body) return
-      const root = doc.documentElement
-      root.style.margin = "0"
-      root.style.padding = "0"
-      root.style.border = "0"
-      body.style.margin = "0"
-      // Bỏ padding 16px của file gốc để SVG lấp khít khung, hết khe hở viền.
-      body.style.padding = "0"
-      body.style.border = "0"
-      body.style.outline = "none"
-      const svg = body.querySelector("svg")
-      if (svg instanceof SVGSVGElement) {
-        svg.style.display = "block"
-        svg.style.verticalAlign = "top"
-      }
-      if (document.documentElement.classList.contains("dark")) {
-        body.style.background = "#020617"
-      } else {
-        body.style.background = ""
-      }
-    }
-    syncBg()
-    frame?.addEventListener("load", syncBg)
-    const timers = [window.setTimeout(syncBg, 500), window.setTimeout(syncBg, 2000)]
-    const observer = new MutationObserver(syncBg)
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
-    return () => {
-      observer.disconnect()
-      frame?.removeEventListener("load", syncBg)
-      timers.forEach((timer) => window.clearTimeout(timer))
-    }
-  }, [])
   return (
     <>
       {/* Thay vị trí #docs trang chủ: liệt kê chức năng (id riêng cho trang test). */}
@@ -185,18 +144,8 @@ export function TestPage({ lang }: { lang: Lang }) {
         </div>
 
         <div className="mx-auto grid w-full max-w-[1120px] items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div className="order-2 mx-auto w-full max-w-[347px] [clip-path:inset(2px_0_0_0)] sm:order-1 sm:max-w-[320px] lg:max-w-none">
-            <iframe
-              ref={frameRef}
-              title=""
-              aria-hidden="true"
-              tabIndex={-1}
-              scrolling="no"
-              frameBorder="0"
-              loading="lazy"
-              src={`${R2_PUBLIC_ASSET_BASE}/start-svg-2.html`}
-              className="mx-auto block aspect-[469/487] w-full overflow-hidden border-0 outline-none dark:bg-[#020617]"
-            />
+          <div className="order-2 mx-auto w-full max-w-[347px] sm:order-1 sm:max-w-[320px] sm:px-4 lg:max-w-none">
+            <img src={startIllustration} alt="" width={469} height={487} loading="lazy" className="block h-auto w-full" />
           </div>
           <ol className="relative order-1 w-full sm:order-2">
             <span

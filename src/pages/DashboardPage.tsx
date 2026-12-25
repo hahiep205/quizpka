@@ -66,6 +66,7 @@ import { useSubjectOverrides } from "@/hooks/useSubjectOverrides"
 import { applySubjectDisplayOverrides, filterDownloadableSubjectExams, filterVisibleSubjectExams } from "@/features/admin/lib/subjectDisplay"
 import type { ContactModalType } from "@/components/ContactModal"
 import type { UserNotification } from "@/features/notifications/api/notifications"
+import { PinnedTadvCard } from "@/features/notifications/PinnedTadvCard"
 import { useNotifications } from "@/features/notifications/useNotifications"
 import { loadLeaderboardVisibility, prefetchDashboardData, setCachedLeaderboardVisibility } from "@/features/dashboard/api/dashboardPrefetch"
 import { DownloadPickerModal } from "@/components/DownloadPickerModal"
@@ -860,6 +861,7 @@ function NotificationsView({ lang }: { lang: Lang }) {
 
   return (
     <section className="dashboard-reveal mx-auto max-w-4xl">
+      <PinnedTadvCard lang={lang} />
       <div className="mb-4 flex flex-nowrap items-center justify-between gap-1.5 sm:gap-3">
         <div className="flex min-w-0 gap-1.5 sm:gap-2">
           <button type="button" className={cn("lp-chip min-w-0 shrink px-2 text-[11px] sm:px-3 sm:text-[13px]", filter === "all" && "is-active")} onClick={() => setFilter("all")}>{t.allNotifications}</button>

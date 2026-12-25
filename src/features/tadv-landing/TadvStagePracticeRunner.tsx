@@ -478,11 +478,11 @@ export function TadvStagePracticeRunner({
         ) : null}
       </div>
 
-      {/* Optional Mnemonic Hint (Easy Mode) */}
-      {showHint && !answered ? (
+      {/* Gợi ý riêng của từng câu (mức Dễ) */}
+      {showHint && !answered && current.hint ? (
         <div className="rounded-[12px] border-2 border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-[12.5px] font-bold text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100">
           <Lightbulb className="mr-1.5 inline h-3.5 w-3.5 text-amber-600" />
-          {(current.hint ?? stage.mnemonic)[lang]}
+          {current.hint[lang]}
         </div>
       ) : null}
 

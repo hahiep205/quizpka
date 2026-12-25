@@ -1,9 +1,12 @@
+import { lazy, Suspense } from "react"
+import { TadvInfoPage, useTadvInfoPage } from "./TadvInfoPage"
+import { TadvSampleIntroPage } from "./TadvSampleIntroPage"
 import { TadvPracticeBundleCard } from "./TadvPracticeBundleCard"
 import { TadvScoreGuide } from "./TadvScoreGuide"
 import { TadvSamplePreview } from "./TadvSamplePreview"
 import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react"
 import { computeTadvXp } from "@/data/tadvFlashcards"
-import { tadvExamParts } from "@/data/tadvRoadmap"
+import { TADV_THEORY_LESSON_COUNT, tadvExamParts } from "@/data/tadvRoadmap"
 import type { Language } from "@/shared/types/app"
 import type { TadvCopy } from "./tadvCopy"
 import { TadvGrowthCard } from "./TadvGrowthCard"
@@ -11,6 +14,9 @@ import { TadvPlant } from "./TadvPlant"
 import { tadvImages, tadvPartImages } from "./tadvImages"
 import { cn } from "@/lib/utils"
 import { tadvBannerClass, tadvCardClass } from "./tadvStyles"
+
+// Tải riêng vì kéo theo toàn bộ nội dung bài lý thuyết.
+const TadvTheoryToc = lazy(() => import("./TadvTheoryToc"))
 
 export function TadvHomeView({
   lang,
@@ -25,7 +31,9 @@ export function TadvHomeView({
   onOpenRoadmap,
   onOpenPart,
   onOpenTheory,
+  onOpenTheoryTopic,
   onOpenSample,
+  onStartSample = onOpenSample,
   onOpenPaidOrTests,
   onPrimaryAction,
 }: {
@@ -41,7 +49,11 @@ export function TadvHomeView({
   onOpenRoadmap: () => void
   onOpenPart: (partNumber: number) => void
   onOpenTheory?: () => void
+  /** Mobile: chọn một bài trong mục lục. */
+  onOpenTheoryTopic: (topicId: string) => void
   onOpenSample: () => void
+  /** Mobile: bấm "Bắt đầu" ở trang giới thiệu đề mẫu. */
+  onStartSample?: () => void
   onOpenPaidOrTests: () => void
   onPrimaryAction: () => void
 }) {
@@ -56,8 +68,52 @@ export function TadvHomeView({
       masteredCardsCount: 0,
       attemptsCount: 0,
     })
+  const samplePage = useTadvInfoPage("lam-thu")
+  const theoryPage = useTadvInfoPage("muc-luc")
+  const openSample = samplePage.mobile ? samplePage.openPage : onOpenSample
+  const openTheory = theoryPage.mobile ? theoryPage.openPage : (onOpenTheory ?? onOpenRoadmap)
+
   return (
     <div className="space-y-5 sm:space-y-6 lg:space-y-8">
+      {samplePage.mobile ? (
+        <TadvSampleIntroPage
+          lang={lang}
+          open={samplePage.open}
+          onClose={samplePage.closePage}
+          onStart={() => {
+            // Đã đăng nhập: bảng cấu hình hiện ngay trên trang này. Khách: nhường chỗ cho hộp đăng nhập.
+            if (!authenticated) samplePage.closePage()
+            onStartSample()
+          }}
+        />
+      ) : null}
+      {theoryPage.mobile ? (
+        <TadvInfoPage
+          lang={lang}
+          open={theoryPage.open}
+          onClose={theoryPage.closePage}
+          title={lang === "vi" ? "Mục lục lý thuyết trọng tâm" : "Core theory table of contents"}
+          heading={lang === "vi" ? "Lý thuyết" : "Theory"}
+        >
+          <Suspense
+            fallback={
+              <p role="status" className="py-10 text-center text-sm font-bold text-slate-500">
+                {lang === "vi" ? "Đang tải mục lục…" : "Loading contents…"}
+              </p>
+            }
+          >
+            <TadvTheoryToc
+              lang={lang}
+              onSelect={(topicId) => {
+                // Khách phải đăng nhập trước: đóng trang để hộp đăng nhập không bị che.
+                if (!authenticated) theoryPage.closePage()
+                onOpenTheoryTopic(topicId)
+              }}
+            />
+          </Suspense>
+        </TadvInfoPage>
+      ) : null}
+
       <h1 className="sr-only">
         {lang === "vi" ? "Ôn thi Tiếng Anh Đầu Vào Phenikaa" : "Phenikaa English Placement Prep"}
       </h1>
@@ -127,7 +183,7 @@ export function TadvHomeView({
 
             <button
               type="button"
-              onClick={onOpenSample}
+              onClick={openSample}
               className="inline-flex items-center gap-1 py-1 text-[13.5px] font-bold text-white underline-offset-4 transition hover:underline"
             >
               <span>{lang === "vi" ? "Thi thử đề mẫu miễn phí" : "Try Free Sample Exam"}</span>
@@ -183,60 +239,63 @@ export function TadvHomeView({
             </div>
           </button>
 
-          <TadvSamplePreview lang={lang} />
-          <TadvScoreGuide lang={lang} />
+          {/* auto-rows-fr: 4 thẻ luôn cao bằng nhau, kể cả khi tiêu đề xuống dòng */}
+          <div className="grid auto-rows-fr grid-cols-1 gap-3.5 md:col-span-2 md:grid-cols-2 md:gap-4">
+            <TadvSamplePreview lang={lang} />
+            <TadvScoreGuide lang={lang} />
 
-          <button
-            type="button"
-            onClick={onOpenSample}
-            className={cn(tadvCardClass, "tadv-track-card group flex w-full items-center gap-3.5 p-3.5 text-left sm:gap-4 sm:p-4")}
-          >
-            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[14px] bg-indigo-50 dark:bg-indigo-500/10 sm:h-20 sm:w-20">
-              <img
-                src={tadvImages.cardSample}
-                alt=""
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
-            <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-[16px] font-black leading-snug tracking-[-0.02em] text-[#100F3E] sm:text-lg dark:text-white">
-                  {lang === "vi" ? "Làm thử đề thi mẫu của trường" : "Try the official sample exam"}
-                </p>
-                <p className="mt-0.5 text-[13px] font-semibold leading-5 text-slate-500 dark:text-slate-300">
-                  {lang === "vi" ? "Miễn phí · 50 câu · 60 phút" : "Free · 50 Qs · 60 mins"}
-                </p>
+            <button
+              type="button"
+              onClick={openSample}
+              className={cn(tadvCardClass, "tadv-track-card group flex h-full w-full items-center gap-3.5 p-3.5 text-left sm:gap-4 sm:p-4")}
+            >
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[14px] bg-indigo-50 dark:bg-indigo-500/10 sm:h-20 sm:w-20">
+                <img
+                  src={tadvImages.cardSample}
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
+                />
               </div>
-              <ChevronRight className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#1CB0F6]" />
-            </div>
-          </button>
+              <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-[16px] font-black leading-snug tracking-[-0.02em] text-[#100F3E] sm:text-lg dark:text-white">
+                    {lang === "vi" ? "Làm thử đề thi mẫu của trường" : "Try the official sample exam"}
+                  </p>
+                  <p className="mt-0.5 text-[13px] font-semibold leading-5 text-slate-500 dark:text-slate-300">
+                    {lang === "vi" ? "Miễn phí · 50 câu · 60 phút" : "Free · 50 Qs · 60 mins"}
+                  </p>
+                </div>
+                <ChevronRight className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#1CB0F6]" />
+              </div>
+            </button>
 
-          <button
-            type="button"
-            onClick={onOpenTheory ?? onOpenRoadmap}
-            className={cn(tadvCardClass, "tadv-track-card group flex w-full items-center gap-3.5 p-3.5 text-left sm:gap-4 sm:p-4")}
-          >
-            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[14px] bg-amber-50 dark:bg-amber-500/10 sm:h-20 sm:w-20">
-              <img
-                src={tadvImages.cardTheory}
-                alt={lang === "vi" ? "Lý thuyết trọng tâm" : "Core Theory"}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
-            <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
-              <div className="min-w-0">
-                <p className="text-[16px] font-black leading-snug tracking-[-0.02em] text-[#100F3E] sm:text-lg dark:text-white">
-                  {lang === "vi" ? "Lý thuyết trọng tâm" : "Core Theory"}
-                </p>
-                <p className="mt-0.5 text-[13px] font-semibold leading-5 text-slate-500 dark:text-slate-300">
-                  {lang === "vi" ? "28 bài ngắn cho người mất gốc" : "28 beginner-friendly topics"}
-                </p>
+            <button
+              type="button"
+              onClick={openTheory}
+              className={cn(tadvCardClass, "tadv-track-card group flex h-full w-full items-center gap-3.5 p-3.5 text-left sm:gap-4 sm:p-4")}
+            >
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[14px] bg-amber-50 dark:bg-amber-500/10 sm:h-20 sm:w-20">
+                <img
+                  src={tadvImages.cardTheory}
+                  alt={lang === "vi" ? "Lý thuyết trọng tâm" : "Core Theory"}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                />
               </div>
-              <ChevronRight className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#1CB0F6]" />
-            </div>
-          </button>
+              <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-[16px] font-black leading-snug tracking-[-0.02em] text-[#100F3E] sm:text-lg dark:text-white">
+                    {lang === "vi" ? "Lý thuyết trọng tâm" : "Core Theory"}
+                  </p>
+                  <p className="mt-0.5 text-[13px] font-semibold leading-5 text-slate-500 dark:text-slate-300">
+                    {lang === "vi" ? `${TADV_THEORY_LESSON_COUNT} bài ngắn cho người mất gốc` : `${TADV_THEORY_LESSON_COUNT} beginner-friendly topics`}
+                  </p>
+                </div>
+                <ChevronRight className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#1CB0F6]" />
+              </div>
+            </button>
+          </div>
 
           <div className="md:col-span-2">
             <TadvPracticeBundleCard

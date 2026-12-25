@@ -1,42 +1,10 @@
-import { useEffect, useRef } from "react"
 import { GoogleIcon } from "@/shared/icons/GoogleIcon"
-import { R2_PUBLIC_ASSET_BASE, R2_PUBLIC_ORIGIN } from "@/lib/mediaUrl"
+import heroIllustration from "./hero-illustration.svg"
 
 function QuizPreviewCard() {
-  const frameRef = useRef<HTMLIFrameElement>(null)
-
-  // The R2-hosted iframe is cross-origin, so synchronize its background with postMessage.
-  useEffect(() => {
-    const frame = frameRef.current
-    const syncTheme = () => {
-      frame?.contentWindow?.postMessage({
-        type: "quizpka-theme",
-        theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
-      }, R2_PUBLIC_ORIGIN)
-    }
-    syncTheme()
-    frame?.addEventListener("load", syncTheme)
-    const observer = new MutationObserver(syncTheme)
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
-    return () => {
-      observer.disconnect()
-      frame?.removeEventListener("load", syncTheme)
-    }
-  }, [])
-
   return (
-    <div className="relative mx-auto w-full max-w-[min(100%,606px)] scale-100 sm:max-w-[clamp(360px,30vw+300px,606px)] sm:scale-100 2xl:scale-[1.08]">
-      <iframe
-        ref={frameRef}
-        title=""
-        aria-hidden="true"
-        tabIndex={-1}
-        scrolling="no"
-        frameBorder="0"
-        loading="eager"
-        src={`${R2_PUBLIC_ASSET_BASE}/hero-svg-2.html`}
-        className="aspect-[404/340] w-full overflow-hidden rounded-[20px]"
-      />
+    <div className="mx-auto w-full max-w-[606px] sm:max-w-[clamp(360px,30vw+300px,606px)] sm:px-4 2xl:scale-[1.08]">
+      <img src={heroIllustration} alt="" width={412} height={368} className="block h-auto w-full" />
     </div>
   )
 }

@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils"
 import type { TadvRoadmapStage } from "@/data/tadvRoadmap"
 import { getTadvSampleWalkthroughByPart } from "@/data/tadvSampleWalkthrough"
 import { tadvStageLessons } from "@/data/tadvStageLessons"
+import { TADV_THEORY_TOPICS } from "@/data/tadvTheoryHandbook"
 import type { Language } from "@/shared/types/app"
 import type { TadvCopy } from "./tadvCopy"
 import { TadvSampleWalkthrough } from "./TadvSampleWalkthrough"
@@ -47,6 +48,10 @@ export function TadvPartDetail({
   // stage-2 … stage-7 tương ứng Part 1 … Part 6
   const samplePartNumber = stage.stageNumber - 1
   const sampleItems = getTadvSampleWalkthroughByPart(samplePartNumber)
+
+  const studyTopics = (stage.studyFirst ?? []).flatMap(
+    (id) => TADV_THEORY_TOPICS.find((topic) => topic.id === id) ?? [],
+  )
 
   const activeDifficulty = onChangeDifficulty ? difficulty : localDifficulty
   const setDifficulty = (next: DifficultyTier) => {
@@ -110,26 +115,39 @@ export function TadvPartDetail({
          ==================================================================== */}
       {tab === "theory" ? (
         <div className="space-y-7 sm:space-y-8">
-          {/* 1. OPENER 2-COL GRID (.pilot-overview-grid: 1.2fr / 0.8fr) */}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.2fr_minmax(290px,0.8fr)]">
-            {/* Left: Trọng tâm (.pilot-purpose) */}
-            <div className={cn(tadvCardClass, "p-5 sm:p-7")}>
-              <p className="text-[13px] font-bold text-slate-400">{t.roadmap.goalLabel}</p>
-              <p className="mt-2.5 text-[15px] font-medium leading-[1.75] text-[#100F3E] dark:text-slate-100 sm:text-[16px]">
-                {lesson?.summary[lang] ?? stage.goal[lang]}
-              </p>
-            </div>
-
-            {/* Right: Cấu trúc / Khẩu quyết chính (.pilot-formula-panel — Vibrant QuizPKA Blue) */}
-            <div className={cn(tadvBannerClass, "flex flex-col justify-between p-5 sm:p-7")}>
-              <p className="text-[13px] font-bold text-[#E0F7FF]">
-                {lang === "vi" ? "Cấu trúc & Khẩu quyết chính" : "Core Pattern & Rule"}
-              </p>
-              <p className="mt-3 text-[clamp(20px,2vw,26px)] font-black leading-[1.25] tracking-[-0.025em] text-white">
-                {stage.mnemonic[lang]}
-              </p>
-            </div>
+          {/* 1. Mục tiêu của Part */}
+          <div className={cn(tadvCardClass, "p-5 sm:p-7")}>
+            <p className="text-[13px] font-bold text-slate-400">{t.roadmap.goalLabel}</p>
+            <p className="mt-2.5 text-[15px] font-medium leading-[1.75] text-[#100F3E] dark:text-slate-100 sm:text-[16px]">
+              {lesson?.summary[lang] ?? stage.goal[lang]}
+            </p>
           </div>
+
+          {/* Bài Lý thuyết nên học trước khi làm Part này */}
+          {onOpenTheoryTopic && studyTopics.length > 0 ? (
+            <section className={cn(tadvCardClass, "p-5 sm:p-7")}>
+              <h2 className="text-[20px] font-black text-[#100F3E] dark:text-white">
+                {lang === "vi" ? "Học trước" : "Study first"}
+              </h2>
+              <p className="mt-1 text-[13.5px] font-medium leading-6 text-slate-600 dark:text-slate-300">
+                {lang === "vi"
+                  ? "Học lần lượt từ trái sang phải. Ít thời gian thì học các bài đầu trước."
+                  : "Go in order. Short of time? Start with the first ones."}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {studyTopics.map((topic) => (
+                  <button
+                    key={topic.id}
+                    type="button"
+                    onClick={() => onOpenTheoryTopic(topic.id)}
+                    className="lp-chip gap-1.5"
+                  >
+                    <span>{topic.shortTitle}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          ) : null}
 
           {/* 2. VÍ DỤ MỞ ĐẦU (.pilot-example-hero — Warm Amber Editorial Callout) */}
           {lesson?.openingExample ? (

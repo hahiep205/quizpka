@@ -178,15 +178,15 @@
         },
         {
           "id": 14,
-          "question": "We ___ a new television two weeks ago.",
+          "question": "My brother is very good ___ maths.",
           "options": {
-            "A": "buy",
-            "B": "have bought",
-            "C": "bought",
-            "D": "buying"
+            "A": "in",
+            "B": "on",
+            "C": "at",
+            "D": "of"
           },
           "answer": "C",
-          "explainAnswer": "“Two weeks ago” (hai tuần trước) là mốc quá khứ nên dùng quá khứ đơn: buy → bought. Đã có “ago” thì không dùng have + V3."
+          "explainAnswer": "Học cả cụm: good at = giỏi về. Không dịch từ “về” sang in hay of."
         },
         {
           "id": 15,
@@ -202,15 +202,15 @@
         },
         {
           "id": 16,
-          "question": "“This bag is too heavy for me.” – “Give it to me. I ___ carry it for you.”",
+          "question": "Are you interested ___ joining our music club?",
           "options": {
-            "A": "would",
-            "B": "going to",
-            "C": "am",
-            "D": "will"
+            "A": "at",
+            "B": "on",
+            "C": "of",
+            "D": "in"
           },
           "answer": "D",
-          "explainAnswer": "Người nghe quyết định giúp ngay lúc nói nên dùng will + động từ nguyên mẫu. “Going to” thiếu “am” nên sai."
+          "explainAnswer": "Học cả cụm: interested in = quan tâm, thích. Sau in dùng V-ing: joining."
         },
         {
           "id": 17,
@@ -238,15 +238,15 @@
         },
         {
           "id": 19,
-          "question": "When I got home, my parents ___ already eaten dinner.",
+          "question": "I'm responsible ___ locking the doors every night.",
           "options": {
-            "A": "has",
-            "B": "was",
-            "C": "had",
-            "D": "did"
+            "A": "at",
+            "B": "of",
+            "C": "for",
+            "D": "with"
           },
           "answer": "C",
-          "explainAnswer": "Bố mẹ ăn xong trước khi tôi về nhà (got home, quá khứ). Việc xảy ra trước một việc quá khứ dùng had + V3: had already eaten."
+          "explainAnswer": "Học cả cụm: responsible for = chịu trách nhiệm về."
         },
         {
           "id": 20,
@@ -286,27 +286,27 @@
         },
         {
           "id": 23,
-          "question": "The cat is sleeping ___ the table, so I can only see its tail.",
+          "question": "Her new dress is very similar ___ mine.",
           "options": {
-            "A": "under",
-            "B": "between",
-            "C": "next",
-            "D": "through"
+            "A": "to",
+            "B": "of",
+            "C": "with",
+            "D": "at"
           },
           "answer": "A",
-          "explainAnswer": "Mèo nằm dưới gầm bàn nên chỉ thấy cái đuôi: under. “Between” cần hai vật, “next” phải có “to”."
+          "explainAnswer": "Học cả cụm: similar to = giống với. Tiếng Việt nói “với” nhưng tiếng Anh không dùng with."
         },
         {
           "id": 24,
-          "question": "My mother ___ to play tennis, but now she prefers swimming.",
+          "question": "Don't be afraid ___ the dog. He's very friendly.",
           "options": {
-            "A": "uses",
-            "B": "is used",
-            "C": "use",
-            "D": "used"
+            "A": "from",
+            "B": "to",
+            "C": "with",
+            "D": "of"
           },
           "answer": "D",
-          "explainAnswer": "Trước đây chơi, bây giờ không chơi nữa: used to + động từ nguyên mẫu."
+          "explainAnswer": "Học cả cụm: afraid of = sợ."
         },
         {
           "id": 25,
@@ -413,39 +413,39 @@
         },
         {
           "id": 33,
-          "question": "There was a terrible ____ last night. The wind broke two trees in our garden.",
+          "question": "It's hot and ____ today. My shirt is already wet.",
           "options": {
-            "A": "sand",
-            "B": "moustache",
-            "C": "storm",
-            "D": "space"
+            "A": "formal",
+            "B": "engaged",
+            "C": "humid",
+            "D": "wireless"
           },
           "answer": "C",
-          "explainAnswer": "Storm = cơn bão. Gió làm gãy cây là dấu hiệu. Sand = cát, space = không gian."
+          "explainAnswer": "Trời nóng, áo ướt mồ hôi → humid (nóng ẩm). formal = trang trọng, engaged = đã đính hôn, wireless = không dây."
         },
         {
           "id": 34,
-          "question": "In our science class, we did an ____ with ice and salt.",
+          "question": "The football players ran onto the ____, and everyone cheered.",
           "options": {
-            "A": "obstacle",
-            "B": "experiment",
-            "C": "islander",
-            "D": "abbreviation"
+            "A": "aisle",
+            "B": "pitch",
+            "C": "piste",
+            "D": "harbour"
           },
           "answer": "B",
-          "explainAnswer": "Experiment = thí nghiệm, hợp với “science class” (lớp khoa học). Obstacle = chướng ngại vật, islander = người dân đảo."
+          "explainAnswer": "Bóng đá chơi trên pitch (sân cỏ). aisle = lối đi, piste = đường trượt tuyết, harbour = bến cảng."
         },
         {
           "id": 35,
-          "question": "“Dr” is the ____ of “doctor”.",
+          "question": "You look sleepy. Why don't you have a ____ on the sofa?",
           "options": {
-            "A": "solution",
-            "B": "mixture",
-            "C": "education",
-            "D": "abbreviation"
+            "A": "shave",
+            "B": "fare",
+            "C": "bridge",
+            "D": "nap"
           },
           "answer": "D",
-          "explainAnswer": "Abbreviation = từ viết tắt. Solution = lời giải, mixture = hỗn hợp, education = giáo dục."
+          "explainAnswer": "sleepy (buồn ngủ) → have a nap (chợp mắt). shave = cạo râu, fare = tiền vé, bridge = cây cầu."
         },
         {
           "id": 36,
@@ -461,15 +461,15 @@
         },
         {
           "id": 37,
-          "question": "The police caught the ____ who took the money from the bank.",
+          "question": "I don't see Lan very often, but we keep in ____ by phone.",
           "options": {
-            "A": "shopkeeper",
-            "B": "islander",
-            "C": "robber",
-            "D": "painting"
+            "A": "gate",
+            "B": "shift",
+            "C": "touch",
+            "D": "aisle"
           },
           "answer": "C",
-          "explainAnswer": "Robber = tên cướp. Shopkeeper = chủ cửa hàng, islander = người dân đảo, painting = bức tranh."
+          "explainAnswer": "keep in touch = giữ liên lạc. Từ gợi ý: by phone (qua điện thoại)."
         },
         {
           "id": 38,
@@ -485,15 +485,15 @@
         },
         {
           "id": 39,
-          "question": "My uncle has a big black ____, and it moves when he laughs.",
+          "question": "My aunt lost her job last month. She is ____ now.",
           "options": {
-            "A": "moustache",
-            "B": "tunnel",
-            "C": "pump",
-            "D": "fare"
+            "A": "unemployed",
+            "B": "contrasting",
+            "C": "accessible",
+            "D": "freezing"
           },
           "answer": "A",
-          "explainAnswer": "Moustache = ria mép. Pump = máy bơm, fare = tiền vé."
+          "explainAnswer": "lost her job (mất việc) → unemployed (thất nghiệp). contrasting = tương phản, accessible = vào được, freezing = lạnh cóng."
         },
         {
           "id": 40,

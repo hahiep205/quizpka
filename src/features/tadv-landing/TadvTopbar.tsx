@@ -3,20 +3,24 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Bug,
   ChevronDown,
   Compass,
   FileText,
   Flame,
   History,
   Home,
+  LogOut,
   Menu,
   UserRound,
 } from "lucide-react"
 import { MobileTabBar } from "@/components/MobileTabBar"
+import type { computeTadvXp } from "@/data/tadvFlashcards"
 import { R2_SRC_ASSET_BASE } from "@/lib/mediaUrl"
 import { cn } from "@/lib/utils"
 import type { Language, Theme } from "@/shared/types/app"
 import type { TadvCopy } from "./tadvCopy"
+import { TadvGrowthCard } from "./TadvGrowthCard"
 import { tadvCardClass } from "./tadvStyles"
 
 export type TadvNavKey = "home" | "roadmap" | "theory" | "tests" | "history"
@@ -28,11 +32,14 @@ export function TadvTopbar({
   onSelectNav,
   fontSize,
   authenticated,
+  xpInfo,
   streakCount = 0,
+  studyDays = [],
   userDisplayName,
   userEmail,
   userAvatarUrl,
   onOpenSupport,
+  onOpenReport,
   onSignOut,
   onOpenLogin,
   onOpenPageMenu,
@@ -48,11 +55,14 @@ export function TadvTopbar({
   onSetTheme: (next: Theme) => void
   onSetLang: (next: Language) => void
   authenticated: boolean
+  xpInfo?: ReturnType<typeof computeTadvXp>
   streakCount?: number
+  studyDays?: string[]
   userDisplayName?: string
   userEmail?: string
   userAvatarUrl?: string | null
   onOpenSupport?: () => void
+  onOpenReport?: () => void
   onSignOut?: () => void
   onOpenLogin?: () => void
   /** Mobile only: shows a menu button on the left that opens the current page's list. */
@@ -359,6 +369,16 @@ export function TadvTopbar({
                 </p>
               ) : null}
 
+              {xpInfo ? (
+                <TadvGrowthCard
+                  variant="popover"
+                  lang={lang}
+                  xpInfo={xpInfo}
+                  streakCount={streakCount}
+                  studyDays={studyDays}
+                />
+              ) : null}
+
               <div className="mt-3.5 grid grid-cols-2 gap-2">
                 {onOpenSupport ? (
                   <button
@@ -367,12 +387,35 @@ export function TadvTopbar({
                       setMenuOpen(false)
                       onOpenSupport()
                     }}
-                    className="lp-btn lp-btn--primary lp-btn--sm justify-center px-2.5 text-[12px]"
+                    className="lp-btn lp-btn--primary lp-btn--sm w-full justify-center whitespace-nowrap px-2.5 text-[12px]"
                   >
                     <span>{lang === "vi" ? "Góp ý" : "Feedback"}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 ) : null}
+                {onOpenReport ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false)
+                      onOpenReport()
+                    }}
+                    className="lp-btn lp-btn--secondary lp-btn--sm w-full justify-center whitespace-nowrap px-2.5 text-[12px]"
+                  >
+                    <span>{lang === "vi" ? "Báo lỗi" : "Report bug"}</span>
+                    <Bug className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                ) : null}
+                <a
+                  href="https://quizpka.online"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                  className="lp-btn lp-btn--secondary lp-btn--sm w-full justify-center whitespace-nowrap px-2.5 text-[12px]"
+                >
+                  <span>Quizpka</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
                 {onSignOut ? (
                   <button
                     type="button"
@@ -380,10 +423,10 @@ export function TadvTopbar({
                       setMenuOpen(false)
                       onSignOut()
                     }}
-                    className="lp-btn lp-btn--secondary lp-btn--sm justify-center px-2.5 text-[12px]"
+                    className="lp-btn lp-btn--secondary lp-btn--sm w-full justify-center whitespace-nowrap px-2.5 text-[12px]"
                   >
                     <span>{lang === "vi" ? "Đăng xuất" : "Sign out"}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 ) : null}
               </div>

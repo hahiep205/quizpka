@@ -12,6 +12,7 @@ export function PickerModalShell({
   onClose,
   children,
   footer,
+  className,
 }: {
   titleId: string
   title: string
@@ -21,9 +22,11 @@ export function PickerModalShell({
   onClose: () => void
   children: ReactNode
   footer: ReactNode
+  /** Lớp thêm cho khung phủ, vd. nâng z-index. */
+  className?: string
 }) {
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto p-4">
+    <div className={cn("fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto p-4", className)}>
       <button
         type="button"
         aria-label={closeLabel}

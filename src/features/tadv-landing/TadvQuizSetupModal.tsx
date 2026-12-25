@@ -48,15 +48,19 @@ export function TadvQuizSetupModal({
 
   useEffect(() => {
     if (!open) return
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = "hidden"
+    // Trang mobile bên dưới (TadvInfoPage) có thể đã khóa cuộn: để trang đó tự mở khóa.
+    const locksScroll = document.body.style.overflow !== "hidden"
+    if (locksScroll) document.body.style.overflow = "hidden"
+    // Bắt trước ở pha capture để Escape chỉ đóng bảng này, không đóng cả trang bên dưới.
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose()
+      if (event.key !== "Escape") return
+      event.stopImmediatePropagation()
+      onClose()
     }
-    window.addEventListener("keydown", onKeyDown)
+    window.addEventListener("keydown", onKeyDown, true)
     return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener("keydown", onKeyDown)
+      if (locksScroll) document.body.style.overflow = ""
+      window.removeEventListener("keydown", onKeyDown, true)
     }
   }, [open, onClose])
 
@@ -72,6 +76,7 @@ export function TadvQuizSetupModal({
       closeLabel={lang === "vi" ? "Đóng" : "Close"}
       state={state}
       onClose={onClose}
+      className="z-[320]"
       footer={
         <>
           <button

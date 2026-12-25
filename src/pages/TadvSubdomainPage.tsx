@@ -112,6 +112,11 @@ export function TadvSubdomainPage({
               : onOpenLogin()
           }
           onOpenTheory={() => handleSelectNav("theory")}
+          onOpenTheoryTopic={(topicId) =>
+            authenticated
+              ? navigate(appRoutes.tadvTheory, { search: `?topic=${encodeURIComponent(topicId)}` })
+              : onOpenLogin()
+          }
           onOpenSample={handleStart}
           onOpenPaidOrTests={() => (authenticated ? navigate(appRoutes.tadvTests) : onOpenLogin())}
           onPrimaryAction={handleStart}

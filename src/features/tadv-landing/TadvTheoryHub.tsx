@@ -17,12 +17,11 @@ import {
   Volume2,
   XCircle,
 } from "lucide-react"
-import { tadvRoadmapStages } from "@/data/tadvRoadmap"
 import { getTadvSampleWalkthrough } from "@/data/tadvSampleWalkthrough"
-import { tadvStageLessons } from "@/data/tadvStageLessons"
 import {
   TADV_THEORY_GROUPS,
   TADV_THEORY_TOPICS,
+  resolveTadvTopicId,
   type TadvTheoryPracticeQuestion,
   type TadvTheoryTopic,
 } from "@/data/tadvTheoryHandbook"
@@ -30,39 +29,15 @@ import { cn } from "@/lib/utils"
 import type { Language } from "@/shared/types/app"
 import { TadvSampleWalkthrough } from "./TadvSampleWalkthrough"
 import { stripSpeakerNames } from "./tadvSpeech"
+import { readLearnedTopics, writeLearnedTopics } from "./tadvTheoryProgress"
 import { TadvMobileDrawer } from "./TadvMobileDrawer"
 import { tadvBannerClass, tadvCardClass, tadvPageTitleClass } from "./tadvStyles"
-
-const STORAGE_PREFIX = "quizpka-tadv-theory-read-v1"
-
-function readLearnedTopics(userId?: string): string[] {
-  if (typeof window === "undefined") return []
-  try {
-    const raw = localStorage.getItem(`${STORAGE_PREFIX}:${userId ?? "guest"}`)
-    if (!raw) return []
-    const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : []
-  } catch {
-    return []
-  }
-}
-
-function writeLearnedTopics(ids: string[], userId?: string) {
-  if (typeof window === "undefined") return
-  try {
-    localStorage.setItem(`${STORAGE_PREFIX}:${userId ?? "guest"}`, JSON.stringify(ids))
-  } catch {
-    /* noop */
-  }
-}
 
 /** Mở đúng chủ đề khi vào bằng liên kết /tadv/theory?topic=… */
 function readTopicFromUrl(): string {
   const requested =
     typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("topic")
-  return TADV_THEORY_TOPICS.some((t) => t.id === requested)
-    ? (requested as string)
-    : TADV_THEORY_TOPICS[0].id
+  return resolveTadvTopicId(requested) ?? TADV_THEORY_TOPICS[0].id
 }
 
 export function TadvTheoryHub({
@@ -124,22 +99,10 @@ export function TadvTheoryHub({
     return found ?? filteredTopics[0] ?? TADV_THEORY_TOPICS[0]
   }, [activeTopicId, filteredTopics])
 
-  const syncedStage = useMemo(() => {
-    if (!activeTopic.syncRoadmapStageId) return null
-    return tadvRoadmapStages.find((s) => s.id === activeTopic.syncRoadmapStageId) ?? null
-  }, [activeTopic.syncRoadmapStageId])
-
-  const syncedLesson = useMemo(() => {
-    if (!activeTopic.syncRoadmapStageId) return null
-    return tadvStageLessons[activeTopic.syncRoadmapStageId] ?? null
-  }, [activeTopic.syncRoadmapStageId])
-
   const sampleItems = useMemo(
     () => getTadvSampleWalkthrough(activeTopic.sampleQuestions ?? []),
     [activeTopic.sampleQuestions],
   )
-
-  const activeMnemonic = activeTopic.mnemonic ?? syncedStage?.mnemonic[lang] ?? null
 
   const activeIndex = filteredTopics.findIndex((t) => t.id === activeTopic.id)
   const prevTopic = activeIndex > 0 ? filteredTopics[activeIndex - 1] : null
@@ -212,17 +175,17 @@ export function TadvTheoryHub({
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
               <span>
                 {lang === "vi"
-                  ? "Bám sát 50 câu của đề mẫu"
-                  : "Built around the 50 Sample Exam questions"}
+                  ? "Bám sát đề mẫu"
+                  : "Built around the Sample Exam"}
               </span>
             </div>
             <h1 className={cn(tadvPageTitleClass, "mt-1.5 text-[23px] leading-[1.35] sm:text-[28px] sm:leading-[1.35] lg:text-[32px] lg:leading-[1.35]")}>
-              {lang === "vi" ? "Kho Lý thuyết & Kỹ năng làm bài TADV" : "TADV Theory & Skills Handbook"}
+              {lang === "vi" ? "Ôn tập Lý thuyết & Kỹ năng làm bài TADV" : "TADV Theory & Skills Handbook"}
             </h1>
             <p className="mt-1 max-w-2xl text-[13px] font-medium leading-5 text-slate-600 dark:text-slate-300 sm:text-[14px]">
               {lang === "vi"
-                ? "Học từ con số 0: mỗi bài một điểm kiến thức có trong đề mẫu, giải thích bằng lời đơn giản, có ví dụ và câu luyện ngay bên dưới."
-                : "Start from zero: each lesson covers one point from the Sample Exam in simple words, with examples and practice."}
+                ? `${totalCount} bài ngắn, học từ con số 0. Mỗi bài một điểm kiến thức, có ví dụ và câu luyện ngay bên dưới.`
+                : `${totalCount} short lessons from zero. Each covers one point, with examples and practice.`}
             </p>
           </div>
 
@@ -297,7 +260,12 @@ export function TadvTheoryHub({
         <div className="min-w-0 space-y-5">
           <article className={cn(tadvCardClass, "p-5 sm:p-7 lg:p-9")}>
               {/* Article Top Meta */}
-              <div className="flex items-center justify-end border-b border-slate-100 pb-4 dark:border-white/10">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-white/10">
+                <div className="flex flex-wrap items-center gap-2 text-[12px] font-bold">
+                  <span className="text-slate-500 dark:text-slate-300">
+                    {lang === "vi" ? `${activeTopic.readMinutes} phút đọc` : `${activeTopic.readMinutes} min read`}
+                  </span>
+                </div>
                 <button
                   type="button"
                   onClick={() => toggleLearned(activeTopic.id)}
@@ -347,177 +315,7 @@ export function TadvTheoryHub({
                     {activeTopic.beginnerGuide}
                   </p>
                 </div>
-
-                {/* Mnemonic Catchphrase (own or synced from Roadmap) */}
-                {activeMnemonic ? (
-                  <div className="mt-3.5 flex items-start gap-2.5 rounded-[12px] border-2 border-[#1CB0F6]/35 bg-gradient-to-r from-[#E8F7FE] to-[#F0F9FF] px-4 py-3 text-[13.5px] font-extrabold text-[#0E7490] dark:border-sky-400/30 dark:from-sky-500/15 dark:to-sky-900/20 dark:text-sky-200">
-                    <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[#129BDC]" aria-hidden="true" />
-                    <span>
-                      {lang === "vi" ? "Khẩu quyết nhớ nhanh: " : "Quick Mnemonic: "}
-                      {activeMnemonic}
-                    </span>
-                  </div>
-                ) : null}
               </header>
-
-              {/* Synced Roadmap Theory Blocks (Part 1–6 / Overview / Mock) */}
-              {syncedStage && syncedLesson ? (
-                <div className="mt-7 space-y-6">
-                  {/* Opening Example (Synced from Roadmap) */}
-                  <div className="rounded-[12px] border-2 border-amber-200 bg-amber-50 p-4 dark:border-amber-500/25 dark:bg-amber-500/10">
-                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">
-                      {syncedLesson.openingExample.label[lang]}
-                    </p>
-                    <p className="mt-1.5 text-[14px] font-bold leading-6 text-[#100F3E] dark:text-white">
-                      {syncedLesson.openingExample.sentence}
-                    </p>
-                    <p className="mt-1.5 inline-block rounded-[10px] bg-amber-200/70 px-2.5 py-0.5 text-[12px] font-extrabold text-amber-950 dark:bg-amber-500/25 dark:text-amber-200">
-                      {syncedLesson.openingExample.highlight}
-                    </p>
-                    <p className="mt-2 text-[13px] font-medium leading-5 text-slate-700 dark:text-slate-200">
-                      → {syncedLesson.openingExample.takeaway[lang]}
-                    </p>
-                  </div>
-
-                  {/* 2-Column Formulas + Step-by-Step Timeline (Synced from Roadmap) */}
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <div className="rounded-[12px] border-2 border-[#E5E5E5] bg-slate-50/70 p-4 dark:border-white/10 dark:bg-white/[0.03]">
-                      <h3 className="text-[16px] text-[#100F3E] dark:text-white">
-                        {lang === "vi" ? "Công thức & Quy tắc cốt lõi" : "Core Formulas"}
-                      </h3>
-                      <div className="mt-3 space-y-2.5">
-                        {syncedLesson.formulas.map((item, idx) => (
-                          <div
-                            key={idx}
-                            className="rounded-[12px] border-2 border-[#BAE6FD] bg-white p-3 dark:border-sky-500/25 dark:bg-slate-900"
-                          >
-                            <p className="text-[11.5px] font-extrabold text-[#129BDC] dark:text-sky-300">
-                              {item.title[lang]}
-                            </p>
-                            <p className="mt-1 text-[13px] font-bold text-[#100F3E] dark:text-white">
-                              {item.formula}
-                            </p>
-                            <p className="mt-1 text-[12px] text-slate-500 dark:text-slate-400">
-                              {item.example}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="rounded-[12px] border-2 border-[#E5E5E5] bg-slate-50/70 p-4 dark:border-white/10 dark:bg-white/[0.03]">
-                      <h3 className="text-[16px] text-[#100F3E] dark:text-white">
-                        {lang === "vi" ? "Các bước làm bài chuẩn" : "Step-by-step workflow"}
-                      </h3>
-                      <ol className="mt-3 space-y-2.5">
-                        {syncedStage.steps.map((step, idx) => (
-                          <li key={idx} className="flex items-start gap-2.5 text-[13px] leading-5">
-                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#1CB0F6] text-[10.5px] font-extrabold text-white">
-                              {`0${idx + 1}`}
-                            </span>
-                            <span className="text-slate-700 dark:text-slate-200">{step[lang]}</span>
-                          </li>
-                        ))}
-                      </ol>
-                    </div>
-                  </div>
-
-                  {/* Synced Reference Table */}
-                  <div className="space-y-2">
-                    <h3 className="text-[17px] text-[#100F3E] dark:text-white">
-                      {syncedLesson.table.title[lang]}
-                    </h3>
-                    <div className="overflow-x-auto rounded-[12px] border-2 border-[#E5E5E5] dark:border-white/10">
-                      <table className="w-full min-w-[460px] border-collapse text-left text-[13px]">
-                        <thead>
-                          <tr className="bg-[#F0F9FF] text-[#0E7490] dark:bg-sky-500/15 dark:text-sky-200">
-                            {syncedLesson.table.headers.map((header, i) => (
-                              <th
-                                key={i}
-                                className="border-b border-slate-200 px-3.5 py-2.5 font-extrabold dark:border-white/10"
-                              >
-                                {header[lang]}
-                              </th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-white/10">
-                          {syncedLesson.table.rows.map((row, rIdx) => (
-                            <tr
-                              key={rIdx}
-                              className="bg-white transition-colors hover:bg-slate-50/80 dark:bg-slate-900 dark:hover:bg-white/[0.03]"
-                            >
-                              {row.map((cell, cIdx) => (
-                                <td
-                                  key={cIdx}
-                                  className={cn(
-                                    "px-3.5 py-2.5 align-top leading-5",
-                                    cIdx === 0
-                                      ? "font-bold text-[#100F3E] dark:text-white"
-                                      : "text-slate-600 dark:text-slate-300",
-                                  )}
-                                >
-                                  {cell[lang]}
-                                </td>
-                              ))}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-
-                  {/* Synced Common Traps (Chưa đúng vs Cách xử lý đúng) */}
-                  {syncedStage.traps.length > 0 ? (
-                    <div className="space-y-2.5">
-                      <h3 className="flex items-center gap-2 text-[17px] text-[#100F3E] dark:text-white">
-                        <AlertTriangle className="h-4 w-4 text-amber-500" aria-hidden="true" />
-                        <span>
-                          {lang === "vi"
-                            ? "Bẫy hay mắc & Cách xử lý đúng"
-                            : "Common Traps & How to Fix"}
-                        </span>
-                      </h3>
-                      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                        {syncedStage.traps.map((item, idx) => (
-                          <div
-                            key={idx}
-                            className="rounded-[12px] border-2 border-[#E5E5E5] bg-white p-3.5 dark:border-white/10 dark:bg-slate-800"
-                          >
-                            <p className="text-[12.5px] font-bold text-rose-600 dark:text-rose-400">
-                              ✕ {item.trap[lang]}
-                            </p>
-                            <p className="mt-1.5 text-[12.5px] font-semibold text-emerald-700 dark:text-emerald-300">
-                              ✓ {item.fix[lang]}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ) : null}
-
-                  {/* Synced Quick Checklist */}
-                  <div className="rounded-[12px] border-2 border-[#BAE6FD] bg-[#F0F9FF]/80 p-4 dark:border-sky-500/25 dark:bg-sky-500/10">
-                    <p className="text-[11.5px] font-extrabold uppercase tracking-wider text-[#129BDC] dark:text-sky-300">
-                      {lang === "vi" ? "Checklist tự kiểm tra trước khi làm bài" : "Quick Self-Check"}
-                    </p>
-                    <ul className="mt-2 space-y-1.5">
-                      {syncedLesson.quickChecklist.map((item, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-2 text-[13px] font-semibold text-[#100F3E] dark:text-slate-200"
-                        >
-                          <CheckCircle2
-                            className="mt-0.5 h-4 w-4 shrink-0 text-[#129BDC]"
-                            aria-hidden="true"
-                          />
-                          <span>{item[lang]}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ) : null}
 
               {/* Sections */}
               <div className="mt-7 space-y-8">
@@ -553,7 +351,13 @@ export function TadvTheoryHub({
                     ) : null}
                     {section.table ? (
                       <div className="overflow-x-auto rounded-[12px] border-2 border-[#E5E5E5] dark:border-white/10">
-                        <table className="w-full min-w-[460px] border-collapse text-left text-[13px]">
+                        <table
+                          className={cn(
+                            "w-full border-collapse text-left text-[13px]",
+                            // Bảng tới 3 cột vừa màn hình điện thoại, không bắt vuốt ngang
+                            section.table.headers.length > 3 && "min-w-[460px]",
+                          )}
+                        >
                           <thead>
                             <tr className="bg-[#F0F9FF] text-[#0E7490] dark:bg-sky-500/15 dark:text-sky-200">
                               {section.table.headers.map((header, i) => (
@@ -972,8 +776,8 @@ export function TadvTheoryHub({
                 </p>
                 <p className="mt-0.5 text-[12.5px] text-white/90">
                   {lang === "vi"
-                    ? "Luyện từng chặng trong Lộ trình hoặc bấm giờ thử sức với 1 Đề mẫu + 8 Bộ đề."
-                    : "Practice stage-by-stage in Roadmap or test yourself with 1 Sample + 8 Mock sets."}
+                    ? "Luyện từng Part trong Lộ trình hoặc bấm giờ làm thử đề mẫu."
+                    : "Practise each Part in the Roadmap or take the Sample Exam against the clock."}
                 </p>
               </div>
             </div>
@@ -1034,7 +838,7 @@ function renderSidebarGroups(
                         : "text-slate-600 hover:bg-slate-100/80 hover:text-[#100F3E] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white",
                     )}
                   >
-                    <span className="truncate">{topic.shortTitle}</span>
+                    <span className="min-w-0 flex-1 truncate">{topic.shortTitle}</span>
                     {isDone ? (
                       <CheckCircle2
                         aria-hidden="true"

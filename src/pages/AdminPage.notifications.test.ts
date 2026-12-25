@@ -6,13 +6,14 @@ import { AdminPage } from "./AdminPage"
 const api = vi.hoisted(() => ({
   history: vi.fn(), recipients: vi.fn(), details: vi.fn(), metadata: vi.fn(), send: vi.fn(), revoke: vi.fn(),
   users: vi.fn(), events: vi.fn(), attempts: vi.fn(), payments: vi.fn(), products: vi.fn(), supports: vi.fn(),
+  signups: vi.fn(), submitCount: vi.fn(), submissions: vi.fn(),
   on: vi.fn(), subscribe: vi.fn(), remove: vi.fn(), channel: vi.fn(),
 }))
 vi.mock("@/auth/AuthProvider", () => ({ useAuth: () => ({ profile: null, signOut: vi.fn() }) }))
 vi.mock("@/lib/supabase", () => ({ supabase: { channel: api.channel, removeChannel: api.remove } }))
 vi.mock("@/features/notifications/api/notifications", () => ({ fetchAdminNotificationHistory: api.history, fetchNotificationRecipients: api.recipients, fetchNotificationBatchRecipients: api.details, fetchNotificationBatchDetails: api.metadata, sendAdminNotifications: api.send, revokeAdminNotification: api.revoke }))
-vi.mock("@/features/admin/api/adminUsers", () => ({ fetchAdminUsersPage: api.users, setAdminUserStatus: vi.fn() }))
-vi.mock("@/features/admin/api/adminActivity", () => ({ fetchAdminEvents: api.events, fetchAdminAttempts: api.attempts, fetchUserActivity: vi.fn(), fetchPracticeAttempts: vi.fn() }))
+vi.mock("@/features/admin/api/adminUsers", () => ({ fetchAdminUsersPage: api.users, fetchAdminUserSignupsByDay: api.signups, setAdminUserStatus: vi.fn() }))
+vi.mock("@/features/admin/api/adminActivity", () => ({ fetchAdminEvents: api.events, fetchAdminAttempts: api.attempts, fetchAdminTodaySubmitCount: api.submitCount, fetchAdminTodaySubmissionsBySubject: api.submissions, fetchUserActivity: vi.fn(), fetchPracticeAttempts: vi.fn() }))
 vi.mock("@/features/admin/api/adminPayments", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/features/admin/api/adminPayments")>()), fetchAdminOrders: api.payments }))
 vi.mock("@/features/admin/api/adminEntitlements", () => ({ fetchAdminProducts: api.products, grantAdminPurchase: vi.fn() }))
 vi.mock("@/features/support/api/supportReports", () => ({ fetchSupportReports: api.supports, updateSupportStatus: vi.fn() }))
@@ -42,6 +43,9 @@ beforeEach(() => {
   api.users.mockResolvedValue({ ok: true, error: null, users: [], total: 0, kpis: null })
   api.events.mockResolvedValue({ ok: true, events: [] })
   api.attempts.mockResolvedValue({ ok: true, attempts: [] })
+  api.signups.mockResolvedValue([])
+  api.submitCount.mockResolvedValue({ ok: true, count: 0 })
+  api.submissions.mockResolvedValue({ ok: true, items: [] })
   api.payments.mockResolvedValue({ ok: true, payments: [] })
   api.products.mockResolvedValue([])
   api.supports.mockResolvedValue([])

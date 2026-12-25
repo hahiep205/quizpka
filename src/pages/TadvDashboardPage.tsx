@@ -15,6 +15,7 @@ import {
   writeTadvStudyState,
   type TadvStudyState,
 } from "@/data/tadvFlashcards"
+import { tadvExamOptions } from "@/data/tadvExams"
 import { tadvPaidExamOptions, tadvPaidPartExamOptions } from "@/data/tadvPaidExams"
 import {
   readTadvCompletedStages,
@@ -188,6 +189,22 @@ export function TadvDashboardPage({
     if (sampleExam) handleTryNow(sampleExam)
   }, [handleTryNow, sampleExam])
 
+  // Mobile: trang giới thiệu đề mẫu đã thay hộp thoại, nên vào thẳng cấu hình quiz.
+  const startSampleSetup = useCallback(() => {
+    if (!sampleExam) return
+    const { id, questionBanks } = tadvExamOptions[0]
+    setSetupExam({ ...sampleExam, id, questionBanks })
+  }, [sampleExam, setSetupExam])
+
+  // Nút back của máy đóng luôn bảng cấu hình cùng với trang bên dưới.
+  const setupOpen = setupExam !== null
+  useEffect(() => {
+    if (!setupOpen) return
+    const closeSetup = () => setSetupExam(null)
+    window.addEventListener("popstate", closeSetup)
+    return () => window.removeEventListener("popstate", closeSetup)
+  }, [setSetupExam, setupOpen])
+
   const paidPriceLabel = (paidExam ? formatSubjectPrice(paidExam.subjectCode) : null) ?? t.tests.paidCta
 
   const openPaidFlow = useCallback(() => {
@@ -321,6 +338,11 @@ export function TadvDashboardPage({
     navigate(viewToRoute(next))
   }
 
+  const openTheoryTopic = (topicId: string) => {
+    navigate(appRoutes.tadvTheory, { search: `?topic=${encodeURIComponent(topicId)}` })
+    window.scrollTo({ top: 0 })
+  }
+
   // Mobile page menu (roadmap, theory). Browser back/forward to another view closes it.
   const [menuView, setMenuView] = useState<TadvDashboardView | null>(null)
   if (menuView !== null && menuView !== view) setMenuView(null)
@@ -408,11 +430,14 @@ export function TadvDashboardPage({
           if (next !== lang) onToggleLang()
         }}
         authenticated
+        xpInfo={xpInfo}
         streakCount={streakCount}
+        studyDays={studyState.streakDays}
         userDisplayName={displayName}
         userEmail={user?.email ?? undefined}
         userAvatarUrl={profile?.avatar_url}
         onOpenSupport={() => onOpenContact("Support")}
+        onOpenReport={() => onOpenContact("Report")}
         onSignOut={handleSignOut}
         onOpenPageMenu={
           view === "roadmap" || view === "theory" ? () => setMenuView(view) : undefined
@@ -444,7 +469,9 @@ export function TadvDashboardPage({
               window.scrollTo({ top: 0 })
             }}
             onOpenTheory={() => goView("theory")}
+            onOpenTheoryTopic={openTheoryTopic}
             onOpenSample={openSampleFlow}
+            onStartSample={startSampleSetup}
             onOpenPaidOrTests={() => goView("tests")}
             onPrimaryAction={() => goView("roadmap")}
           />
@@ -462,10 +489,7 @@ export function TadvDashboardPage({
             onEarnStars={handleEarnStars}
             onPractice={handlePracticeTarget}
             stageStars={studyState.stageStars}
-            onOpenTheoryTopic={(topicId) => {
-              navigate(appRoutes.tadvTheory, { search: `?topic=${encodeURIComponent(topicId)}` })
-              window.scrollTo({ top: 0 })
-            }}
+            onOpenTheoryTopic={openTheoryTopic}
             menuOpen={pageMenuOpen}
             onCloseMenu={closePageMenu}
           />

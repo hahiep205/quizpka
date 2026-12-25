@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react"
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react"
 import { appRoutes, isTadvSubdomain, isToeicSubdomain, navigate } from "@/app/navigation"
 import { TadvSubdomainPage } from "@/pages/TadvSubdomainPage"
 import { TadvGrowthCard } from "./TadvGrowthCard"
 import { computeTadvXp } from "@/data/tadvFlashcards"
 import { TadvDashboardPage } from "@/pages/TadvDashboardPage"
 import {
+  TADV_THEORY_LESSON_COUNT,
   readTadvCompletedStages,
   tadvExamParts,
   tadvHeroMiniQuestions,
@@ -19,7 +20,12 @@ import { TADV_SAMPLE_WALKTHROUGH } from "@/data/tadvSampleWalkthrough"
 import practice1Bank from "@/data/tadvRoadmapBanks/practice1.json"
 import practice2Bank from "@/data/tadvRoadmapBanks/practice2.json"
 import sampleBank from "@/data/tadvRoadmapBanks/sample.json"
-import { TADV_THEORY_GROUPS, TADV_THEORY_TOPICS } from "@/data/tadvTheoryHandbook"
+import {
+  TADV_MERGED_TOPIC_IDS,
+  TADV_THEORY_GROUPS,
+  TADV_THEORY_TOPICS,
+  resolveTadvTopicId,
+} from "@/data/tadvTheoryHandbook"
 import { PRACTICE_HISTORY_KEY, type PracticeHistoryItem } from "@/lib/practiceSession"
 
 // --- Mocks (100% isolated — zero calls to production Supabase) ---
@@ -73,6 +79,8 @@ vi.mock("@/lib/purchases", async (importOriginal) => {
 
 vi.mock("@/features/activity/lib/activityLog", () => ({
   logActivityEvent: mockLogActivity,
+  beginAttemptSession: () => "test-session",
+  currentAttemptSession: () => "test-session",
 }))
 
 vi.mock("@/features/quiz/api/paidBank", () => ({
@@ -209,9 +217,16 @@ describe("TADV roadmap data integrity & localStorage fuzz safety", () => {
       expect(lesson.formulas.length).toBeGreaterThanOrEqual(1)
       expect(lesson.table.headers.length).toBeGreaterThanOrEqual(2)
       expect(lesson.table.rows.length).toBeGreaterThanOrEqual(3)
-      // Stage 2–7 practise every question type of their Part in the Sample Exam.
+      for (const row of lesson.table.rows) expect(row).toHaveLength(lesson.table.headers.length)
+      // Phần Lý thuyết & Skill của 6 Part không nhắc tới bộ 8 đề ôn tập.
+      if (stage.stageNumber >= 2 && stage.stageNumber <= 7) {
+        const shown = JSON.stringify([lesson, stage.keyTopics, stage.steps, stage.traps])
+        expect(shown).not.toMatch(/đề ôn|bộ đề|[89] đề|practice set|[89] sets/i)
+      }
+      // Stage 2–7 practise every question type of their Part in the Sample Exam, plus the types
+      // that only appear in the practice sets.
       const examPart = tadvExamParts.find((p) => p.partNumber === stage.stageNumber - 1)
-      expect(lesson.practiceExamples).toHaveLength(examPart?.questionCount ?? 3)
+      expect(lesson.practiceExamples.length).toBeGreaterThanOrEqual(examPart?.questionCount ?? 3)
       expect(new Set(lesson.practiceExamples.map((ex) => ex.id)).size).toBe(
         lesson.practiceExamples.length,
       )
@@ -265,6 +280,37 @@ describe("TADV roadmap data integrity & localStorage fuzz safety", () => {
         for (const row of section.table?.rows ?? []) {
           expect(row).toHaveLength(section.table!.headers.length)
         }
+      }
+    }
+  })
+
+  it("keeps lesson links, merged ids and quizzes valid", () => {
+    expect(TADV_THEORY_TOPICS).toHaveLength(TADV_THEORY_LESSON_COUNT)
+    const ids = new Set(TADV_THEORY_TOPICS.map((topic) => topic.id))
+    for (const [oldId, newId] of Object.entries(TADV_MERGED_TOPIC_IDS)) {
+      expect(ids.has(oldId)).toBe(false)
+      expect(resolveTadvTopicId(oldId)).toBe(newId)
+    }
+    expect(resolveTadvTopicId("khong-ton-tai")).toBeNull()
+    for (const stage of tadvRoadmapStages) {
+      expect(stage.studyFirst?.length).toBeGreaterThanOrEqual(2)
+      for (const id of stage.studyFirst ?? []) expect(ids.has(id), id).toBe(true)
+    }
+    // Trang Lý thuyết không nhắc tới bộ 8 đề ôn tập.
+    expect(JSON.stringify([TADV_THEORY_GROUPS, TADV_THEORY_TOPICS])).not.toMatch(
+      /đề ôn|bộ đề|[89] đề|khuôn đề|trên 45|khẩu quyết/i,
+    )
+    const quizIds = new Set<string>()
+    for (const topic of TADV_THEORY_TOPICS) {
+      if (topic.groupId !== "overview") {
+        expect(topic.practiceQuestions.length, topic.id).toBeGreaterThanOrEqual(6)
+      }
+      for (const q of topic.practiceQuestions) {
+        expect(quizIds.has(q.id), q.id).toBe(false)
+        quizIds.add(q.id)
+        const options = q.options.map((option) => option.text)
+        expect(new Set(options).size, q.id).toBe(options.length)
+        expect(q.options.some((option) => option.key === q.answer), q.id).toBe(true)
       }
     }
   })
@@ -624,7 +670,7 @@ describe("TadvDashboardPage functional, paywall & history isolation tests", () =
     fireEvent.click(screen.getByRole("button", { name: /So sánh hơn: tính từ ngắn/ }))
     fireEvent.click(screen.getAllByRole("button", { name: "Học kỹ điểm này" })[1])
     expect(window.location.pathname).toBe(appRoutes.tadvTheory)
-    expect(screen.getByRole("heading", { name: "So sánh hơn: lighter than" })).toBeTruthy()
+    expect(screen.getByRole("heading", { name: "So sánh hơn và so sánh nhất" })).toBeTruthy()
   })
 
   it("keeps the listening script closed until the learner asks for it or answers", () => {
@@ -640,7 +686,7 @@ describe("TadvDashboardPage functional, paywall & history isolation tests", () =
     )
     fireEvent.click(screen.getByRole("button", { name: /^Part 1 —/ }))
     fireEvent.click(screen.getByRole("tab", { name: /2\. Lý thuyết & Skill/ }))
-    fireEvent.click(screen.getByRole("button", { name: /Bài tập \(5 câu\)/ }))
+    fireEvent.click(screen.getByRole("button", { name: /Bài tập \(8 câu\)/ }))
     expect(screen.queryByText(/Let's say half past five/)).toBeNull()
     fireEvent.click(screen.getByRole("button", { name: "Xem lời thoại" }))
     expect(screen.getByText(/Let's say half past five/)).toBeTruthy()
@@ -668,6 +714,11 @@ describe("TadvDashboardPage functional, paywall & history isolation tests", () =
     expect(screen.getByText("Thông tin cá nhân")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: /Góp ý/ }))
     expect(onOpenContact).toHaveBeenCalledWith("Support")
+
+    fireEvent.click(screen.getByRole("button", { name: /Mở khu vực tài khoản/ }))
+    expect(screen.getByRole("link", { name: "Quizpka" }).getAttribute("href")).toBe("https://quizpka.online")
+    fireEvent.click(screen.getByRole("button", { name: "Báo lỗi" }))
+    expect(onOpenContact).toHaveBeenCalledWith("Report")
   })
 
   it("supports ForumFlash-style Top Header, Account Display Controls, Sổ tay scratchpad, and uses /tadv routes", () => {
@@ -694,8 +745,23 @@ describe("TadvDashboardPage functional, paywall & history isolation tests", () =
 
     // Open Account dropdown — display controls (HIỂN THỊ) are removed
     fireEvent.click(screen.getByRole("button", { name: /Mở khu vực tài khoản/ }))
-    expect(screen.getByText("Thông tin cá nhân")).toBeTruthy()
+    const popoverHeading = screen.getByText("Thông tin cá nhân")
+    expect(popoverHeading).toBeTruthy()
     expect(screen.queryByText("HIỂN THỊ")).toBeNull()
+
+    // Mobile learning progress card is moved inside the Account popover (below email, above buttons)
+    const popover = popoverHeading.parentElement!
+    const popoverGrowth = within(popover).getByRole("region", { name: "Tiến độ học tập" })
+    expect(popoverGrowth.className).toContain("md:hidden")
+    const emailEl = within(popover).getByText("student@phenikaa.edu.vn")
+    const feedbackBtn = within(popover).getByRole("button", { name: /Góp ý/ })
+    expect(emailEl.compareDocumentPosition(popoverGrowth) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(popoverGrowth.compareDocumentPosition(feedbackBtn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+
+    // Home page learning progress card is desktop-only (hidden below lg)
+    const mainGrowth = within(screen.getByRole("main")).getByRole("region", { name: "Tiến độ học tập" })
+    expect(mainGrowth.className).toContain("hidden")
+    expect(mainGrowth.className).toContain("lg:flex")
 
     // Floating Zen & Sổ tay pills are removed
     expect(screen.queryByTitle("Sổ tay & Tra từ")).toBeNull()
@@ -759,6 +825,88 @@ describe("TadvDashboardPage functional, paywall & history isolation tests", () =
     }
   })
 
+  it.each([
+    [/Bạn cần ít nhất bao nhiêu điểm/, "Điểm qua môn", "diem-qua-mon"],
+    [/Xem đề thi mẫu TADV mới nhất/, "Đề thi mẫu", "de-mau"],
+  ])("opens %s as a full page on mobile and goes back to /tadv", async (trigger, heading, slug) => {
+    vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+    try {
+      navigate(appRoutes.tadv)
+      render(
+        <TadvDashboardPage lang="vi" theme="light" onToggleLang={vi.fn()} onToggleTheme={vi.fn()} onOpenContact={vi.fn()} />,
+      )
+      fireEvent.click(screen.getByRole("button", { name: trigger }))
+      expect(screen.getByRole("heading", { name: heading })).toBeTruthy()
+      expect(window.location.search).toBe(`?xem=${slug}`)
+      fireEvent.click(screen.getByRole("button", { name: "Quay lại trang TADV" }))
+      expect(screen.queryByRole("dialog")).toBeNull()
+      await waitFor(() => expect(window.location.search).toBe(""))
+      expect(window.location.pathname).toBe(appRoutes.tadv)
+
+      // Nút back của trình duyệt cũng đóng trang
+      fireEvent.click(screen.getByRole("button", { name: trigger }))
+      window.history.back()
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+      expect(window.location.pathname).toBe(appRoutes.tadv)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it("on mobile, lists every theory lesson and opens the chosen one, and starts the sample exam", async () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+    try {
+      navigate(appRoutes.tadv)
+      render(
+        <TadvDashboardPage lang="vi" theme="light" onToggleLang={vi.fn()} onToggleTheme={vi.fn()} onOpenContact={vi.fn()} />,
+      )
+      // Đề mẫu: trang giới thiệu -> thẳng tới cấu hình quiz, không qua hộp thoại cũ
+      fireEvent.click(screen.getByRole("button", { name: /Làm thử đề thi mẫu của trường/ }))
+      expect(window.location.search).toBe("?xem=lam-thu")
+      fireEvent.click(screen.getByRole("button", { name: "Bắt đầu làm bài" }))
+      // Bảng cấu hình hiện ngay trên trang; đóng bảng thì vẫn ở lại trang
+      expect(screen.getByRole("dialog", { name: "Cấu hình Quiz" })).toBeTruthy()
+      expect(window.location.search).toBe("?xem=lam-thu")
+      fireEvent.keyDown(document.body, { key: "Escape" })
+      await waitFor(() => expect(screen.queryByRole("dialog", { name: "Cấu hình Quiz" })).toBeNull())
+      expect(screen.getByRole("button", { name: "Bắt đầu làm bài" })).toBeTruthy()
+      expect(document.body.style.overflow).toBe("hidden")
+
+      // Back của máy khi bảng đang mở: đóng cả hai, về /tadv
+      fireEvent.click(screen.getByRole("button", { name: "Bắt đầu làm bài" }))
+      window.history.back()
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+      expect(window.location.search).toBe("")
+      expect(document.body.style.overflow).toBe("")
+
+      // Bắt đầu quiz: sang trang làm bài và trả lại cuộn trang
+      fireEvent.click(screen.getByRole("button", { name: /Làm thử đề thi mẫu của trường/ }))
+      fireEvent.click(screen.getByRole("button", { name: "Bắt đầu làm bài" }))
+      fireEvent.click(screen.getByRole("button", { name: "Bắt đầu" }))
+      expect(window.location.pathname).toBe(appRoutes.tadvPractice)
+      cleanup()
+      expect(document.body.style.overflow).toBe("")
+      navigate(appRoutes.tadv)
+      render(
+        <TadvDashboardPage lang="vi" theme="light" onToggleLang={vi.fn()} onToggleTheme={vi.fn()} onOpenContact={vi.fn()} />,
+      )
+
+      // Lý thuyết: mục lục -> bài tương ứng
+      fireEvent.click(screen.getByRole("button", { name: /30 bài ngắn/ }))
+      expect(window.location.search).toBe("?xem=muc-luc")
+      await screen.findByText("Đã học 0/30 bài")
+      const dialog = within(screen.getByRole("dialog"))
+      expect(dialog.getAllByRole("listitem")).toHaveLength(TADV_THEORY_TOPICS.length)
+      const topic = TADV_THEORY_TOPICS[7]
+      fireEvent.click(dialog.getByRole("button", { name: topic.shortTitle }))
+      expect(window.location.pathname).toBe(appRoutes.tadvTheory)
+      expect(window.location.search).toBe(`?topic=${topic.id}`)
+      expect(screen.getByRole("heading", { level: 2, name: topic.title })).toBeTruthy()
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   it("previews all sample pages and offers the same PDF for download and a new tab", async () => {
     navigate(appRoutes.tadv)
     render(
@@ -783,31 +931,30 @@ describe("TadvDashboardPage functional, paywall & history isolation tests", () =
     expect(screen.queryByRole("dialog")).toBeNull()
   })
 
-  it("opens each home Part card straight into that Part of the Roadmap", () => {
-    for (const part of tadvExamParts) {
-      navigate(appRoutes.tadv)
-      const { unmount } = render(
-        <TadvDashboardPage
-          lang="vi"
-          theme="light"
-          onToggleLang={vi.fn()}
-          onToggleTheme={vi.fn()}
-          onOpenContact={vi.fn()}
-        />,
-      )
-      fireEvent.click(screen.getByRole("button", { name: new RegExp(`Part ${part.partNumber}: .*câu`) }))
-      expect(window.location.pathname).toBe(appRoutes.tadvRoadmap)
-      expect(window.location.search).toBe(`?part=${part.partNumber}`)
-      expect(screen.getByRole("heading", { name: new RegExp(`^Part ${part.partNumber}:`) })).toBeTruthy()
+  it.each(tadvExamParts)("opens home Part card $partNumber straight into that Part of the Roadmap", (part) => {
+    navigate(appRoutes.tadv)
+    render(
+      <TadvDashboardPage
+        lang="vi"
+        theme="light"
+        onToggleLang={vi.fn()}
+        onToggleTheme={vi.fn()}
+        onOpenContact={vi.fn()}
+      />,
+    )
+    fireEvent.click(screen.getByRole("button", { name: new RegExp(`Part ${part.partNumber}: .*câu`) }))
+    expect(window.location.pathname).toBe(appRoutes.tadvRoadmap)
+    expect(window.location.search).toBe(`?part=${part.partNumber}`)
+    expect(screen.getByRole("heading", { name: new RegExp(`^Part ${part.partNumber}:`) })).toBeTruthy()
 
-      // Leaving the Part returns to the 6-Part list and clears it from the URL
-      fireEvent.click(screen.getByRole("button", { name: "Lộ trình 6 Part" }))
-      expect(window.location.search).toBe("")
-      expect(screen.getByRole("heading", { name: "Lộ trình 6 Part" })).toBeTruthy()
-      unmount()
-    }
+    // Leaving the Part returns to the 6-Part list and clears it from the URL
+    fireEvent.click(screen.getByRole("button", { name: "Lộ trình 6 Part" }))
+    expect(window.location.search).toBe("")
+    expect(screen.getByRole("heading", { name: "Lộ trình 6 Part" })).toBeTruthy()
+  })
 
-    // "Tất cả" next to the Part cards opens the 6-Part list
+  it("opens the 6-Part list from the main navigation and for an invalid Part number", () => {
+    // "Lộ trình" in the main navigation opens the 6-Part list
     navigate(appRoutes.tadv)
     const home = render(
       <TadvDashboardPage
@@ -818,7 +965,8 @@ describe("TadvDashboardPage functional, paywall & history isolation tests", () =
         onOpenContact={vi.fn()}
       />,
     )
-    fireEvent.click(screen.getByRole("button", { name: "Tất cả" }))
+    const mainNav = screen.getByRole("navigation", { name: "Điều hướng chính" })
+    fireEvent.click(within(mainNav).getByRole("button", { name: "Lộ trình" }))
     expect(window.location.pathname).toBe(appRoutes.tadvRoadmap)
     expect(screen.getByRole("heading", { name: "Lộ trình 6 Part" })).toBeTruthy()
     home.unmount()
@@ -897,26 +1045,26 @@ describe("TadvDashboardPage functional, paywall & history isolation tests", () =
     // Open Lý thuyết tab
     fireEvent.click(screen.getAllByRole("button", { name: "Lý thuyết" })[0])
     expect(window.location.pathname).toBe(appRoutes.tadvTheory)
-    expect(screen.getByText("Kho Lý thuyết & Kỹ năng làm bài TADV")).toBeTruthy()
-    expect(screen.getByText("Giới thiệu chung về kỳ thi TADV")).toBeTruthy()
+    expect(screen.getByText("Ôn tập Lý thuyết & Kỹ năng làm bài TADV")).toBeTruthy()
+    expect(screen.getByRole("heading", { name: TADV_THEORY_TOPICS[0].title })).toBeTruthy()
     expect(screen.getByText(/Góc cho người mất gốc/)).toBeTruthy()
 
-    // Open synced Part 1 topic from Roadmap and confirm synced blocks appear
+    // Open the Part 1 skill lesson: no priority badges, exam counts or mnemonics
     fireEvent.click(screen.getAllByRole("button", { name: "Part 1 · Nghe ngắn" })[0])
     expect(screen.getByText("Part 1: Nghe hội thoại ngắn (Câu 1–5)")).toBeTruthy()
-    expect(screen.getByText("Các bước làm bài chuẩn")).toBeTruthy()
-    expect(screen.getByText("Bẫy hay mắc & Cách xử lý đúng")).toBeTruthy()
+    expect(document.body.textContent).not.toMatch(/★|câu trong 9 đề|khẩu quyết/i)
+    expect(screen.getByRole("heading", { name: "2. Gạch dần từng đáp án" })).toBeTruthy()
 
-    // Select Hệ thống thì directly from TOC
-    fireEvent.click(screen.getAllByRole("button", { name: "Hệ thống thì" })[0])
-    expect(screen.getByText("Hệ thống thì: 5 thì xuất hiện trong đề mẫu")).toBeTruthy()
+    // Select the tenses lesson directly from TOC
+    fireEvent.click(screen.getAllByRole("button", { name: "Hiện tại đơn, quá khứ đơn" })[0])
+    expect(screen.getByRole("heading", { name: "Hiện tại đơn, quá khứ đơn và hiện tại tiếp diễn" })).toBeTruthy()
     expect(screen.getByText(/Lỗi người mất gốc hay sai/)).toBeTruthy()
 
     // Answer an interactive practice example directly in theory view
-    expect(screen.getAllByText("Part 3 · Câu luyện")).toHaveLength(5)
-    fireEvent.click(screen.getByRole("button", { name: /D\.\s*stops/ }))
+    expect(screen.getAllByText("Part 3 · Câu luyện")).toHaveLength(8)
+    fireEvent.click(screen.getByRole("button", { name: /D\.\s*drinks/ }))
     expect(screen.getByText(/Chính xác! Đáp án D/)).toBeTruthy()
-    expect(screen.getByText(/Đúng: 1\/5/)).toBeTruthy()
+    expect(screen.getByText(/Đúng: 1\/8/)).toBeTruthy()
 
     // Mark as learned
     fireEvent.click(screen.getByRole("button", { name: "Đánh dấu đã học" }))

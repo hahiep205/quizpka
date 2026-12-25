@@ -1,10 +1,9 @@
 export type TadvTheoryGroupId =
   | "overview"
   | "foundations"
-  | "skills"
   | "grammar"
   | "vocabulary"
-  | "techniques"
+  | "skills"
 
 export type TadvTheoryTable = {
   caption?: string
@@ -62,12 +61,8 @@ export type TadvTheoryTopic = {
   curatedNote: string
   /** Giải thích đời thường dễ hiểu nhất cho người mới bắt đầu / mất gốc */
   beginnerGuide: string
-  /** Khẩu quyết ngắn gọn dễ thuộc lòng */
-  mnemonic?: string
   /** Các lỗi sai hay gặp (Sai vs Đúng) */
   commonMistakes?: TadvCommonMistake[]
-  /** Hiển thị kèm nội dung Chặng tương ứng từ Lộ trình (tadvRoadmapStages + tadvStageLessons) */
-  syncRoadmapStageId?: string
   /** Các câu của Đề mẫu được giải lại ngay trong chủ đề này (tadvSampleWalkthrough) */
   sampleQuestions?: number[]
   sections: TadvTheorySection[]
@@ -111,4 +106,28 @@ export function ownQuestion(input: {
     explanation: input.explanation,
     theoryLink: input.review,
   }
+}
+
+/** Tạo nhanh các câu luyện của một bài: cùng tiền tố id, cùng Part, cùng chỗ cần ôn lại. */
+export function quizFor(prefix: string, part: number, review: string) {
+  return (
+    no: number,
+    question: string,
+    options: string[],
+    answer: AnswerKey,
+    explanation: string,
+    context?: { title: string; text: string; listening?: boolean },
+  ): TadvTheoryPracticeQuestion =>
+    ownQuestion({
+      id: `${prefix}-${no}`,
+      part,
+      question,
+      options,
+      answer,
+      explanation,
+      review,
+      contextTitle: context?.title,
+      contextText: context?.text,
+      isListening: context?.listening,
+    })
 }

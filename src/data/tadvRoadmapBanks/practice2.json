@@ -166,15 +166,15 @@
         },
         {
           "id": 13,
-          "question": "Is your new phone ___ than your old one?",
+          "question": "The streets are full ___ people during the festival.",
           "options": {
-            "A": "good",
-            "B": "best",
-            "C": "better",
-            "D": "more good"
+            "A": "with",
+            "B": "by",
+            "C": "of",
+            "D": "for"
           },
           "answer": "C",
-          "explainAnswer": "Có “than” nên dùng so sánh hơn. “Good” là từ bất quy tắc: good → better, không nói “more good”."
+          "explainAnswer": "Học cả cụm: full of = đầy. Không dùng full with."
         },
         {
           "id": 14,
@@ -226,15 +226,15 @@
         },
         {
           "id": 18,
-          "question": "I ___ call you tonight if I hear any news.",
+          "question": "Are you worried ___ the exam tomorrow?",
           "options": {
-            "A": "will",
-            "B": "would",
-            "C": "am",
-            "D": "did"
+            "A": "about",
+            "B": "with",
+            "C": "to",
+            "D": "at"
           },
           "answer": "A",
-          "explainAnswer": "Vế “if I hear” ở hiện tại đơn, nên là điều kiện loại 1 và vế kia dùng will."
+          "explainAnswer": "Học cả cụm: worried about = lo lắng về."
         },
         {
           "id": 19,
@@ -250,15 +250,15 @@
         },
         {
           "id": 20,
-          "question": "English ___ in many countries around the world.",
+          "question": "My house is quite different ___ yours.",
           "options": {
-            "A": "speaks",
-            "B": "is speaking",
-            "C": "spoke",
-            "D": "is spoken"
+            "A": "of",
+            "B": "by",
+            "C": "at",
+            "D": "from"
           },
           "answer": "D",
-          "explainAnswer": "Tiếng Anh không tự nói mà “được nói”, nên dùng bị động hiện tại đơn: is + V3 → is spoken."
+          "explainAnswer": "Học cả cụm: different from = khác với."
         },
         {
           "id": 21,
@@ -274,15 +274,15 @@
         },
         {
           "id": 22,
-          "question": "What ___ you do if you won a lot of money?",
+          "question": "My parents were really proud ___ me when I won the race.",
           "options": {
-            "A": "will",
-            "B": "would",
-            "C": "did",
-            "D": "are"
+            "A": "for",
+            "B": "of",
+            "C": "with",
+            "D": "to"
           },
           "answer": "B",
-          "explainAnswer": "“If you won” (quá khứ đơn) là chuyện tưởng tượng, điều kiện loại 2, nên vế kia dùng would."
+          "explainAnswer": "Học cả cụm: proud of = tự hào về."
         },
         {
           "id": 23,
@@ -310,15 +310,15 @@
         },
         {
           "id": 25,
-          "question": "I'm hungry. Is there ___ to eat in the fridge?",
+          "question": "He's bored ___ watching the same film again and again.",
           "options": {
-            "A": "anything",
-            "B": "anyone",
-            "C": "anywhere",
-            "D": "everyone"
+            "A": "with",
+            "B": "at",
+            "C": "for",
+            "D": "to"
           },
           "answer": "A",
-          "explainAnswer": "Hỏi về đồ ăn (vật) nên dùng anything. “Anyone” chỉ người, “anywhere” chỉ nơi chốn."
+          "explainAnswer": "Học cả cụm: bored with = chán. Sau with dùng V-ing: watching."
         }
       ]
     },
@@ -389,15 +389,15 @@
         },
         {
           "id": 31,
-          "question": "These headphones are ____, so you don't need a cable.",
+          "question": "Our tennis match is on ____ number three.",
           "options": {
-            "A": "formal",
-            "B": "wireless",
-            "C": "engaged",
-            "D": "native"
+            "A": "pitch",
+            "B": "court",
+            "C": "piste",
+            "D": "aisle"
           },
           "answer": "B",
-          "explainAnswer": "Wireless = không dây (wire = dây, -less = không có). Không cần dây cáp là dấu hiệu."
+          "explainAnswer": "Quần vợt chơi trên court. pitch là sân bóng đá, piste là đường trượt tuyết, aisle là lối đi."
         },
         {
           "id": 32,
@@ -413,15 +413,15 @@
         },
         {
           "id": 33,
-          "question": "The dog carried a big ____ into the garden and started to eat it.",
+          "question": "The ____ was so loud that the baby woke up.",
           "options": {
-            "A": "bone",
-            "B": "tunnel",
-            "C": "storm",
-            "D": "rank"
+            "A": "thunderstorm",
+            "B": "drizzle",
+            "C": "degree",
+            "D": "fare"
           },
           "answer": "A",
-          "explainAnswer": "Bone = khúc xương, món chó thích. Tunnel = đường hầm, storm = bão, rank = cấp bậc."
+          "explainAnswer": "loud (ồn) → thunderstorm (bão có sấm). drizzle là mưa phùn, rất nhẹ. degree = độ, fare = tiền vé."
         },
         {
           "id": 34,
@@ -437,15 +437,15 @@
         },
         {
           "id": 35,
-          "question": "It was a difficult problem, but in the end Lan found a ____.",
+          "question": "My parents ____ to work by train every day.",
           "options": {
-            "A": "mixture",
-            "B": "moustache",
-            "C": "fare",
-            "D": "solution"
+            "A": "collide",
+            "B": "retire",
+            "C": "propose",
+            "D": "commute"
           },
           "answer": "D",
-          "explainAnswer": "Solution = lời giải, cách giải quyết. Hay đi với “problem” (vấn đề): find a solution."
+          "explainAnswer": "to work + by train + every day → commute (đi làm hằng ngày). collide = va chạm, retire = nghỉ hưu, propose = cầu hôn."
         },
         {
           "id": 36,
@@ -473,27 +473,27 @@
         },
         {
           "id": 38,
-          "question": "Always check your shoes in the desert. A ____ could be hiding inside!",
+          "question": "She doesn't like her boss, so she is going to ____ her job.",
           "options": {
-            "A": "scorpion",
-            "B": "turbine",
-            "C": "tunnel",
-            "D": "statue"
+            "A": "quit",
+            "B": "wear",
+            "C": "kick",
+            "D": "skid"
           },
           "answer": "A",
-          "explainAnswer": "Scorpion = con bọ cạp, sống ở sa mạc và hay chui vào giày. Các từ còn lại không phải con vật."
+          "explainAnswer": "Không thích sếp → quit her job (bỏ việc). wear = mặc, kick = đá, skid = trượt bánh."
         },
         {
           "id": 39,
-          "question": "I saw an ____ for this phone on TV, so I decided to buy one.",
+          "question": "Minh and Hai ____ out yesterday, and now they aren't speaking.",
           "options": {
-            "A": "islander",
-            "B": "experiment",
-            "C": "aisle",
-            "D": "advert"
+            "A": "got",
+            "B": "kept",
+            "C": "woke",
+            "D": "fell"
           },
           "answer": "D",
-          "explainAnswer": "Advert = quảng cáo (viết tắt của advertisement). Xem trên TV rồi quyết định mua là dấu hiệu."
+          "explainAnswer": "Không nói chuyện với nhau → fell out (cãi nhau, giận nhau)."
         },
         {
           "id": 40,
