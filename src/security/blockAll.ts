@@ -1,33 +1,58 @@
-const SAVE_KEYS = ["u", "s"]
-const DEVTOOLS_KEYS = ["i", "j", "c"]
+const SAVE_KEYS = ["s"]
+const VIEW_SOURCE_KEYS = ["u"]
+const WINDOWS_DEVTOOLS_KEYS = ["i", "j", "c", "k", "e"]
+const MAC_DEVTOOLS_KEYS = ["i", "j", "c", "k"]
 
-export function isBlockedShortcut(e: KeyboardEvent): boolean {
+/**
+ * Returns the shortcut identifier when the event is a DevTools / View Source hotkey,
+ * or null otherwise.
+ */
+export function isDevtoolsShortcut(e: KeyboardEvent): string | null {
   const k = (e.key || "").toLowerCase()
   const code = (e as unknown as { code?: string }).code || ""
   const keyCode = (e as unknown as { keyCode?: number }).keyCode || (e as unknown as { which?: number }).which || 0
-  if (e.key === "F12" || code === "F12" || keyCode === 123) return true
-  if ((e.ctrlKey && e.shiftKey) || (e.metaKey && e.altKey)) {
-    if (DEVTOOLS_KEYS.includes(k)) return true
-  }
-  return (e.ctrlKey && SAVE_KEYS.includes(k)) || (e.metaKey && SAVE_KEYS.includes(k))
+
+  if (e.key === "F12" || code === "F12" || keyCode === 123) return "F12"
+  if (e.ctrlKey && e.shiftKey && WINDOWS_DEVTOOLS_KEYS.includes(k)) return `ctrl+shift+${k}`
+  if (e.metaKey && e.altKey && MAC_DEVTOOLS_KEYS.includes(k)) return `meta+alt+${k}`
+  if ((e.ctrlKey || e.metaKey) && VIEW_SOURCE_KEYS.includes(k)) return "view-source"
+  return null
 }
 
-export function initBlockAll() {
+/** True for Ctrl+S / Cmd+S (silently blocked, never redirects). */
+export function isSaveShortcut(e: KeyboardEvent): boolean {
+  const k = (e.key || "").toLowerCase()
+  return (e.ctrlKey || e.metaKey) && SAVE_KEYS.includes(k)
+}
+
+export function isBlockedShortcut(e: KeyboardEvent): boolean {
+  return Boolean(isDevtoolsShortcut(e) || isSaveShortcut(e))
+}
+
+export type BlockAllOptions = {
+  onDevtoolsShortcut?: (combo: string) => void
+}
+
+export function initBlockAll(options: BlockAllOptions = {}) {
   const onContextMenu = (e: MouseEvent) => {
     e.preventDefault()
   }
 
   const onKeyDown = (e: KeyboardEvent) => {
-    if (isBlockedShortcut(e)) {
-      e.preventDefault()
-      e.stopPropagation()
-      // Some browsers need immediate propagation stop and returnValue
-      // @ts-ignore
-      if (e.stopImmediatePropagation) e.stopImmediatePropagation()
-      // @ts-ignore
-      e.returnValue = false
-      return false as unknown as void
+    const devtoolsCombo = isDevtoolsShortcut(e)
+    const shouldBlock = Boolean(devtoolsCombo) || isSaveShortcut(e)
+    if (!shouldBlock) return
+
+    e.preventDefault()
+    e.stopPropagation()
+    // Some browsers need immediate propagation stop and returnValue
+    if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation()
+    e.returnValue = false
+
+    if (devtoolsCombo) {
+      options.onDevtoolsShortcut?.(devtoolsCombo)
     }
+    return false as unknown as void
   }
 
   const attachTo = (doc: Document) => {
