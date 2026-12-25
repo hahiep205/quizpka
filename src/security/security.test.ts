@@ -5,10 +5,34 @@ import {
   initDevtoolsDetector,
   resetDevtoolsRedirectStateForTests,
   triggerDevtoolsRedirect,
+  type WorkerLike,
 } from "@/security/devtoolsRedirect"
 
 function keyEvent(init: Partial<KeyboardEvent>): KeyboardEvent {
   return { key: "", ctrlKey: false, shiftKey: false, altKey: false, metaKey: false, ...init } as KeyboardEvent
+}
+
+function createMockWorker(options: { respondToPing: boolean }): WorkerLike & {
+  terminated: boolean
+  emitReady: () => void
+} {
+  const worker: WorkerLike & { terminated: boolean; emitReady: () => void } = {
+    onmessage: null,
+    onerror: null,
+    terminated: false,
+    emitReady() {
+      this.onmessage?.({ data: "ready" } as MessageEvent)
+    },
+    postMessage(msg: unknown) {
+      if (options.respondToPing) {
+        this.onmessage?.({ data: msg } as MessageEvent)
+      }
+    },
+    terminate() {
+      this.terminated = true
+    },
+  }
+  return worker
 }
 
 afterEach(() => {
@@ -94,7 +118,7 @@ describe("blocked shortcuts (production only)", () => {
   })
 })
 
-describe("devtools redirect & detector", () => {
+describe("devtools redirect & non-blocking detector", () => {
   it("redirects once to the target YouTube URL and hides the document", () => {
     const replaceUrl = vi.fn()
     const hideDocument = vi.fn()
@@ -105,68 +129,112 @@ describe("devtools redirect & detector", () => {
     expect(replaceUrl).toHaveBeenCalledWith(DEVTOOLS_REDIRECT_URL)
 
     // Subsequent calls in the same page load are ignored.
-    expect(triggerDevtoolsRedirect("debugger-timing", { replaceUrl, hideDocument })).toBe(false)
+    expect(triggerDevtoolsRedirect("worker-debugger", { replaceUrl, hideDocument })).toBe(false)
     expect(replaceUrl).toHaveBeenCalledTimes(1)
   })
 
-  it("detects DevTools on a single hard debugger pause (>= 250ms)", () => {
+  it("immediately redirects when Worker is paused by DevTools (no Resume required)", () => {
     vi.useFakeTimers()
     const onDetect = vi.fn()
+    const mockWorker = createMockWorker({ respondToPing: false })
+
     const cleanup = initDevtoolsDetector({
       onDetect,
-      intervalMs: 500,
+      intervalMs: 400,
+      workerTimeoutMs: 350,
       enableConsoleProbe: false,
-      probeDebugger: () => 300,
+      enableResizeProbe: false,
+      createWorker: () => mockWorker,
       isHidden: () => false,
     })
 
-    vi.advanceTimersByTime(500)
-    expect(onDetect).toHaveBeenCalledTimes(1)
-    expect(onDetect).toHaveBeenCalledWith("debugger-timing")
+    // Worker boots and receives immediate ping, but DevTools pauses it so no pong arrives.
+    mockWorker.emitReady()
+    vi.advanceTimersByTime(349)
+    expect(onDetect).not.toHaveBeenCalled()
 
-    // Stops polling after detection.
-    vi.advanceTimersByTime(2000)
+    vi.advanceTimersByTime(1)
     expect(onDetect).toHaveBeenCalledTimes(1)
+    expect(onDetect).toHaveBeenCalledWith("worker-debugger")
+    expect(mockWorker.terminated).toBe(true)
+
     cleanup()
   })
 
-  it("requires 2 consecutive soft hits (>= 100ms) and ignores isolated spikes", () => {
+  it("does not trigger when Worker responds normally", () => {
     vi.useFakeTimers()
     const onDetect = vi.fn()
-    const samples = [120, 10, 130, 140]
-    let i = 0
+    const mockWorker = createMockWorker({ respondToPing: true })
+
     const cleanup = initDevtoolsDetector({
       onDetect,
-      intervalMs: 500,
+      intervalMs: 400,
+      workerTimeoutMs: 350,
       enableConsoleProbe: false,
-      probeDebugger: () => samples[i++] ?? 5,
+      enableResizeProbe: false,
+      createWorker: () => mockWorker,
       isHidden: () => false,
     })
 
-    vi.advanceTimersByTime(500) // 120 -> 1 soft hit
+    mockWorker.emitReady()
+    vi.advanceTimersByTime(3000)
     expect(onDetect).not.toHaveBeenCalled()
-    vi.advanceTimersByTime(500) // 10 -> reset
-    expect(onDetect).not.toHaveBeenCalled()
-    vi.advanceTimersByTime(500) // 130 -> 1 soft hit
-    expect(onDetect).not.toHaveBeenCalled()
-    vi.advanceTimersByTime(500) // 140 -> 2 consecutive soft hits -> trigger
-    expect(onDetect).toHaveBeenCalledTimes(1)
+    expect(mockWorker.terminated).toBe(false)
+
     cleanup()
+    expect(mockWorker.terminated).toBe(true)
   })
 
-  it("never triggers while the tab is hidden", () => {
+  it("never triggers Worker heartbeat while the tab is hidden", () => {
     vi.useFakeTimers()
     const onDetect = vi.fn()
+    const mockWorker = createMockWorker({ respondToPing: false })
+
     const cleanup = initDevtoolsDetector({
       onDetect,
-      intervalMs: 500,
+      intervalMs: 400,
+      workerTimeoutMs: 350,
       enableConsoleProbe: false,
-      probeDebugger: () => 400,
+      enableResizeProbe: false,
+      createWorker: () => mockWorker,
       isHidden: () => true,
     })
 
+    mockWorker.emitReady()
     vi.advanceTimersByTime(2500)
     expect(onDetect).not.toHaveBeenCalled()
+    cleanup()
+  })
+
+  it("detects docked DevTools instantly on resize without false positives on normal window resize", () => {
+    const onDetect = vi.fn()
+    Object.defineProperty(window, "outerWidth", { configurable: true, value: 1440 })
+    Object.defineProperty(window, "outerHeight", { configurable: true, value: 900 })
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 1440 })
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: 820 })
+    Object.defineProperty(window, "devicePixelRatio", { configurable: true, value: 1 })
+
+    const cleanup = initDevtoolsDetector({
+      onDetect,
+      enableConsoleProbe: false,
+      enableWorkerProbe: false,
+      enableResizeProbe: true,
+      isHidden: () => false,
+      isTouchDevice: () => false,
+    })
+
+    // Normal window resize: outerWidth & innerWidth shrink together -> no trigger.
+    Object.defineProperty(window, "outerWidth", { configurable: true, value: 1100 })
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 1100 })
+    window.dispatchEvent(new Event("resize"))
+    expect(onDetect).not.toHaveBeenCalled()
+
+    // Docked DevTools opens on the right: outerWidth stays 1100, innerWidth drops by 350px -> trigger!
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 750 })
+    window.dispatchEvent(new Event("resize"))
+    expect(onDetect).toHaveBeenCalledTimes(1)
+    expect(onDetect).toHaveBeenCalledWith("devtools-resize")
+
     cleanup()
   })
 })
