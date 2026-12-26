@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { appRoutes, isTadvSubdomain, navigate } from "@/app/navigation"
 import { useAuth } from "@/auth/AuthProvider"
+import { markPostLoginTadvModalPending } from "@/features/dashboard/lib/postLoginTadvModal"
 
 const BLOCKED_AUTO_SIGN_OUT_SECONDS = 10
 
@@ -16,6 +17,9 @@ export function AuthCallbackPage() {
 
   useEffect(() => {
     if (status === "authenticated") {
+      if (!isTadvSubdomain()) {
+        markPostLoginTadvModalPending()
+      }
       navigate(
         profile?.welcome_completed === false
           ? appRoutes.welcomeNewUser

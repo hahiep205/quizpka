@@ -3,6 +3,7 @@ import type { AuthChangeEvent, Session, User } from "@supabase/supabase-js"
 import { supabase } from "@/lib/supabase"
 import { logActivityEvent } from "@/features/activity/lib/activityLog"
 import { clearEntitlementsCache } from "@/features/entitlements/useEntitlements"
+import { clearPostLoginTadvModalPending } from "@/features/dashboard/lib/postLoginTadvModal"
 import { logBlockedAccountView } from "@/features/admin/api/blockedViews"
 import { setAccountSoundPreference } from "@/features/quiz/lib/answerFeedbackSound"
 import { readStorage } from "@/lib/storage"
@@ -116,6 +117,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { error } = await supabase.auth.signOut()
     if (error) throw error
     clearEntitlementsCache()
+    clearPostLoginTadvModalPending()
   }, [])
 
   const updateProfile = useCallback(async (updates: { display_name?: string }) => {

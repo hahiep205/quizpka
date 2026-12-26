@@ -54,11 +54,14 @@ import type { PracticeHistoryItem } from "@/lib/practiceSession"
 import { useSyncedHistory } from "@/features/history/api/userHistory"
 import { MobileTabBar } from "@/components/MobileTabBar"
 import { CatalogExamCard } from "@/components/CatalogExamCard"
+import { DashboardPinnedTadvCard } from "@/components/DashboardPinnedTadvCard"
 import { PaymentModal } from "@/components/PaymentModal"
 import { PurchaseDetailDialog } from "@/components/PurchaseDetailDialog"
 import { DashboardStatCard, dashboardStatGridClass } from "@/components/DashboardStatCard"
 import { LeaderboardView } from "@/components/LeaderboardView"
 import { DirectNotificationPopup } from "@/components/DirectNotificationPopup"
+import { DashboardTadvModal } from "@/components/DashboardTadvModal"
+import { consumePostLoginTadvModalPending, hasPendingPostLoginTadvModal } from "@/features/dashboard/lib/postLoginTadvModal"
 import { formatTime } from "@/features/quiz/lib/quizHelpers"
 import { createPaidCheckout, formatSubjectPrice, getAllPaidProductIds, getPaidProductId } from "@/lib/purchases"
 import { loadEntitlements, markEntitlementOwned, useEntitlements } from "@/features/entitlements/useEntitlements"
@@ -170,9 +173,19 @@ export function DashboardPage({
 }: DashboardPageProps) {
   const [activeView, setActiveView] = useState<DashboardView>(() => getDashboardView(getCurrentPath()))
   const [leaderboardComputedAt, setLeaderboardComputedAt] = useState<string | null>(null)
+  const [tadvAnnouncementOpen, setTadvAnnouncementOpen] = useState(false)
   const { user: dashboardUser } = useAuth()
   const dashboardUserIdRef = useRef(dashboardUser?.id)
   dashboardUserIdRef.current = dashboardUser?.id
+  useEffect(() => {
+    if (!hasPendingPostLoginTadvModal()) return
+    const timer = window.setTimeout(() => {
+      if (consumePostLoginTadvModalPending()) {
+        setTadvAnnouncementOpen(true)
+      }
+    }, 350)
+    return () => window.clearTimeout(timer)
+  }, [])
   useEffect(() => {
     if (!dashboardUser?.id) return
     const migrationKey = `quizpka:${dashboardUser.id}:leaderboard-visibility-server-v1`
@@ -492,6 +505,11 @@ export function DashboardPage({
   return (
     <div className="min-h-svh bg-[#F6F7FB] text-[#100F3E] transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
       <DirectNotificationPopup lang={lang} />
+      <DashboardTadvModal
+        open={tadvAnnouncementOpen}
+        lang={lang}
+        onClose={() => setTadvAnnouncementOpen(false)}
+      />
       <DesktopSidebar activeView={activeView} lang={lang} unreadNotificationCount={unreadNotificationCount} onNavigate={navigate} />
 
       <div className="lg:pl-[200px]">
@@ -1223,22 +1241,26 @@ function HomeDashboard({
 
         {filteredExams.length ? (
           <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-2 2xl:grid-cols-3">
-            {filteredExams.map((exam) => (
-              <CatalogExamCard
-                key={exam.id}
-                exam={exam}
-                lang={lang}
-                categoryLabel={exam.subjectId === "toeic" ? "TOEIC" : exam.category.en === "General" ? t.general : t.major}
-                questionsLabel={t.questions}
-                hideHeaderOnMobile
-                footer={
-                  <button type="button" className="lp-btn lp-btn--primary lp-btn--sm lp-btn--block mt-3 px-2 text-[12px] sm:mt-5 sm:px-4 sm:text-sm" onClick={() => onStartExam(exam)}>
-                    {formatSubjectPrice(exam.subjectCode) ?? t.free}
-                    <ArrowRight className="hidden h-4 w-4 sm:inline" />
-                  </button>
-                }
-              />
-            ))}
+            {filteredExams.map((exam) =>
+              exam.id === "tadv-sample" ? (
+                <DashboardPinnedTadvCard key={exam.id} lang={lang} />
+              ) : (
+                <CatalogExamCard
+                  key={exam.id}
+                  exam={exam}
+                  lang={lang}
+                  categoryLabel={exam.subjectId === "toeic" ? "TOEIC" : exam.category.en === "General" ? t.general : t.major}
+                  questionsLabel={t.questions}
+                  hideHeaderOnMobile
+                  footer={
+                    <button type="button" className="lp-btn lp-btn--primary lp-btn--sm lp-btn--block mt-3 px-2 text-[12px] sm:mt-5 sm:px-4 sm:text-sm" onClick={() => onStartExam(exam)}>
+                      {formatSubjectPrice(exam.subjectCode) ?? t.free}
+                      <ArrowRight className="hidden h-4 w-4 sm:inline" />
+                    </button>
+                  }
+                />
+              ),
+            )}
           </div>
         ) : (
           <Card variant="dashed" className="py-14 text-center">

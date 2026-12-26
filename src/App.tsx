@@ -138,13 +138,9 @@ export default function App() {
     writeStorage("quizpka-login-announcement-dismissed-v2", getTodayKey())
     setAnnouncementOpen(false)
   }
-  const handleFeedback = () => {
+  const handleAnnouncementLogin = () => {
     setAnnouncementOpen(false)
-    openContact("Support")
-  }
-  const handleShare = () => {
-    setAnnouncementOpen(false)
-    openContact("Report")
+    openLogin()
   }
 
   const shellClassName =
@@ -445,8 +441,7 @@ export default function App() {
         lang={lang}
         onClose={closeAnnouncement}
         onDontShowToday={handleDontShowToday}
-        onShare={handleShare}
-        onFeedback={handleFeedback}
+        onLogin={handleAnnouncementLogin}
       /></Suspense>
     </div>
   )
