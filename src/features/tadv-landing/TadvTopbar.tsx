@@ -10,8 +10,11 @@ import {
   Flame,
   History,
   Home,
+  Languages,
   LogOut,
   Menu,
+  Moon,
+  Sun,
   UserRound,
 } from "lucide-react"
 import { MobileTabBar } from "@/components/MobileTabBar"
@@ -27,10 +30,13 @@ export type TadvNavKey = "home" | "roadmap" | "theory" | "tests" | "history"
 
 export function TadvTopbar({
   lang,
+  theme,
   t,
   activeKey,
   onSelectNav,
   fontSize,
+  onSetTheme,
+  onSetLang,
   authenticated,
   xpInfo,
   streakCount = 0,
@@ -378,6 +384,75 @@ export function TadvTopbar({
                   studyDays={studyDays}
                 />
               ) : null}
+
+              <div className="mt-3.5 space-y-2 border-t border-slate-100 pt-3 dark:border-white/10">
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 px-3 py-2 dark:border-white/10">
+                  <span className="flex min-w-0 items-center gap-2 text-[12px] font-bold text-[#100F3E] dark:text-slate-200">
+                    {theme === "dark" ? (
+                      <Moon className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
+                    ) : (
+                      <Sun className="h-3.5 w-3.5 shrink-0 text-amber-500" aria-hidden="true" />
+                    )}
+                    <span className="truncate">
+                      {lang === "vi"
+                        ? theme === "dark"
+                          ? "Chế độ tối"
+                          : "Chế độ sáng"
+                        : theme === "dark"
+                          ? "Dark mode"
+                          : "Light mode"}
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={theme === "dark"}
+                    aria-label={lang === "vi" ? "Chuyển chế độ sáng tối" : "Toggle light or dark mode"}
+                    onClick={() => onSetTheme(theme === "dark" ? "light" : "dark")}
+                    className={cn(
+                      "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors",
+                      theme === "dark" ? "bg-[#1CB0F6]" : "bg-slate-200 dark:bg-slate-700",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "h-5 w-5 rounded-full bg-white shadow-sm transition-transform",
+                        theme === "dark" ? "translate-x-5" : "translate-x-0",
+                      )}
+                    />
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 px-3 py-2 dark:border-white/10">
+                  <span className="flex min-w-0 items-center gap-2 text-[12px] font-bold text-[#100F3E] dark:text-slate-200">
+                    <Languages className="h-3.5 w-3.5 shrink-0 text-[#1CB0F6]" aria-hidden="true" />
+                    <span className="truncate">{lang === "vi" ? "Tiếng Việt" : "English"}</span>
+                  </span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={lang === "en"}
+                    aria-label={
+                      lang === "vi"
+                        ? "Chuyển ngôn ngữ Tiếng Việt / English"
+                        : "Switch language Vietnamese / English"
+                    }
+                    onClick={() => onSetLang(lang === "vi" ? "en" : "vi")}
+                    className="relative inline-flex h-6 w-12 shrink-0 items-center rounded-full bg-[#1CB0F6] p-0.5 transition-colors"
+                  >
+                    <span className="pointer-events-none absolute inset-0 flex items-center justify-between px-1.5 text-[9px] font-black text-white">
+                      <span>{lang === "vi" ? "VI" : ""}</span>
+                      <span>{lang === "en" ? "EN" : ""}</span>
+                    </span>
+                    <span
+                      className={cn(
+                        "relative z-10 h-5 w-5 rounded-full bg-white shadow-sm transition-transform",
+                        lang === "en" ? "translate-x-6" : "translate-x-0",
+                      )}
+                    />
+                  </button>
+                </div>
+              </div>
 
               <div className="mt-3.5 grid grid-cols-2 gap-2">
                 {onOpenSupport ? (

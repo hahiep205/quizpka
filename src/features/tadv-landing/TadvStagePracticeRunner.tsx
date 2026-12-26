@@ -4,9 +4,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Clock3,
-  Lightbulb,
   RotateCcw,
-  Sparkles,
   Trophy,
   Volume2,
   XCircle,
@@ -18,42 +16,14 @@ import type { Language } from "@/shared/types/app"
 import { stripSpeakerNames } from "./tadvSpeech"
 import { tadvCardClass } from "./tadvStyles"
 
-export type DifficultyTier = 1 | 2 | 3
-
 type AnswerRecord = {
   example: TadvStagePracticeExample
   pickedIndex: number | null // null = timed out
   correct: boolean
 }
 
-const TIER_CONFIG: Record<
-  DifficultyTier,
-  {
-    label: { vi: string; en: string }
-    secondsPerQuestion: number | null
-    passRatio: number
-    allowHint: boolean
-  }
-> = {
-  1: {
-    label: { vi: "Dễ", en: "Easy" },
-    secondsPerQuestion: null,
-    passRatio: 0.66,
-    allowHint: true,
-  },
-  2: {
-    label: { vi: "Vừa", en: "Medium" },
-    secondsPerQuestion: 35,
-    passRatio: 0.66,
-    allowHint: false,
-  },
-  3: {
-    label: { vi: "Khó", en: "Hard" },
-    secondsPerQuestion: 25,
-    passRatio: 1,
-    allowHint: false,
-  },
-}
+const SECONDS_PER_QUESTION = 35
+const PASS_RATIO = 0.66
 
 function speakText(text: string) {
   try {
@@ -70,36 +40,30 @@ function speakText(text: string) {
 
 export function TadvStagePracticeRunner({
   stage,
-  difficulty,
   examples,
   lang,
   hasNextStage,
   onBackToTheory,
   onCompleteResult,
-  onChangeDifficulty,
   onNextStage,
   onPracticeRealExam,
 }: {
   stage: TadvRoadmapStage
-  difficulty: DifficultyTier
   examples: TadvStagePracticeExample[]
   lang: Language
   hasNextStage: boolean
   onBackToTheory: () => void
-  onCompleteResult: (earnedStars: number, passedHard: boolean) => void
-  onChangeDifficulty: (next: DifficultyTier) => void
+  onCompleteResult: (earnedStars: number) => void
   onNextStage?: () => void
   onPracticeRealExam: () => void
 }) {
-  const cfg = TIER_CONFIG[difficulty]
   const [index, setIndex] = useState(0)
   const [selected, setSelected] = useState<number | null>(null)
   const [timedOut, setTimedOut] = useState(false)
-  const [showHint, setShowHint] = useState(false)
   const [showScript, setShowScript] = useState(false)
   const [records, setRecords] = useState<AnswerRecord[]>([])
   const [finished, setFinished] = useState(false)
-  const [secondsLeft, setSecondsLeft] = useState<number>(cfg.secondsPerQuestion ?? 0)
+  const [secondsLeft, setSecondsLeft] = useState<number>(SECONDS_PER_QUESTION)
   const [elapsedSeconds, setElapsedSeconds] = useState(0)
   const startedAtRef = useRef(0)
 
@@ -107,23 +71,22 @@ export function TadvStagePracticeRunner({
   const answered = selected !== null || timedOut
   const isListeningStage = stage.skill === "listening"
 
-  // Reset state whenever stage or difficulty changes
+  // Reset state whenever stage changes
   useEffect(() => {
     startedAtRef.current = Date.now()
     setIndex(0)
     setSelected(null)
     setTimedOut(false)
-    setShowHint(false)
     setShowScript(false)
     setRecords([])
     setFinished(false)
-    setSecondsLeft(cfg.secondsPerQuestion ?? 0)
+    setSecondsLeft(SECONDS_PER_QUESTION)
     setElapsedSeconds(0)
-  }, [cfg.secondsPerQuestion, difficulty, stage.id])
+  }, [stage.id])
 
-  // Per-question countdown timer for Medium (35s) & Hard (25s)
+  // Per-question countdown timer (35s)
   useEffect(() => {
-    if (finished || answered || cfg.secondsPerQuestion === null) return
+    if (finished || answered) return
     const id = window.setInterval(() => {
       setSecondsLeft((prev) => {
         if (prev <= 1) {
@@ -135,7 +98,7 @@ export function TadvStagePracticeRunner({
       })
     }, 1000)
     return () => window.clearInterval(id)
-  }, [answered, cfg.secondsPerQuestion, finished, index])
+  }, [answered, finished, index])
 
   const pickOption = useCallback(
     (choiceIdx: number) => {
@@ -160,11 +123,11 @@ export function TadvStagePracticeRunner({
     if (index + 1 >= examples.length) {
       const correctCount = nextRecords.filter((r) => r.correct).length
       const ratio = examples.length > 0 ? correctCount / examples.length : 0
-      const passed = ratio >= cfg.passRatio
+      const passed = ratio >= PASS_RATIO
       setElapsedSeconds(Math.max(1, Math.round((Date.now() - startedAtRef.current) / 1000)))
       setFinished(true)
       if (passed) {
-        onCompleteResult(difficulty, difficulty === 3)
+        onCompleteResult(2)
       }
       return
     }
@@ -172,15 +135,11 @@ export function TadvStagePracticeRunner({
     setIndex((i) => i + 1)
     setSelected(null)
     setTimedOut(false)
-    setShowHint(false)
     setShowScript(false)
-    setSecondsLeft(cfg.secondsPerQuestion ?? 0)
+    setSecondsLeft(SECONDS_PER_QUESTION)
   }, [
     answered,
-    cfg.passRatio,
-    cfg.secondsPerQuestion,
     current,
-    difficulty,
     examples.length,
     index,
     onCompleteResult,
@@ -210,16 +169,15 @@ export function TadvStagePracticeRunner({
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [answered, current, finished, goNext, pickOption])
 
-  const restartSameDifficulty = () => {
+  const restartPractice = () => {
     startedAtRef.current = Date.now()
     setIndex(0)
     setSelected(null)
     setTimedOut(false)
-    setShowHint(false)
     setShowScript(false)
     setRecords([])
     setFinished(false)
-    setSecondsLeft(cfg.secondsPerQuestion ?? 0)
+    setSecondsLeft(SECONDS_PER_QUESTION)
     setElapsedSeconds(0)
   }
 
@@ -230,7 +188,7 @@ export function TadvStagePracticeRunner({
     const correctCount = records.filter((r) => r.correct).length
     const total = records.length
     const accuracy = total > 0 ? Math.round((correctCount / total) * 100) : 0
-    const passed = total > 0 && correctCount / total >= cfg.passRatio
+    const passed = total > 0 && correctCount / total >= PASS_RATIO
     const wrongRecords = records.filter((r) => !r.correct)
 
     return (
@@ -257,21 +215,17 @@ export function TadvStagePracticeRunner({
           <h3 className="mt-3 text-[20px] font-black text-[#100F3E] dark:text-white sm:text-[23px]">
             {passed
               ? lang === "vi"
-                ? `Vượt qua mức ${cfg.label.vi}!`
-                : `Passed ${cfg.label.en}!`
+                ? "Hoàn thành bài thực hành!"
+                : "Practice completed!"
               : lang === "vi"
-                ? `Chưa đạt mức ${cfg.label.vi} (${difficulty === 3 ? "cần đúng 100%" : "cần ≥ 67%"})`
-                : `Not passed yet (${difficulty === 3 ? "100% required" : "≥ 67% required"})`}
+                ? "Chưa đạt (cần đúng ≥ 67%)"
+                : "Not passed yet (≥ 67% required)"}
           </h3>
           <p className="mt-1 text-[13px] font-semibold text-slate-600 dark:text-slate-300">
             {passed
-              ? difficulty < 3
-                ? lang === "vi"
-                  ? "Bạn có thể thử mức cao hơn hoặc sang chặng tiếp theo."
-                  : "Try a higher difficulty or move on to the next stage."
-                : lang === "vi"
-                  ? "Xuất sắc! Bạn đã qua mức khó nhất của chặng này."
-                  : "Outstanding! You passed the hardest level of this stage."
+              ? lang === "vi"
+                ? "Bạn đã hoàn thành tốt phần thực hành này và có thể chuyển sang bước tiếp theo."
+                : "Great job! You are ready to move on to the next step."
               : lang === "vi"
                 ? "Hãy xem kỹ giải thích các câu sai bên dưới hoặc ôn lại lý thuyết rồi thử lại."
                 : "Review the missed questions below or revisit theory before retrying."}
@@ -327,7 +281,7 @@ export function TadvStagePracticeRunner({
                 </button>
                 <button
                   type="button"
-                  onClick={restartSameDifficulty}
+                  onClick={restartPractice}
                   className="lp-btn lp-btn--primary lp-btn--sm"
                 >
                   <RotateCcw className="h-4 w-4" />
@@ -336,18 +290,14 @@ export function TadvStagePracticeRunner({
               </>
             ) : (
               <>
-                {difficulty < 3 ? (
-                  <button
-                    type="button"
-                    onClick={() => onChangeDifficulty((difficulty + 1) as DifficultyTier)}
-                    className="lp-btn lp-btn--secondary lp-btn--sm"
-                  >
-                    <Sparkles className="h-4 w-4 text-[#1CB0F6]" />
-                    {lang === "vi"
-                      ? `Thử mức ${TIER_CONFIG[(difficulty + 1) as DifficultyTier].label.vi}`
-                      : `Try ${TIER_CONFIG[(difficulty + 1) as DifficultyTier].label.en}`}
-                  </button>
-                ) : null}
+                <button
+                  type="button"
+                  onClick={restartPractice}
+                  className="lp-btn lp-btn--secondary lp-btn--sm"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                  {lang === "vi" ? "Làm lại bài này" : "Retry"}
+                </button>
                 {hasNextStage && onNextStage ? (
                   <button
                     type="button"
@@ -412,79 +362,50 @@ export function TadvStagePracticeRunner({
   if (!current) return null
 
   const pct = Math.round(((index + (answered ? 1 : 0)) / examples.length) * 100)
-  const timerUrgent = cfg.secondsPerQuestion !== null && secondsLeft <= 8
-  const timerPct =
-    cfg.secondsPerQuestion !== null
-      ? Math.max(0, Math.round((secondsLeft / cfg.secondsPerQuestion) * 100))
-      : 100
+  const timerUrgent = secondsLeft <= 8
+  const timerPct = Math.max(0, Math.round((secondsLeft / SECONDS_PER_QUESTION) * 100))
   const isCorrect = !timedOut && selected === current.correctIndex
 
   return (
     <div className="space-y-4 pt-2">
-      {/* Top Meta Bar: Progress + Difficulty Switcher + Countdown Timer */}
+      {/* Top Meta Bar: Progress + Countdown Timer */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-[12px] border-2 border-[#E5E5E5] bg-slate-50/80 px-3.5 py-2.5 dark:border-white/10 dark:bg-white/[0.04]">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[12.5px] font-black text-[#100F3E] dark:text-white">
             {lang === "vi" ? `Câu ${index + 1}/${examples.length}` : `Q ${index + 1}/${examples.length}`}
           </span>
-          <span className="rounded-full bg-[#E8F7FE] px-2.5 py-0.5 text-[11px] font-black text-[#129BDC] dark:bg-sky-500/20 dark:text-sky-300">
-            {cfg.label[lang]}
-          </span>
         </div>
 
         <div className="flex items-center gap-2">
-          {cfg.secondsPerQuestion !== null ? (
-            <span
-              className={cn(
-                "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-black tabular-nums",
-                timerUrgent
-                  ? "bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300"
-                  : "bg-white text-[#100F3E] dark:bg-slate-900 dark:text-white",
-              )}
-            >
-              <Clock3 className="h-3.5 w-3.5" />
-              {secondsLeft}s
-            </span>
-          ) : null}
-
-          {cfg.allowHint && !answered ? (
-            <button
-              type="button"
-              onClick={() => setShowHint((v) => !v)}
-              className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11.5px] font-extrabold text-amber-700 hover:bg-amber-100 dark:border-amber-500/35 dark:bg-amber-500/15 dark:text-amber-300"
-            >
-              <Lightbulb className="h-3 w-3" />
-              {lang === "vi" ? "Gợi ý" : "Hint"}
-            </button>
-          ) : null}
+          <span
+            className={cn(
+              "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-black tabular-nums",
+              timerUrgent
+                ? "bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300"
+                : "bg-white text-[#100F3E] dark:bg-slate-900 dark:text-white",
+            )}
+          >
+            <Clock3 className="h-3.5 w-3.5" />
+            {secondsLeft}s
+          </span>
         </div>
       </div>
 
-      {/* Progress Strip + Optional Per-Question Timer Bar */}
+      {/* Progress Strip + Per-Question Timer Bar */}
       <div className="space-y-1.5">
         <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
           <div className="tadv-progress-fill h-full rounded-full" style={{ width: `${pct}%` }} />
         </div>
-        {cfg.secondsPerQuestion !== null ? (
-          <div className="h-1 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
-            <div
-              className={cn(
-                "h-full rounded-full transition-all duration-1000 linear",
-                timerUrgent ? "bg-rose-500" : "bg-amber-400",
-              )}
-              style={{ width: `${timerPct}%` }}
-            />
-          </div>
-        ) : null}
-      </div>
-
-      {/* Gợi ý riêng của từng câu (mức Dễ) */}
-      {showHint && !answered && current.hint ? (
-        <div className="rounded-[12px] border-2 border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-[12.5px] font-bold text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100">
-          <Lightbulb className="mr-1.5 inline h-3.5 w-3.5 text-amber-600" />
-          {current.hint[lang]}
+        <div className="h-1 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
+          <div
+            className={cn(
+              "h-full rounded-full transition-all duration-1000 linear",
+              timerUrgent ? "bg-rose-500" : "bg-amber-400",
+            )}
+            style={{ width: `${timerPct}%` }}
+          />
         </div>
-      ) : null}
+      </div>
 
       {/* Question Card */}
       <div className={cn(tadvCardClass, "p-4 sm:p-6")}>

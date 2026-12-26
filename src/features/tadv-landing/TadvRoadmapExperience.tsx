@@ -373,7 +373,6 @@ export function TadvRoadmapExperience({
                 lang={lang}
                 t={t}
                 initialTab="theory"
-                difficulty={1}
                 onPractice={onPractice}
                 onOpenTheoryTopic={onOpenTheoryTopic}
                 completed={done}

@@ -8,7 +8,7 @@ import { TADV_THEORY_TOPICS } from "@/data/tadvTheoryHandbook"
 import type { Language } from "@/shared/types/app"
 import type { TadvCopy } from "./tadvCopy"
 import { TadvSampleWalkthrough } from "./TadvSampleWalkthrough"
-import { TadvStagePracticeRunner, type DifficultyTier } from "./TadvStagePracticeRunner"
+import { TadvStagePracticeRunner } from "./TadvStagePracticeRunner"
 import { tadvBannerClass, tadvCardClass } from "./tadvStyles"
 
 type LessonTab = "theory" | "practice"
@@ -22,8 +22,6 @@ export function TadvPartDetail({
   onToggleComplete,
   onEarnStars,
   initialTab = "theory",
-  difficulty = 2,
-  onChangeDifficulty,
   hasNextStage = false,
   onNextStage,
   onOpenTheoryTopic,
@@ -36,14 +34,11 @@ export function TadvPartDetail({
   onToggleComplete?: () => void
   onEarnStars?: (minStars: number) => void
   initialTab?: LessonTab
-  difficulty?: DifficultyTier
-  onChangeDifficulty?: (next: DifficultyTier) => void
   hasNextStage?: boolean
   onNextStage?: () => void
   onOpenTheoryTopic?: (topicId: string) => void
 }) {
   const [tab, setTab] = useState<LessonTab>(initialTab)
-  const [localDifficulty, setLocalDifficulty] = useState<DifficultyTier>(difficulty)
   const lesson = tadvStageLessons[stage.id]
   // stage-2 … stage-7 tương ứng Part 1 … Part 6
   const samplePartNumber = stage.stageNumber - 1
@@ -53,28 +48,9 @@ export function TadvPartDetail({
     (id) => TADV_THEORY_TOPICS.find((topic) => topic.id === id) ?? [],
   )
 
-  const activeDifficulty = onChangeDifficulty ? difficulty : localDifficulty
-  const setDifficulty = (next: DifficultyTier) => {
-    if (onChangeDifficulty) onChangeDifficulty(next)
-    else setLocalDifficulty(next)
-  }
-
   useEffect(() => {
     setTab(initialTab)
   }, [initialTab, stage.id])
-
-  const ruleText =
-    activeDifficulty === 1
-      ? lang === "vi"
-        ? "Mức Dễ · Có gợi ý · Không giới hạn giờ · Đúng ≥ 67% là đạt"
-        : "Easy · Hints ON · Untimed · ≥ 67% to pass"
-      : activeDifficulty === 2
-        ? lang === "vi"
-          ? "Mức Vừa · 35 giây/câu · Đúng ≥ 67% là đạt"
-          : "Medium · 35s/question · ≥ 67% to pass"
-        : lang === "vi"
-          ? "Mức Khó · 25 giây/câu · Phải đúng 100% mới đạt"
-          : "Hard · 25s/question · 100% to pass"
 
   return (
     <div className="space-y-6 sm:space-y-8">
@@ -402,38 +378,6 @@ export function TadvPartDetail({
           {/* 7. CENTERED FORUMFLASH-STYLE TRANSITION CTA (.study-navigation) */}
           {lesson ? (
             <div className="flex flex-col items-center gap-3.5 border-t border-slate-200/90 pt-7 text-center dark:border-white/10">
-              <div className="inline-flex items-center gap-1 rounded-full border-2 border-[#E5E5E5] bg-white p-1 dark:border-white/10 dark:bg-slate-900">
-                {([1, 2, 3] as const).map((tier) => (
-                  <button
-                    key={tier}
-                    type="button"
-                    onClick={() => setDifficulty(tier)}
-                    className={cn(
-                      "rounded-full px-3.5 py-1.5 text-[12px] font-bold transition",
-                      activeDifficulty === tier
-                        ? "bg-[#1CB0F6] text-white"
-                        : "text-slate-500 hover:text-[#100F3E] dark:text-slate-300",
-                    )}
-                  >
-                    {tier === 1
-                      ? lang === "vi"
-                        ? "Dễ"
-                        : "Easy"
-                      : tier === 2
-                        ? lang === "vi"
-                          ? "Vừa"
-                          : "Med"
-                        : lang === "vi"
-                          ? "Khó"
-                          : "Hard"}
-                  </button>
-                ))}
-              </div>
-
-              <p className="text-[13px] font-semibold text-slate-500 dark:text-slate-300">
-                {ruleText}
-              </p>
-
               <div className="flex w-full flex-col items-center justify-center gap-2.5 sm:w-auto sm:flex-row">
                 <button
                   type="button"
@@ -469,24 +413,19 @@ export function TadvPartDetail({
       ) : null}
 
       {/* ====================================================================
-          TAB 2: FORUMFLASH-GRADE 3-TIER INTERACTIVE PRACTICE RUNNER
+          TAB 2: INTERACTIVE PRACTICE RUNNER
          ==================================================================== */}
       {tab === "practice" && lesson ? (
         <div className="space-y-6">
           <TadvStagePracticeRunner
             stage={stage}
-            difficulty={activeDifficulty}
             examples={lesson.practiceExamples}
             lang={lang}
             hasNextStage={hasNextStage}
             onBackToTheory={() => setTab("theory")}
-            onCompleteResult={(earnedStars, passedHard) => {
+            onCompleteResult={(earnedStars) => {
               onEarnStars?.(earnedStars)
-              if (passedHard && !completed) {
-                onToggleComplete?.()
-              }
             }}
-            onChangeDifficulty={(next) => setDifficulty(next)}
             onNextStage={onNextStage}
             onPracticeRealExam={() => onPractice(stage.practiceTarget)}
           />
